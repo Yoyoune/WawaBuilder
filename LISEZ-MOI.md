@@ -22,6 +22,14 @@ Le rapport détaillé de la dernière synchro est dans `outils\WawaSync\rapport\
 Voir le site en local sans publier : `powershell -ExecutionPolicy Bypass -File outils\serveur-local.ps1`,
 puis ouvrir <http://localhost:8131/>.
 
+## Liste Excel des panoplies et objets
+
+`dotnet run --project outils\ListesExcel -c Release` (depuis ce dossier) écrit
+`D:\Dofus 3\WawaBuilder - Panoplies et objets.xlsx` à partir de ce que contient le builder (`data\`) :
+onglet « Panoplies » (une ligne par panoplie, rangées par niveau = niveau de la pièce la plus haute),
+« Items sans panoplie » (hors armes) et « Armes hors panoplie ». Le relancer après une synchro.
+Option `--sortie <fichier.xlsx>` pour écrire ailleurs (fermer le fichier dans Excel avant).
+
 ## Ce que la synchro lit
 
 | Source | Utilisé pour |
