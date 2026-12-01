@@ -39,13 +39,23 @@ puis ouvrir <http://localhost:8131/>.
 
 ## Règles de la synchro
 
-- **Aucune exclusion** : tout objet de Jondo dont le type est un équipement est repris (amulettes, armes et
-  outils, anneaux, ceintures, bottes, boucliers, coiffes, capes, familiers, montiliers, montures
-  Dragodinde/Muldo/Volkorne, Dofus, trophées, prysmaradites), y compris les objets sans effet et nos ajouts.
-  Le Builder 2.73 avait des listes d'exclusion (recette obligatoire, ids > 30000, liste noire…) : elles ne
-  sont pas reprises.
-- Les objets d'apparat, objets vivants, compagnons, costumes et certificats de monture ne sont pas des
-  équipements et ne sont pas repris.
+- Point de départ : tout objet de Jondo dont le type est un équipement (amulettes, armes et outils,
+  anneaux, ceintures, bottes, boucliers, coiffes, capes, familiers, montiliers, montures
+  Dragodinde/Muldo/Volkorne, Dofus, trophées, prysmaradites). Les objets d'apparat, objets vivants,
+  compagnons, costumes et certificats de monture ne sont pas des équipements et ne sont pas repris.
+  Les listes d'exclusion du Builder 2.73 (recette obligatoire, ids > 30000, liste noire…) ne sont pas reprises.
+- **Objets retirés** (demandé le 2026-12-01, code : `RaisonExclusion` dans `outils\WawaSync\Synchro.cs`) :
+  - les objets qui ne donnent **aucun effet** (ni caractéristique, ni effet spécial) ;
+  - les **armes sans caractéristique**, qui ne font que leurs dégâts d'arme (jets de dommages, vol, soin,
+    poussée, retrait PA/PM) ;
+  - les familiers **6894** et **6895** (Chachas de Combat MJ) ;
+  - les **19 panoplies de classe** (81 à 92, 217, 218, 250, 370, 392, 430, 515) et la **Panoplie Ankarton**
+    (505), chacune avec toutes ses pièces ;
+  - **exception** : nos objets importés de Wakfu (ids 910001 et plus) restent toujours, même sans effet,
+    tant que leurs effets ne sont pas définis.
+- **Panoplies retirées** : celles qui n'ont plus aucune pièce dans le builder (les panoplies d'apparat,
+  dont la « Panoplie d'appart de Bakara » au nom mal orthographié dans le jeu) et les 20 citées ci-dessus.
+  La liste complète des objets et panoplies retirés est dans le rapport de synchro.
 - Libellés d'effets : texte français du client, ramené au vocabulaire du Builder 2.73 (jets d'armes entre
   parenthèses « (dommages Eau) », « Puissance (pièges) », « (dommages Meilleur élément) »…), car les calculs
   de l'interface reposent sur ces libellés.

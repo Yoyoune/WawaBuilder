@@ -9,9 +9,11 @@ namespace WawaSync;
 
 /// <summary>
 /// Jondo -> WawaBuilder. Every item Jondo has whose type belongs to an equipment super type is
-/// exported (no exclusion list, unlike the 2.73 exporter): amulets, weapons (tools included),
-/// rings, belts, boots, shields, hats, cloaks, pets/petsmounts, Dofus/trophies/prysmaradites.
-/// Our own items (Nos ajouts, 910001+) are in Jondo's ItemTemplates like the official ones.
+/// considered: amulets, weapons (tools included), rings, belts, boots, shields, hats, cloaks,
+/// pets/petsmounts/mounts, Dofus/trophies/prysmaradites. Then the user's rules (2026-12-01, see
+/// RaisonExclusion) remove items without any effect, weapons that only deal their hit, two GM pets,
+/// the class sets and the Ankarton set; sets left without any piece (cosmetic "apparat" sets) go too.
+/// Our own items (Nos ajouts, 910001+) are in Jondo's ItemTemplates like the official ones and are kept.
 /// </summary>
 public sealed class Synchro
 {
@@ -188,8 +190,6 @@ public sealed class Synchro
         // ---------- sets (Jondo datos/item_sets.json) + French names (client ItemSetsDataRoot) ----------
         var nomsPanos = Client.LireDataRoot(Path.Combine(dataDir, "data_assets_itemsetsdataroot.asset.bundle"), "ItemSetData", "nameId");
         var panoplies = new List<PanoplieSortie>();
-        var exportes = sortie.ToDictionary(x => x.Id);
-        int corrigesPano = 0;
         using (var doc = JsonDocument.Parse(File.ReadAllText(setsJson)))
             foreach (var p in doc.RootElement.EnumerateObject())
             {
@@ -217,11 +217,37 @@ public sealed class Synchro
                 pano.Name = nomsPanos.TryGetValue(sid, out var nv) && nv.TryGetValue("nameId", out var nid) ? textes.Get(nid) : null;
                 pano.Name ??= $"Panoplie #{sid}";
                 panoplies.Add(pano);
-                // an item listed in a set but whose own itemSetId says otherwise: trust the set file (what Jondo applies)
-                foreach (var iid in pano.ItemIds)
-                    if (exportes.TryGetValue(iid, out var ex) && ex.ItemSetId != sid) { ex.ItemSetId = sid; corrigesPano++; }
             }
         panoplies.Sort((a, b) => a.Id.CompareTo(b.Id));
+
+        // ---------- exclusions (user rules, 2026-12-01) ----------
+        var nomPano = panoplies.ToDictionary(p => p.Id, p => p.Name);
+        var panoParPiece = new Dictionary<int, int>();
+        foreach (var p in panoplies.Where(p => PanopliesExclues.Contains(p.Id))) foreach (var iid in p.ItemIds) panoParPiece[iid] = p.Id;
+        var exclus = new List<(ObjetSortie item, string raison)>();
+        sortie = sortie.Where(it =>
+        {
+            var raison = RaisonExclusion(it, panoParPiece, nomPano);
+            if (raison == null) return true;
+            exclus.Add((it, raison));
+            return false;
+        }).ToList();
+        var gardes = sortie.ToDictionary(x => x.Id);
+        var panosRetirees = new List<(PanoplieSortie pano, string raison)>();
+        panoplies = panoplies.Where(p =>
+        {
+            string raison = PanopliesExclues.Contains(p.Id) ? "panoplie retirée (avec toutes ses pièces)"
+                : !p.ItemIds.Any(gardes.ContainsKey) ? "aucune pièce équipable dans le builder (panoplie d'apparat ou pièces retirées)"
+                : null;
+            if (raison != null) panosRetirees.Add((p, raison));
+            return raison == null;
+        }).ToList();
+        int corrigesPano = 0;
+        foreach (var p in panoplies)
+            foreach (var iid in p.ItemIds)
+                // an item listed in a set but whose own itemSetId says otherwise: trust the set file (what Jondo applies)
+                if (gardes.TryGetValue(iid, out var ex) && ex.ItemSetId != p.Id) { ex.ItemSetId = p.Id; corrigesPano++; }
+        var piecesManquantes = panoplies.Where(p => p.ItemIds.Any(i => !gardes.ContainsKey(i))).ToList();
 
         // ---------- write ----------
         var json = new JsonSerializerOptions { DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull, Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
@@ -233,10 +259,14 @@ public sealed class Synchro
         Ligne("");
         Ligne($"Équipements exportés : {sortie.Count}");
         foreach (var g in sortie.GroupBy(x => x.Slot).OrderBy(g => g.Key)) Ligne($"  {g.Key,-10} {g.Count(),5}");
-        Ligne($"  dont nos ajouts (id >= 900000) : {sortie.Count(x => x.Id >= 900000)}");
-        Ligne($"  sans aucun effet : {sortie.Count(x => x.Effects.Count == 0 && x.SpecialSpellDescription == null)}");
+        Ligne($"  dont nos ajouts (id >= {PremierIdAjouts}) : {sortie.Count(x => x.Id >= PremierIdAjouts)}, dont {sortie.Count(x => x.Id >= PremierIdAjouts && x.Effects.Count == 0 && x.SpecialSpellDescription == null)} encore sans effet");
         Ligne($"  avec recette : {sortie.Count(x => x.Recipe.Count > 0)}, avec drop : {sortie.Count(x => x.Drop != null)}, avec effet spécial (sort) : {sortie.Count(x => x.SpecialSpellDescription != null)}");
-        Ligne($"Panoplies : {panoplies.Count} (appartenance corrigée d'après item_sets.json : {corrigesPano} objet(s))");
+        Ligne($"Objets retirés : {exclus.Count}");
+        foreach (var g in exclus.GroupBy(x => x.raison.StartsWith("panoplie retirée") ? "pièce d'une panoplie retirée" : x.raison).OrderByDescending(g => g.Count()))
+            Ligne($"  {g.Key} : {g.Count()}");
+        Ligne($"Panoplies : {panoplies.Count} gardées, {panosRetirees.Count} retirées (appartenance corrigée d'après item_sets.json : {corrigesPano} objet(s))");
+        foreach (var g in panosRetirees.GroupBy(x => x.raison)) Ligne($"  {g.Key} : {g.Count()}");
+        if (piecesManquantes.Count > 0) Ligne($"  ATTENTION : {piecesManquantes.Count} panoplie(s) gardée(s) avec des pièces absentes du builder (voir le rapport)");
         if (typesInconnus.Count > 0) Ligne($"Types d'objets inconnus (ignorés) : {string.Join(", ", typesInconnus.Select(kv => $"{kv.Key} x{kv.Value}"))}");
 
         // ---------- icons ----------
@@ -256,8 +286,18 @@ public sealed class Synchro
             effets.TryGetValue(kv.Key, out var e);
             Detail($"  {kv.Key,5} | {kv.Value,5} | {e?.Characteristic,4} | {e?.Category,2} | {e?.BonusType,2} | {TexteEffet(kv.Key)}");
         }
-        Detail("Objets de nos ajouts (id >= 900000) :");
-        foreach (var it in sortie.Where(x => x.Id >= 900000)) Detail($"  {it.Id} | {it.Slot,-9} | nv {it.Level,3} | {it.Name} | {it.Effects.Count} effet(s)");
+        Detail($"Objets de nos ajouts (id >= {PremierIdAjouts}) :");
+        foreach (var it in sortie.Where(x => x.Id >= PremierIdAjouts)) Detail($"  {it.Id} | {it.Slot,-9} | nv {it.Level,3} | {it.Name} | {it.Effects.Count} effet(s)");
+        Detail("Objets retirés (id | emplacement | niveau | nom | raison) :");
+        foreach (var (it, raison) in exclus.OrderBy(x => x.raison).ThenBy(x => x.item.Slot).ThenBy(x => x.item.Id))
+            Detail($"  {it.Id,6} | {it.Slot,-9} | nv {it.Level,3} | {it.Name} | {raison}");
+        Detail("Panoplies retirées (id | nom | raison) :");
+        foreach (var (p, raison) in panosRetirees) Detail($"  {p.Id,5} | {p.Name} | {raison}");
+        if (piecesManquantes.Count > 0)
+        {
+            Detail("Panoplies gardées avec des pièces absentes du builder :");
+            foreach (var p in piecesManquantes) Detail($"  {p.Id,5} | {p.Name} | absentes : {string.Join(", ", p.ItemIds.Where(i => !gardes.ContainsKey(i)))}");
+        }
 
         Ligne("");
         Ligne($"Terminé en {chrono.Elapsed.TotalSeconds:F1} s.");
@@ -298,6 +338,39 @@ public sealed class Synchro
             if (int.TryParse(Path.GetFileNameWithoutExtension(f), out var id) && !voulues.Contains(id)) { File.Delete(f); supprimees++; }
         Ligne($"Icônes ({o.Taille}) : {voulues.Count} nécessaires, {ecrites} écrites, {identiques} inchangées, {supprimees} supprimées (plus utilisées), {ajouts} venant de nos ajouts, {manquantes} introuvables");
         if (liste.Count > 0) Ligne($"  introuvables : {string.Join(", ", liste.Take(60))}{(liste.Count > 60 ? " ..." : "")}");
+    }
+
+    // ---------- exclusions (asked by the user on 2026-12-01) ----------
+
+    /// <summary>Our own items (Nos ajouts, imported from Wakfu, effects not defined yet): never removed by the rules below.</summary>
+    const int PremierIdAjouts = 910001;
+
+    /// <summary>Removed by id: GM test pets "Surpuissant Chacha de Combat (MJ)" and "Petit Chacha de Combat (MJ)".</summary>
+    static readonly HashSet<int> ObjetsExclus = new() { 6894, 6895 };
+
+    /// <summary>
+    /// Sets removed together with ALL their pieces: the 19 class sets (4 pieces with no displayed effect
+    /// + boots giving 1 PM; their spell bonuses are not shown by the builder) and the Panoplie Ankarton
+    /// (pieces without effects of their own).
+    /// </summary>
+    static readonly HashSet<int> PanopliesExclues = new()
+    {
+        81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 217, 218, 250, 370, 392, 430, 515,   // class sets
+        505,                                                                                  // Panoplie Ankarton
+    };
+
+    /// <summary>Why an item is left out of the builder, or null to keep it.</summary>
+    string RaisonExclusion(ObjetSortie it, Dictionary<int, int> panoParPiece, Dictionary<int, string> nomPano)
+    {
+        if (ObjetsExclus.Contains(it.Id)) return "retiré à la demande (liste d'exclusion)";
+        if (panoParPiece.TryGetValue(it.Id, out var sid)) return $"panoplie retirée : {nomPano.GetValueOrDefault(sid)}";
+        if (it.Id >= PremierIdAjouts) return null;
+        if (it.SpecialSpellDescription != null) return null;
+        if (it.Effects.Count == 0) return "aucun effet";
+        // a weapon that only deals its hit (damage/steal/heal rolls, push, AP/MP loss: effect category 2)
+        if (it.Slot == "arme" && it.Effects.All(e => effets.TryGetValue(e.EffectId, out var f) && f.Category == 2))
+            return "arme sans caractéristique (jets d'arme uniquement)";
+        return null;
     }
 
     // ---------- effects ----------
