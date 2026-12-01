@@ -6,8 +6,9 @@ using ClosedXML.Excel;
 
 // ListesExcel : WawaBuilder (data/items.json + data/sets.json, i.e. what the builder shows) -> Excel
 //   onglet 1 "Panoplies"           : une ligne par panoplie, rangées par niveau
-//   onglet 2 "Items sans panoplie" : objets hors panoplie, armes exclues (elles ont leur onglet)
-//   onglet 3 "Armes hors panoplie" : armes hors panoplie
+//   onglet 2 "Items sans panoplie" : objets officiels hors panoplie (sans armes), un type par colonne, par niveau
+//   onglet 3 "Armes hors panoplie" : armes officielles hors panoplie, une ligne par arme
+//   onglet 4 "Items Wakfu"         : nos objets importés de Wakfu (910001+), un type par colonne, par niveau
 // ListesExcel [--builder <dossier WawaBuilder>] [--sortie <fichier.xlsx>]
 
 Console.OutputEncoding = Encoding.UTF8;
@@ -68,27 +69,13 @@ Note(ws1, "A1", "Niveau de la pièce la plus haute de la panoplie (comme dans le
 Note(ws1, "C1", $"Les {panoplies.Count} panoplies présentes dans WawaBuilder (données du {dateDonnees}), rangées par niveau puis par nom.");
 Note(ws1, ColonneLettre(entetes1.Count) + "1", "Bonus quand toutes les pièces sont équipées (bonus des paliers inférieurs non listés).");
 
-// ---------- 2. Items sans panoplie (hors armes) ----------
-var sansPano = objets.Where(o => o.ItemSetId <= 0).ToList();
+// ---------- 2. Items sans panoplie (hors armes, hors objets Wakfu) : un type par colonne ----------
+// Our Wakfu imports (910001+) have their own tab (4), weapons theirs (3).
+var sansPano = objets.Where(o => o.ItemSetId <= 0 && o.Id < PremierIdAjouts).ToList();
+var itemsSansPano = sansPano.Where(o => o.Slot != "arme").ToList();
 var ws2 = wb.Worksheets.Add("Items sans panoplie");
-var entetes2 = new List<string> { "Niveau", "ID", "Nom", "Emplacement", "Type", "Effets", "Effet spécial", "Origine" };
-Entetes(ws2, entetes2);
-ligne = 2;
-foreach (var o in sansPano.Where(o => o.Slot != "arme").OrderBy(o => o.Level).ThenBy(o => OrdreEmplacement(o)).ThenBy(o => o.Name, fr))
-{
-    ws2.Cell(ligne, 1).Value = o.Level;
-    ws2.Cell(ligne, 2).Value = o.Id;
-    ws2.Cell(ligne, 3).Value = o.Name;
-    ws2.Cell(ligne, 4).Value = Emplacement(o);
-    ws2.Cell(ligne, 5).Value = o.TypeName;
-    EcrireEffets(ws2.Cell(ligne, 6), o, o.Effects);
-    ws2.Cell(ligne, 7).Value = EffetSpecial(o);
-    ws2.Cell(ligne, 8).Value = o.Id >= PremierIdAjouts ? "Nos ajouts (Wakfu)" : "Officiel";
-    ligne++;
-}
-Finir(ws2, "ItemsSansPanoplie", entetes2.Count, ligne - 1, new[] { "Effets", "Effet spécial" }, 70);
-Note(ws2, "C1", $"Objets de WawaBuilder qui n'appartiennent à aucune panoplie (données du {dateDonnees}), armes exclues : elles sont dans l'onglet « Armes hors panoplie ». Rangés par niveau, puis emplacement, puis nom.");
-Note(ws2, "H1", $"Nos ajouts (Wakfu) = objets importés de Wakfu (ids {PremierIdAjouts} et plus), dont les effets ne sont pas encore définis.");
+int lignes2 = Grille(ws2, itemsSansPano, o => o.Name, fr);
+Note(ws2, "A1", $"Objets officiels de WawaBuilder qui n'appartiennent à aucune panoplie (données du {dateDonnees}), sans les armes (onglet « Armes hors panoplie ») ni nos objets Wakfu (onglet « Items Wakfu »). Une colonne par type d'objet (nombre d'objets entre parenthèses) ; les lignes vont par niveau croissant, un niveau peut prendre plusieurs lignes quand plusieurs objets d'un même type l'ont. Le filtre de la colonne Niveau isole un niveau.");
 
 // ---------- 3. Armes hors panoplie ----------
 var ws3 = wb.Worksheets.Add("Armes hors panoplie");
@@ -114,19 +101,91 @@ foreach (var o in sansPano.Where(o => o.Slot == "arme").OrderBy(o => o.Level).Th
     ligne++;
 }
 Finir(ws3, "ArmesHorsPanoplie", entetes3.Count, ligne - 1, new[] { "Dégâts", "Caractéristiques", "Effet spécial" }, 55);
-Note(ws3, "C1", $"Armes de WawaBuilder qui n'appartiennent à aucune panoplie (données du {dateDonnees}), rangées par niveau, puis type, puis nom.");
+Note(ws3, "C1", $"Armes officielles de WawaBuilder qui n'appartiennent à aucune panoplie (données du {dateDonnees}), rangées par niveau, puis type, puis nom. Nos armes Wakfu sont dans l'onglet « Items Wakfu ».");
 Note(ws3, "K1", "Jets de l'arme (dégâts, vol, soin, poussée, retrait PA/PM), sans les bonus du personnage.");
+
+// ---------- 4. Items Wakfu (nos ajouts 910001+) : un type par colonne ----------
+var wakfu = objets.Where(o => o.Id >= PremierIdAjouts).ToList();
+var ws4 = wb.Worksheets.Add("Items Wakfu");
+int lignes4 = Grille(ws4, wakfu, o => $"{o.Name} ({o.Id})", fr);
+Note(ws4, "A1", $"Nos objets importés de Wakfu (ids {PremierIdAjouts} et plus, données du {dateDonnees}), armes comprises ; l'id est entre parenthèses après le nom. Une colonne par type d'objet (nombre d'objets entre parenthèses) ; les lignes vont par niveau croissant, un niveau peut prendre plusieurs lignes. Effets pas encore définis dans Jondo.");
 
 wb.Worksheet(1).SetTabActive();
 try { wb.SaveAs(sortie); }
 catch (IOException ex) { Console.Error.WriteLine($"Impossible d'écrire {sortie} (fichier ouvert dans Excel ?) : {ex.Message}"); return 1; }
 Console.WriteLine($"{sortie}");
 Console.WriteLine($"  Panoplies : {panoplies.Count} lignes");
-Console.WriteLine($"  Items sans panoplie : {sansPano.Count(o => o.Slot != "arme")} lignes");
+Console.WriteLine($"  Items sans panoplie : {itemsSansPano.Count} objets sur {lignes2} lignes");
 Console.WriteLine($"  Armes hors panoplie : {sansPano.Count(o => o.Slot == "arme")} lignes");
+Console.WriteLine($"  Items Wakfu : {wakfu.Count} objets sur {lignes4} lignes");
 return 0;
 
 // ---------- helpers ----------
+
+/// <summary>
+/// One column per item type (slot order, then type id), rows by ascending level. Each level is a block of
+/// as many rows as its most numerous type; blocks are shaded alternately. Returns the number of data rows.
+/// </summary>
+static int Grille(IXLWorksheet ws, List<Objet> objets, Func<Objet, string> texte, StringComparer fr)
+{
+    var types = objets.GroupBy(o => o.TypeName ?? $"Type {o.TypeId}")
+        .Select(g => (nom: g.Key, ordre: g.Min(o => OrdreSlot(o.Slot) * 1000 + Math.Min(o.TypeId, 999)), nb: g.Count()))
+        .OrderBy(t => t.ordre).ThenBy(t => t.nom, fr).ToList();
+    ws.Cell(1, 1).Value = "Niveau";
+    for (int c = 0; c < types.Count; c++) ws.Cell(1, c + 2).Value = $"{types[c].nom} ({types[c].nb})";
+    int nbCol = types.Count + 1, ligne = 2;
+    bool alterne = false;
+    var fond = XLColor.FromHtml("#E9EEF6");
+    var bord = XLColor.FromHtml("#9AA5B5");
+    foreach (var niveau in objets.Select(o => o.Level).Distinct().OrderBy(n => n))
+    {
+        var listes = types.Select(t => objets.Where(o => o.Level == niveau && (o.TypeName ?? $"Type {o.TypeId}") == t.nom)
+            .OrderBy(o => o.Name, fr).ThenBy(o => o.Id).ToList()).ToList();
+        int n = listes.Max(l => l.Count), debut = ligne;
+        for (int k = 0; k < n; k++, ligne++)
+        {
+            ws.Cell(ligne, 1).Value = niveau;
+            for (int c = 0; c < types.Count; c++)
+                if (k < listes[c].Count) ws.Cell(ligne, c + 2).Value = texte(listes[c][k]);
+        }
+        var bloc = ws.Range(debut, 1, ligne - 1, nbCol);
+        if (alterne) bloc.Style.Fill.BackgroundColor = fond;
+        bloc.FirstRow().Style.Border.TopBorder = XLBorderStyleValues.Thin;
+        bloc.FirstRow().Style.Border.TopBorderColor = bord;
+        ws.Cell(debut, 1).Style.Font.Bold = true;
+        if (n > 1) ws.Range(debut + 1, 1, ligne - 1, 1).Style.Font.FontColor = XLColor.FromHtml("#8A8A8A");
+        alterne = !alterne;
+    }
+    int derniere = Math.Max(ligne - 1, 2);
+    var entete = ws.Range(1, 1, 1, nbCol);
+    entete.Style.Font.Bold = true;
+    entete.Style.Font.FontColor = XLColor.White;
+    entete.Style.Fill.BackgroundColor = XLColor.FromHtml("#4472C4");
+    entete.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+    entete.Style.Alignment.Vertical = XLAlignmentVerticalValues.Center;
+    entete.Style.Alignment.WrapText = true;
+    ws.Row(1).Height = 28;
+    ws.Range(2, 1, derniere, nbCol).Style.Alignment.Vertical = XLAlignmentVerticalValues.Top;
+    ws.Range(1, 1, derniere, 1).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+    ws.Range(1, 1, derniere, nbCol).SetAutoFilter();
+    ws.SheetView.Freeze(1, 1);
+    ws.Column(1).Width = 9;
+    for (int c = 2; c <= nbCol; c++)
+    {
+        var col = ws.Column(c);
+        col.AdjustToContents(1, derniere);
+        col.Width = Math.Clamp(col.Width + 2, 14, 38);
+        if (col.Width >= 38) ws.Range(2, c, derniere, c).Style.Alignment.WrapText = true;
+    }
+    return ligne - 2;
+}
+
+static int OrdreSlot(string slot) => slot switch
+{
+    "coiffe" => 0, "cape" => 1, "amulette" => 2, "anneau" => 3, "ceinture" => 4, "bottes" => 5,
+    "bouclier" => 6, "arme" => 7, "familier" => 8, "dofus" => 9, _ => 10,
+};
+
 static void Entetes(IXLWorksheet ws, List<string> titres)
 {
     for (int i = 0; i < titres.Count; i++) ws.Cell(1, i + 1).Value = titres[i];
@@ -199,21 +258,6 @@ static List<Effet> BonusComplet(Panoplie p)
     if (n >= 1 && n <= p.Bonuses.Count && p.Bonuses[n - 1]?.Count > 0) return p.Bonuses[n - 1];
     return p.Bonuses.LastOrDefault(t => t?.Count > 0) ?? new();
 }
-
-static string Emplacement(Objet o) => o.Slot switch
-{
-    "coiffe" => "Coiffe", "cape" => "Cape", "amulette" => "Amulette", "anneau" => "Anneau", "ceinture" => "Ceinture",
-    "bottes" => "Bottes", "bouclier" => "Bouclier", "arme" => "Arme",
-    "familier" => o.TypeId is 331 or 332 or 333 ? "Monture" : o.TypeId == 121 ? "Montilier" : "Familier",
-    "dofus" => o.TypeId == 151 ? "Trophée" : o.TypeId == 217 ? "Prysmaradite" : "Dofus",
-    _ => o.Slot,
-};
-
-static int OrdreEmplacement(Objet o) => Emplacement(o) switch
-{
-    "Coiffe" => 0, "Cape" => 1, "Amulette" => 2, "Anneau" => 3, "Ceinture" => 4, "Bottes" => 5, "Bouclier" => 6,
-    "Familier" => 7, "Montilier" => 8, "Monture" => 9, "Dofus" => 10, "Trophée" => 11, "Prysmaradite" => 12, _ => 13,
-};
 
 // Same wording as the builder's item cards (app.js effectHtml / stripSign / LABEL_CANONICALIZE).
 static bool EstJetArme(Effet e) => (e.Label ?? "").Trim().StartsWith("(") || e.EffectId == 127;

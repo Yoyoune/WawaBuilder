@@ -27,7 +27,9 @@ puis ouvrir <http://localhost:8131/>.
 `dotnet run --project outils\ListesExcel -c Release` (depuis ce dossier) écrit
 `D:\Dofus 3\WawaBuilder - Panoplies et objets.xlsx` à partir de ce que contient le builder (`data\`) :
 onglet « Panoplies » (une ligne par panoplie, rangées par niveau = niveau de la pièce la plus haute),
-« Items sans panoplie » (hors armes) et « Armes hors panoplie ». Le relancer après une synchro.
+« Items sans panoplie » (objets officiels hors armes, un type d'objet par colonne, lignes par niveau),
+« Armes hors panoplie » (armes officielles, une ligne par arme) et « Items Wakfu » (nos objets 910001+,
+un type d'objet par colonne, lignes par niveau). Le relancer après une synchro.
 Option `--sortie <fichier.xlsx>` pour écrire ailleurs (fermer le fichier dans Excel avant).
 
 ## Ce que la synchro lit
