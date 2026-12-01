@@ -10,15 +10,20 @@ using ClosedXML.Excel;
 //   onglet 3 "Armes hors panoplie" : armes officielles hors panoplie, une ligne par arme
 //   onglet 4 "Items Wakfu"         : nos objets importés de Wakfu (910001+), un type par colonne, par niveau
 // ListesExcel [--builder <dossier WawaBuilder>] [--sortie <fichier.xlsx>]
+// ListesExcel --rouges <fichier.xlsx> [--appliquer]   : ce qui est marqué en rouge -> outils\WawaSync\exclusions.json (voir Rouges.cs)
 
 Console.OutputEncoding = Encoding.UTF8;
 string builder = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", ".."));
 string sortie = @"D:\Dofus 3\WawaBuilder - Panoplies et objets.xlsx";
+string fichierRouges = null;
+bool appliquer = false;
 for (int i = 0; i < args.Length; i++)
 {
     if (args[i] == "--builder" && i + 1 < args.Length) builder = Path.GetFullPath(args[++i]);
     else if (args[i] == "--sortie" && i + 1 < args.Length) sortie = Path.GetFullPath(args[++i]);
-    else { Console.Error.WriteLine("ListesExcel [--builder <dossier WawaBuilder>] [--sortie <fichier.xlsx>]"); return 2; }
+    else if (args[i] == "--rouges" && i + 1 < args.Length) fichierRouges = Path.GetFullPath(args[++i]);
+    else if (args[i] == "--appliquer") appliquer = true;
+    else { Console.Error.WriteLine("ListesExcel [--builder <dossier WawaBuilder>] [--sortie <fichier.xlsx>]\nListesExcel --rouges <fichier.xlsx> [--appliquer]"); return 2; }
 }
 string itemsJson = Path.Combine(builder, "data", "items.json"), setsJson = Path.Combine(builder, "data", "sets.json");
 if (!File.Exists(itemsJson) || !File.Exists(setsJson)) { Console.Error.WriteLine("data/items.json ou data/sets.json introuvable dans " + builder); return 1; }
@@ -30,6 +35,7 @@ var parId = objets.ToDictionary(o => o.Id);
 var fr = StringComparer.Create(new CultureInfo("fr-FR"), true);
 string dateDonnees = File.GetLastWriteTime(itemsJson).ToString("dd/MM/yyyy HH:mm");
 const int PremierIdAjouts = 910001;
+if (fichierRouges != null) return Rouges.Executer(fichierRouges, builder, appliquer, objets, panoplies);
 
 using var wb = new XLWorkbook();
 wb.Style.Font.FontName = "Arial";

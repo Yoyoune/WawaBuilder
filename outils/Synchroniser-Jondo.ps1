@@ -39,7 +39,7 @@ if ($LASTEXITCODE -ne 0) { Write-Host "WawaSync a échoué (code $LASTEXITCODE).
 Push-Location $racine
 try {
     if (-not (Test-Path (Join-Path $racine ".git"))) { Write-Host "Pas de dépôt git ici : rien à publier."; return }
-    $changements = git status --porcelain -- data icons
+    $changements = git status --porcelain -- data icons outils/WawaSync/exclusions.json
     if (-not $changements) {
         Write-Host "`nAucun changement : WawaBuilder est déjà à jour avec Jondo." -ForegroundColor Green
         return
@@ -54,7 +54,7 @@ try {
         $Publier = $reponse -match '^[oOyY]'
     }
     if ($Publier) {
-        git add -A -- data icons
+        git add -A -- data icons outils/WawaSync/exclusions.json
         git commit -m "Synchro Jondo du $(Get-Date -Format 'yyyy-MM-dd HH:mm')" | Out-Null
         git push
         if ($LASTEXITCODE -eq 0) { Write-Host "Publié. GitHub Pages met à jour le site en 1 à 2 minutes." -ForegroundColor Green }

@@ -1,0 +1,4917 @@
+{
+  "commentaire": "Exclusions de WawaBuilder, lues par WawaSync à chaque synchro. panoplies = panoplie ET toutes ses pièces retirées ; objets = objets retirés un par un (même nos objets Wakfu). Les règles générales (objets sans effet, armes sans caractéristique, panoplies sans pièce) sont dans le code.",
+  "panoplies": [
+    {
+      "id": 10,
+      "nom": "Panoplie Végétatif",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 19,
+      "nom": "Panoplie du Chef Bwork",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 20,
+      "nom": "Panoplie du Chef Crocodaille",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 21,
+      "nom": "Panoplie du Sanglier",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 32,
+      "nom": "Panoplie du Mulou",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 38,
+      "nom": "Panoplie O'Boul",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 41,
+      "nom": "Panoplie du Kitsou",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 42,
+      "nom": "Panodindo",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 43,
+      "nom": "Panoplie du Boufcoul",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 44,
+      "nom": "Panoplie du Koulosse",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 46,
+      "nom": "Panoplie du Koalak",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 58,
+      "nom": "Panoplie du Dragon Cochon",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 59,
+      "nom": "Panoplie du Mominotor",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 69,
+      "nom": "Panoplie du Boune",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 81,
+      "nom": "Panoplie Téméraire",
+      "raison": "panoplie de classe (demande du 2026-12-01)"
+    },
+    {
+      "id": 82,
+      "nom": "Panoplie du Prince des voleurs",
+      "raison": "panoplie de classe (demande du 2026-12-01)"
+    },
+    {
+      "id": 83,
+      "nom": "Panoplie Altruiste",
+      "raison": "panoplie de classe (demande du 2026-12-01)"
+    },
+    {
+      "id": 84,
+      "nom": "Panoplie de l'Innombrable",
+      "raison": "panoplie de classe (demande du 2026-12-01)"
+    },
+    {
+      "id": 85,
+      "nom": "Panoplie Vénérable",
+      "raison": "panoplie de classe (demande du 2026-12-01)"
+    },
+    {
+      "id": 86,
+      "nom": "Panoplie Intemporelle",
+      "raison": "panoplie de classe (demande du 2026-12-01)"
+    },
+    {
+      "id": 87,
+      "nom": "Panoplie Exsangue",
+      "raison": "panoplie de classe (demande du 2026-12-01)"
+    },
+    {
+      "id": 88,
+      "nom": "Panoplie de Gouttière",
+      "raison": "panoplie de classe (demande du 2026-12-01)"
+    },
+    {
+      "id": 89,
+      "nom": "Panoplie Criminelle",
+      "raison": "panoplie de classe (demande du 2026-12-01)"
+    },
+    {
+      "id": 90,
+      "nom": "Panoplie Sauvage",
+      "raison": "panoplie de classe (demande du 2026-12-01)"
+    },
+    {
+      "id": 91,
+      "nom": "Panoplie Indestructible",
+      "raison": "panoplie de classe (demande du 2026-12-01)"
+    },
+    {
+      "id": 92,
+      "nom": "Panoplie Ethylique",
+      "raison": "panoplie de classe (demande du 2026-12-01)"
+    },
+    {
+      "id": 144,
+      "nom": "Panoplie de Grüt",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 145,
+      "nom": "Panoplie de Kocksis",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 146,
+      "nom": "Panoplie de Gobeuf",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 147,
+      "nom": "Panoplie de Laikteur",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 148,
+      "nom": "Panoplie de Rekto Topi",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 149,
+      "nom": "Panoplie de Grizou",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 150,
+      "nom": "Panoplie de l'intrépide",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 156,
+      "nom": "Panoplie de Rapine",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 158,
+      "nom": "Panoplie d'Hectaupe",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 180,
+      "nom": "Panoplie de Grouillot",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 182,
+      "nom": "Panoplie de Rapiat",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 183,
+      "nom": "Panoplie de Kubitus",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 198,
+      "nom": "Panoplie de Traçon",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 201,
+      "nom": "Panoplie de Kalkanéus",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 203,
+      "nom": "Panoplie d'Haku",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 209,
+      "nom": "Panoplie de Guten Tak",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 214,
+      "nom": "Panoplie de Nowel",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 217,
+      "nom": "Panoplie Explosive",
+      "raison": "panoplie de classe (demande du 2026-12-01)"
+    },
+    {
+      "id": 218,
+      "nom": "Panoplie Lunatique",
+      "raison": "panoplie de classe (demande du 2026-12-01)"
+    },
+    {
+      "id": 229,
+      "nom": "Panoplie de Daïgoro",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 232,
+      "nom": "Panoplie du Glutin",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 250,
+      "nom": "Panoplie Submersible",
+      "raison": "panoplie de classe (demande du 2026-12-01)"
+    },
+    {
+      "id": 255,
+      "nom": "Panoplie Rose",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 257,
+      "nom": "Panoplie d'Oshimo",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 261,
+      "nom": "Panoplie d'Hel Munster",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 272,
+      "nom": "Panoplie Cryochrone",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 279,
+      "nom": "Panoplie Vicieuse",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 285,
+      "nom": "Panoplie du Kanimate",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 286,
+      "nom": "Panoplie de Maître Nabur",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 293,
+      "nom": "Panoplie du Wabbit",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 319,
+      "nom": "Panoplie du Cartographe",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 321,
+      "nom": "Panoplie Obscure",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 322,
+      "nom": "Panoplie d'Ombre",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 323,
+      "nom": "Panoplie du Père Fwetar",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 324,
+      "nom": "Panoplie de Flèche Mauve",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 333,
+      "nom": "Panoplie du Lévitrof",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 334,
+      "nom": "Panoplie du Kamasterisk",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 345,
+      "nom": "Panoplie des Malveilleurs",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 355,
+      "nom": "Panoplie des égarés",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 370,
+      "nom": "Panoplie Transcendante",
+      "raison": "panoplie de classe (demande du 2026-12-01)"
+    },
+    {
+      "id": 376,
+      "nom": "Panoplie des Âmes",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 392,
+      "nom": "Panoplie Quadramentale",
+      "raison": "panoplie de classe (demande du 2026-12-01)"
+    },
+    {
+      "id": 413,
+      "nom": "Poulplie",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 416,
+      "nom": "Panoplie de l'Indicible",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 417,
+      "nom": "Panoplie Luminescente",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 430,
+      "nom": "Panoplie Enragée",
+      "raison": "panoplie de classe (demande du 2026-12-01)"
+    },
+    {
+      "id": 436,
+      "nom": "Panoplie de la Goule",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 437,
+      "nom": "Panoplie du Scorbute",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 446,
+      "nom": "Panoplie de l'Esprit Salvateur",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 451,
+      "nom": "Panoplie Brûlâme",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 505,
+      "nom": "Panoplie Ankarton",
+      "raison": "pièces sans effet propre (demande du 2026-12-01)"
+    },
+    {
+      "id": 515,
+      "nom": "Panoplie de l'Héritage",
+      "raison": "panoplie de classe (demande du 2026-12-01)"
+    },
+    {
+      "id": 863,
+      "nom": "Panoplie Tétriste",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 864,
+      "nom": "Panoplie de l'Envahisseur",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 865,
+      "nom": "Pacmanoplie",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 866,
+      "nom": "Panoplong",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 867,
+      "nom": "Panoplie de Khan Karkass",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 870,
+      "nom": "Panoplie prototype du pilote",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 871,
+      "nom": "Panoplie de Boufbowl",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 872,
+      "nom": "Pompanoplie",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 873,
+      "nom": "Panoplie améliorée du pilote",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 874,
+      "nom": "Panoplie Verréhor",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 875,
+      "nom": "Panoplie des Grocoricos",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 876,
+      "nom": "Panoplie des Pamous",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 877,
+      "nom": "Panoplie des Zoblaks",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 878,
+      "nom": "Panoplie des Redroz",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 879,
+      "nom": "Panoplie du Molosse",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 880,
+      "nom": "Panoplie du Corbeau Noir",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 881,
+      "nom": "Clémentopanoplie",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 882,
+      "nom": "Givranoplie",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 883,
+      "nom": "Panoplie de la Denrée",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 884,
+      "nom": "Panoplie du Monarque",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 885,
+      "nom": "Panoplie du Parrain",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 887,
+      "nom": "Panoplie des 1001 Griffes",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 889,
+      "nom": "Panoplie Dragocourse",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 890,
+      "nom": "Panoplie de Peggy la Porkass",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 891,
+      "nom": "Ma petite panoplie",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 892,
+      "nom": "Panoplie Siks Won Naïne",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 893,
+      "nom": "Panoplie Mace",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 894,
+      "nom": "Panoplie Sleump",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 895,
+      "nom": "Panoplie de Slait",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 897,
+      "nom": "Panoplie du Real Boitar",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 898,
+      "nom": "Panoplie des Bouftons Rouges",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 899,
+      "nom": "Yugoplie",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 901,
+      "nom": "Chispanoplie",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 902,
+      "nom": "Golpanoplie",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 903,
+      "nom": "Panoplie Paupayahn",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 904,
+      "nom": "Méganoplie",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 905,
+      "nom": "Panoplie Vioutifoule",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 906,
+      "nom": "Panoplie de Stroud",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 907,
+      "nom": "Gladianoplie",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 908,
+      "nom": "Panoplie du Tétounik",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 909,
+      "nom": "Printanoplie",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 910,
+      "nom": "Panoplie Mijotée",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 913,
+      "nom": "Panoplie Cristalline",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 914,
+      "nom": "Panoplie Papayou",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 915,
+      "nom": "Panoplie de Gadjète",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 919,
+      "nom": "Panokami",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 921,
+      "nom": "Glaglanoplie",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 922,
+      "nom": "Diplanoplie",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 923,
+      "nom": "Panoplisonnier",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 924,
+      "nom": "Panoplinokio",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 925,
+      "nom": "Panoplie Stroplante",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 926,
+      "nom": "Plumoplie",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 928,
+      "nom": "Panoplie Chauffe-souris",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 931,
+      "nom": "Krosmanoplie",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 945,
+      "nom": "Panoplie de Grilliane",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 947,
+      "nom": "Panoplie de Pol Ouatnos",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 965,
+      "nom": "Panoplie du frigostien curieux",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 973,
+      "nom": "Panoplie Superstitieuse",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 975,
+      "nom": "Panoplie du frigostien douteux",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 978,
+      "nom": "Panoplie du frigostien envoûtant",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 987,
+      "nom": "Panododo",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 992,
+      "nom": "Âme de Crocoburio",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 998,
+      "nom": "Panoplie Ouginakale",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    },
+    {
+      "id": 1001,
+      "nom": "Panoplie Yéyé",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02)"
+    }
+  ],
+  "objets": [
+    {
+      "id": 49,
+      "nom": "Épée de Fouraille",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 55,
+      "nom": "Épée d'Alle",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 58,
+      "nom": "La Triste Lame",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 62,
+      "nom": "Épée d'Ha",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 65,
+      "nom": "Goultard",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 66,
+      "nom": "La crinière de Badoul",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 67,
+      "nom": "Le Tranchant Infernal",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 70,
+      "nom": "Amulette du Hibou",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 77,
+      "nom": "Amulette de l'Ours",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 84,
+      "nom": "Amulette du Mulou",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 91,
+      "nom": "Arc de Boisaille",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 103,
+      "nom": "Anneau de Sagesse",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 112,
+      "nom": "Anneau de Chance",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 121,
+      "nom": "Anneau d'Agilité",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 130,
+      "nom": "L'Ecrabouilleur de Iop",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 134,
+      "nom": "Baguette de Boisaille",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 140,
+      "nom": "Bâton de Boisaille",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 147,
+      "nom": "Marteau de Boisaille",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 153,
+      "nom": "Pelle de Boisaille",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 156,
+      "nom": "Ceinture de Puissance",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 157,
+      "nom": "La Gougnole",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 158,
+      "nom": "La Destinée Dorée",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 161,
+      "nom": "La Célébrité",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 165,
+      "nom": "Baguette de Glace",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 181,
+      "nom": "Baguette des Cieux",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 183,
+      "nom": "Bâton Feuillu",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 188,
+      "nom": "Bâton Kouyu",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 194,
+      "nom": "Bâton Spirituel",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 201,
+      "nom": "Hook",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 202,
+      "nom": "Razielle",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 203,
+      "nom": "Ceinture du Tot",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 208,
+      "nom": "Dagues de Fouraille",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 214,
+      "nom": "Dagues de Croclage",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 218,
+      "nom": "Bashers",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 219,
+      "nom": "Blessdags",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 220,
+      "nom": "Chakra Style",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 224,
+      "nom": "Marteau de Raclage",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 230,
+      "nom": "Marteau d'Ivoire",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 234,
+      "nom": "Ragnarok",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 235,
+      "nom": "Cerberus",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 236,
+      "nom": "Barabas",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 241,
+      "nom": "Pelle de Crapouille",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 247,
+      "nom": "Pelle de Rapage",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 255,
+      "nom": "Ceinture Vitalesque",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 259,
+      "nom": "Ceinture Forcesque",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 263,
+      "nom": "Ceinture Agilesque",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 267,
+      "nom": "Arc Déroutant",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 270,
+      "nom": "Xaveur",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 271,
+      "nom": "Le Marteau du Chafer",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 272,
+      "nom": "Nomoon",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 273,
+      "nom": "La Corde de Yamato",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 278,
+      "nom": "Anneau des Rocheuses",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 279,
+      "nom": "La Larme du Bouftou",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 280,
+      "nom": "Collier de l'Arc en Ciel",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 296,
+      "nom": "Pelle du Craqueleur",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 298,
+      "nom": "Sandales Tofuesques",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 299,
+      "nom": "Bottes de Faillete",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 320,
+      "nom": "Bâton du Tabi",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 324,
+      "nom": "Amulette de Krokette",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 325,
+      "nom": "Amulette du Sram",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 327,
+      "nom": "Lame du Gob-Trotteur",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 328,
+      "nom": "Koupe-koupe",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 329,
+      "nom": "Arc de Triomphe",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 331,
+      "nom": "Arc Hancihaile",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 332,
+      "nom": "Arc de Jeanne",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 333,
+      "nom": "Baguette Deuh-Pain",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 334,
+      "nom": "Baguette de Liriel",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 336,
+      "nom": "Bâton du Grand Pa Wabbit",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 339,
+      "nom": "Lame du Chafer",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 340,
+      "nom": "Leurnettes",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 341,
+      "nom": "Dagues Eurfolles",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 342,
+      "nom": "Marteau Pickeur",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 346,
+      "nom": "Anneau Rak",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 347,
+      "nom": "Rhizome Doré",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 348,
+      "nom": "Bottes de Céleri-Thé",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 354,
+      "nom": "La Klebik",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 355,
+      "nom": "L'Anneau de Valeur",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 356,
+      "nom": "Ceinture d'Endurance",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 357,
+      "nom": "La Queue",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 358,
+      "nom": "La Queue Infernale",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 359,
+      "nom": "L'Ecaliseur",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 436,
+      "nom": "Bâton en Racine d'Abraknyde",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 455,
+      "nom": "Marteau de l'Aurore",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 456,
+      "nom": "Tueuse de Chênes",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 458,
+      "nom": "Amulette du Chafer",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 469,
+      "nom": "Baguette en Racine d'Abraknyde",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 478,
+      "nom": "Élagueuse de Charme",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 484,
+      "nom": "Pelle Teuze",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 502,
+      "nom": "Trancheuse d'If",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 515,
+      "nom": "Boulgourde des Clairières",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 592,
+      "nom": "Corde d'Ivan Nowé",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 610,
+      "nom": "Amulette en Crabe",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 616,
+      "nom": "Amulette du Marin",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 617,
+      "nom": "Amulette du Pirate",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 619,
+      "nom": "Bâton du Maître des Bouftous",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 620,
+      "nom": "Découpeuse de Kralamoure",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 629,
+      "nom": "Chapeau Pointu",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 638,
+      "nom": "Amulette du Pêcheur de Somoon",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 639,
+      "nom": "Amulette des Abîmes",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 640,
+      "nom": "Arc des Rivages",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 657,
+      "nom": "Bâton du Maître des Tofus",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 658,
+      "nom": "Bâton du Maître des Tabis",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 673,
+      "nom": "Mangeuse de Châtaignier",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 674,
+      "nom": "Fendeuse de Merisier",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 675,
+      "nom": "Trancheuse de Noyer",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 677,
+      "nom": "Cape du Pirate",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 696,
+      "nom": "La Coiffe du Ploukosse",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 697,
+      "nom": "Makroute",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 698,
+      "nom": "Choipo Podlard",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 699,
+      "nom": "Le Troma",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 700,
+      "nom": "Pandawa",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 701,
+      "nom": "Le Oiram",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 703,
+      "nom": "Dora",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 709,
+      "nom": "Lorko Kasko",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 710,
+      "nom": "Korko Klako",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 711,
+      "nom": "Jouik Krampe",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 733,
+      "nom": "Bottes de Ragalde",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 734,
+      "nom": "Ceinture de Sécurité",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 742,
+      "nom": "Bâton Cornu",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 754,
+      "nom": "Cape du Vampire",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 758,
+      "nom": "Cape du Justicier",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 759,
+      "nom": "Cape du Poolay Chogrelotant",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 765,
+      "nom": "Faux de Farle Ingalsse",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 766,
+      "nom": "Koliet Aclou",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 767,
+      "nom": "Gantie Royal",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 768,
+      "nom": "Camaïneux",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 769,
+      "nom": "Einekeineux",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 771,
+      "nom": "Mangeuse de Frêne",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 772,
+      "nom": "Cape Edépée",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 773,
+      "nom": "Cape Ellinie",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 774,
+      "nom": "Cape Ulais",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 775,
+      "nom": "Cape Abilité",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 778,
+      "nom": "Cape de Mori Arty",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 779,
+      "nom": "Cape Maj'Hic",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 781,
+      "nom": "Cape Itou Lascione",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 782,
+      "nom": "Agride",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 783,
+      "nom": "Amulette du Bûcheron",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 784,
+      "nom": "Bottes du Chat Buté",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 785,
+      "nom": "Anneau Fortifiant",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 786,
+      "nom": "Pendentif du Hibou Chétif",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 787,
+      "nom": "Anneau Rexik",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 789,
+      "nom": "Ceinture du Kobeer",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 790,
+      "nom": "Cape de Bonne Espérance",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 791,
+      "nom": "Abraknydi Vivitus",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 821,
+      "nom": "Épée Sacrée",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 824,
+      "nom": "Épée du Chevalier",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 827,
+      "nom": "Lame du Bwork",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 828,
+      "nom": "Arc Sifflant",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 829,
+      "nom": "Arc Hade",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 832,
+      "nom": "Baguette d'Intelligence",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 837,
+      "nom": "Bottes de Kluh",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 849,
+      "nom": "Anneau Forcesque",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 850,
+      "nom": "Anneau Agilesque",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 851,
+      "nom": "Anneau Vitalesque",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 852,
+      "nom": "Petit Anneau Magique",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 853,
+      "nom": "Petit Anneau du Chanceux",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 856,
+      "nom": "Grenouillette",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 860,
+      "nom": "Ceinture de Chance",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 861,
+      "nom": "Bottes de Force",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 862,
+      "nom": "Sandales d'Intelligence",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 863,
+      "nom": "Bottes Agilesques",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 864,
+      "nom": "Bottes de Chance",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 889,
+      "nom": "Bottes de Concentration",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 892,
+      "nom": "Bottes du Bouftou",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 896,
+      "nom": "Dagues Sylvestres",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 900,
+      "nom": "Dagues Aiguisées",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 905,
+      "nom": "Bottes de Klime",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 910,
+      "nom": "Bottes d'Hogmeiser",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 911,
+      "nom": "Bottes Usées d'Hogmeiser",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 912,
+      "nom": "Bottes Dorées d'Hogmeiser",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 916,
+      "nom": "Amulette de Silicate",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 917,
+      "nom": "La Feuille d'Automne",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 919,
+      "nom": "Dagues Ancestrales",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 923,
+      "nom": "Fendeuse d'Abraknyde",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 924,
+      "nom": "Puissantes Bottes de Klime",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 927,
+      "nom": "Fendeuse d'Abraknyde Ancestral",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 928,
+      "nom": "Lame d'Ogralimde",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 934,
+      "nom": "Cape de Rougeur",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 937,
+      "nom": "Cape Bleutée",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 940,
+      "nom": "Louffeur",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 941,
+      "nom": "Bandeau Komintot",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 942,
+      "nom": "Lisseur",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 947,
+      "nom": "Cape Sombre",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 949,
+      "nom": "Bandeau de Vitalité",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 952,
+      "nom": "Cape du Mulou Fou",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 954,
+      "nom": "La Samoulaille",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 955,
+      "nom": "Cape Hilère",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 956,
+      "nom": "Cape Rice",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 957,
+      "nom": "La Boufteuse",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 976,
+      "nom": "Citwouille",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 1029,
+      "nom": "Couteau à Stek",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1030,
+      "nom": "Queues de Chatons",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1035,
+      "nom": "Lame de Fon",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1039,
+      "nom": "Dagues Fourbesques",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1041,
+      "nom": "Épée Cassée du Chevalier Malchanceux",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1045,
+      "nom": "Pelle de Bois Dormant",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1049,
+      "nom": "Pelle Melle",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1053,
+      "nom": "Pelle Woukuis",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1058,
+      "nom": "Pelle de Koutoulou",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1059,
+      "nom": "Pelle des Champs",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1063,
+      "nom": "Masse d'Ha",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1067,
+      "nom": "Marteau R'unique",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1071,
+      "nom": "Masse Tmosfer",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1075,
+      "nom": "Marteau Outar",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1079,
+      "nom": "Masse Aj Taye",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1083,
+      "nom": "Marteau Pospodrol",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1084,
+      "nom": "Marteau à Torts",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1085,
+      "nom": "Marteau des Falistos",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1087,
+      "nom": "Anneau du Mental",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 1095,
+      "nom": "Arc Buse",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1104,
+      "nom": "Baguette Heure",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1112,
+      "nom": "Arc en Corne de Bouftou",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1116,
+      "nom": "Arc dit Kéha, version standard",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1120,
+      "nom": "Arc Ecologique",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1124,
+      "nom": "Arc de Cristal",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1128,
+      "nom": "Arc du Roi des Borins",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1131,
+      "nom": "Baguette d'Eglise",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1136,
+      "nom": "Baguette à Pans",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1140,
+      "nom": "Baguette d'Houvette",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1146,
+      "nom": "Baguette Meneuse",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1147,
+      "nom": "Bâton de fausse magie",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1151,
+      "nom": "Bâton Dakn",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1157,
+      "nom": "Bâton-Boule de Voyante",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1331,
+      "nom": "Médaille Oly",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 1350,
+      "nom": "Arc Holic",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1351,
+      "nom": "Arc du Xueluom",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1352,
+      "nom": "Arc de Boo",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1353,
+      "nom": "Arc à Poulie Sciée",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1354,
+      "nom": "L'Arc à Hick",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1355,
+      "nom": "Arc Hidsad",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1356,
+      "nom": "Demi-Baguette",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1357,
+      "nom": "Daguette",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1359,
+      "nom": "Le Tison Fûté",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1360,
+      "nom": "L'Hyldegarde",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1361,
+      "nom": "Baguette Sylvien",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1362,
+      "nom": "Pieu Vampirique",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1363,
+      "nom": "Bâton Tont'Ata",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1364,
+      "nom": "Bâton d'Oubli",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1365,
+      "nom": "La Canne Hête",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1366,
+      "nom": "Bâton de Bouftier",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1367,
+      "nom": "Bâton de Dina, dit 'le Mythe'",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1368,
+      "nom": "Lance à un 110",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1369,
+      "nom": "Les Lames en Table",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1371,
+      "nom": "Dagues Eulasse",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1372,
+      "nom": "Dagues Aj'Deh'Là",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1373,
+      "nom": "Le Rasoir Infernal",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1374,
+      "nom": "Dagues Tylo",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1375,
+      "nom": "Hache Térophyle",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1376,
+      "nom": "Hache Heuvante",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1377,
+      "nom": "Hache Huré",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1378,
+      "nom": "Francisque à Brêles",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1379,
+      "nom": "Le Scrounnchhh",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1383,
+      "nom": "Marteau Re'Thu",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1393,
+      "nom": "Le Matronome",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1399,
+      "nom": "Maillet Aclou",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1404,
+      "nom": "Marteau Toh'Lo",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1426,
+      "nom": "Pelle à Thart'",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1427,
+      "nom": "Pelle Zébuth",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1431,
+      "nom": "Pelle Mechba",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1433,
+      "nom": "Pelle Sécutrice",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1435,
+      "nom": "La Pelle du Large",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1436,
+      "nom": "Pelle Ikan",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1476,
+      "nom": "Amulette du Craqueleur",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 1477,
+      "nom": "Chance à Mulette",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 1478,
+      "nom": "Harmonie",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 1479,
+      "nom": "Le Twote en Carton",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1480,
+      "nom": "Accord",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 1481,
+      "nom": "Entente",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 1482,
+      "nom": "Emblème Livide",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 1483,
+      "nom": "Kabale",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 1484,
+      "nom": "Amulette Itby",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 1485,
+      "nom": "La Reinette",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 1488,
+      "nom": "Plimclik",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 1490,
+      "nom": "La Chaîne Nhanor Kibrill",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 1491,
+      "nom": "Chaîne de la Liche",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 1493,
+      "nom": "Blessure du Sacrieur",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 1494,
+      "nom": "Le Bagueur",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 1495,
+      "nom": "L'Anneau Dhyn",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 1496,
+      "nom": "Chance d'Ecaflip",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 1497,
+      "nom": "Passé de Xélor",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 1498,
+      "nom": "Souvenir d'Enutrof",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 1499,
+      "nom": "L'Enutrofion",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 1500,
+      "nom": "La Mokette",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 1503,
+      "nom": "Baguette de Feu Follesque",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1504,
+      "nom": "Dagues O'Bert",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1602,
+      "nom": "Abranneau Sombre",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 1621,
+      "nom": "Bottes de Maîtrise",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 1622,
+      "nom": "Bottes de Puissance",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 1623,
+      "nom": "Bottes d'Anticipation",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 1624,
+      "nom": "Bottes de Nexus",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 1628,
+      "nom": "Artefact Feu",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 1629,
+      "nom": "Artefact Terre",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 1630,
+      "nom": "Artefact Air",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 1631,
+      "nom": "Artefact Eau",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 1632,
+      "nom": "Artefact Lumière",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 1633,
+      "nom": "Artefact Vie",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 1639,
+      "nom": "Étoile du soir",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1651,
+      "nom": "Le Cutter",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 1656,
+      "nom": "Fécaliseur du Magicien",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 1657,
+      "nom": "Fécaliseur du Guerrier",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 1661,
+      "nom": "Ambramulette Moskito",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 1666,
+      "nom": "Bottes de l'Apprenti Invocateur",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 1667,
+      "nom": "Ceinture Luthuthu",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 1668,
+      "nom": "Ceinture du Dodu Trembleur",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 1693,
+      "nom": "Cape de Jules Yanos",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 1697,
+      "nom": "Petit Sac en Laine de Boufton",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 1698,
+      "nom": "Sac du Petit Récolteur",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 1699,
+      "nom": "Sac du Petit Aventurier",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 1700,
+      "nom": "Ceinture de Célérité",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 1701,
+      "nom": "Ceinture de Poche",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 1702,
+      "nom": "Sac du Récolteur",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 1703,
+      "nom": "Sac du Grand Récolteur",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 1704,
+      "nom": "Sac du Staca Noviste",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 1705,
+      "nom": "Sac de l'Aventurier",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 1707,
+      "nom": "Sac du Grand Aventurier",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 1729,
+      "nom": "Anneau Mèr",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 1739,
+      "nom": "Baguette Affeulante",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 2061,
+      "nom": "Cape du Corbac",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 2063,
+      "nom": "Bottes Volatiles",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 2066,
+      "nom": "Trident du Kanigrou",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 2070,
+      "nom": "Shako",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 2094,
+      "nom": "Makroute Sombre",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 2095,
+      "nom": "Le Ours",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 2096,
+      "nom": "Dora Sombre de Brave",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 2104,
+      "nom": "Kraignosse",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 2154,
+      "nom": "Bague De Sendar",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 2155,
+      "nom": "Amulette de Jiva",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 2233,
+      "nom": "La Croqueuse",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 2341,
+      "nom": "Arc de Mech Riorraw",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 2361,
+      "nom": "Arc de Mulic Bere",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 2367,
+      "nom": "L'Ami Léhunui",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 2368,
+      "nom": "Ramoume l'Eternelle",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 2370,
+      "nom": "La Végète Hâtif",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 2371,
+      "nom": "La Mouthmou",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 2372,
+      "nom": "Bottes de Lymphe a Tik",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 2373,
+      "nom": "Moon Boutse",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 2374,
+      "nom": "Bottes Tarsy",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 2375,
+      "nom": "Bottes Orino",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 2380,
+      "nom": "Cape de Bou",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 2381,
+      "nom": "Cape Flotteuse",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 2382,
+      "nom": "Cape Maimpa",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 2383,
+      "nom": "Cape Sanguine",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 2384,
+      "nom": "Bottes Animales",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 2387,
+      "nom": "La Poilue",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 2388,
+      "nom": "L'Amulette du Puzzle de la Griffe",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 2392,
+      "nom": "Dragolyre Remaniée",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 2393,
+      "nom": "Omelette Amulette",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 2394,
+      "nom": "La Bourgeonette",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 2395,
+      "nom": "Le foulard du Lard Fou",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 2396,
+      "nom": "La Lou Ptiote",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 2397,
+      "nom": "La Bibelaw",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 2398,
+      "nom": "L'Œil de Kanigrou",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 2399,
+      "nom": "La Veaux Doux",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 2400,
+      "nom": "Bottes Animales Sombres",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 2403,
+      "nom": "Chtévu",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 2404,
+      "nom": "Ceinture du Rat",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 2435,
+      "nom": "L'Eni Kère",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 2547,
+      "nom": "Corbacape Mastralis",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 2587,
+      "nom": "Hachette de Bûcheron",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 2589,
+      "nom": "Hachette Hévlalav",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 2590,
+      "nom": "Hache Vôr'Om",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 2592,
+      "nom": "Coupeuse de Bombu",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 2593,
+      "nom": "Elagueuse d'Oliviolet",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 2595,
+      "nom": "Hache de Pierre",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 2597,
+      "nom": "Hache de Brèche",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 2600,
+      "nom": "Coupeuse de Sifflet",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 2601,
+      "nom": "Hache Darsson",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 2603,
+      "nom": "Trancheuse de Partie",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 2604,
+      "nom": "Bardiche du Milicien",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 2606,
+      "nom": "Hachette Savante",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 2608,
+      "nom": "Francisque Basquaise",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 2614,
+      "nom": "Hache de Dame Oise",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 2637,
+      "nom": "La Griffe",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 2638,
+      "nom": "La Griffe Aiguisée",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 2639,
+      "nom": "Fausse Griffe de Ceangal",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 2655,
+      "nom": "Ceinture Corbaquiale",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 2678,
+      "nom": "Ceinture Kokokette",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 2688,
+      "nom": "Ceinture Kolante",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 2689,
+      "nom": "Ceinture Banisation",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 2710,
+      "nom": "Ceinture Banisation Sauvage",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 2803,
+      "nom": "Ceinture du Kwabe",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 2804,
+      "nom": "Ceinture Mulante",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 2807,
+      "nom": "Ceinture Meulante",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 2810,
+      "nom": "Ceinture Piquante",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 3203,
+      "nom": "Anneau Tribal",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 3204,
+      "nom": "Ceinture Bontarienne",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 3205,
+      "nom": "Ceinture Brâkmarienne",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 3206,
+      "nom": "La Xerbo",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 3356,
+      "nom": "Pelle Doudesque",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 3357,
+      "nom": "Marteau Tape Doigts",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 3648,
+      "nom": "Daguette du Captain Chafer",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 3649,
+      "nom": "Dague Rafeuse",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 3650,
+      "nom": "Dague Régah",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 3651,
+      "nom": "Dague Lutination",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 3652,
+      "nom": "Bâton de Marie Aigue",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 4242,
+      "nom": "Eventail Tranchant",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 4382,
+      "nom": "Pic à Glace",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 4684,
+      "nom": "Amulette du Craqueleur des Plaines",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 5122,
+      "nom": "La Maîtrise des Poupées",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 5999,
+      "nom": "Baguette Helles",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6438,
+      "nom": "Baguette Molle",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6439,
+      "nom": "Baguette Irréelle",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6440,
+      "nom": "Baguette Velue",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6442,
+      "nom": "Lance d'Aga Dou",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6444,
+      "nom": "Amulette Turquoise",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 6445,
+      "nom": "Arc Boutant",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6446,
+      "nom": "Arc Chiduc",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6451,
+      "nom": "Arc Ange",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6452,
+      "nom": "Arc Chitecte",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6453,
+      "nom": "Arc du Pêcheur",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6454,
+      "nom": "Abraton Sombre",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6459,
+      "nom": "Amulette du Mineur Sombre",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 6460,
+      "nom": "La Feuille d'Hiver",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 6462,
+      "nom": "La Feuille d'Eté",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 6463,
+      "nom": "Anneau Forain",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 6464,
+      "nom": "Anneau de l'Invocateur Satisfait",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 6465,
+      "nom": "Anneau de Loopine",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 6466,
+      "nom": "Amulette de Shika",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 6467,
+      "nom": "Anneau Nime",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 6468,
+      "nom": "Anneau du Jeune Vald",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 6470,
+      "nom": "Bottes de l'Eleveur de Bouftous",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 6471,
+      "nom": "Souliers Vernis de Porkass",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 6477,
+      "nom": "Chapeau du Mineur Sombre",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 6482,
+      "nom": "Korko Kousto",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 6483,
+      "nom": "Casque du Bwork de Bronze",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 6484,
+      "nom": "Arc du Sram Archer",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6485,
+      "nom": "Arc du Chafer Archer",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6491,
+      "nom": "Le Tronknydum",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6495,
+      "nom": "Baguette du Chêne Mou",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6496,
+      "nom": "Baguette en Racine d'Abraknyde Sombre",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6497,
+      "nom": "Balgourde des Clairettes",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6503,
+      "nom": "Marteau Polpoulette",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6504,
+      "nom": "Marteau Fantal",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6508,
+      "nom": "Marteau Pinambour",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6509,
+      "nom": "Marteau R'Ticolis",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6510,
+      "nom": "Marteau Kahr",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6511,
+      "nom": "Marteau Ridhe",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6512,
+      "nom": "Marteau Nitruhant",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6513,
+      "nom": "Marteau Réfacteur",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6516,
+      "nom": "Dagues R'Hoh",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6517,
+      "nom": "Dagues Hischantes",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6519,
+      "nom": "Baguette de Kouartz",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6520,
+      "nom": "La Migraine",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6521,
+      "nom": "Kelinobranche",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6522,
+      "nom": "La Racine Cinati",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6523,
+      "nom": "La Racine Hagogue",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6524,
+      "nom": "Racine Sauvageonne",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6525,
+      "nom": "Bâton du Féca",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6527,
+      "nom": "Pelle Musicale",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6528,
+      "nom": "Pelle Rinage",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6535,
+      "nom": "Pelle Hikule",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6536,
+      "nom": "Pelle du Mineur Sombre",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6537,
+      "nom": "Pelle Mairhe",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6538,
+      "nom": "Pelle Vaidaire",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6539,
+      "nom": "Pelle Gicque",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6540,
+      "nom": "La Pelle Hélabète",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6654,
+      "nom": "Bottes du Gardien des Égouts",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 6712,
+      "nom": "Cape Hucine",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 6713,
+      "nom": "Lorsotheuses",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6773,
+      "nom": "Amulette Tude",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 6780,
+      "nom": "Épée de l'initié",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6781,
+      "nom": "Baguette de l'initié",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6782,
+      "nom": "Bâton de l'initié",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6783,
+      "nom": "Arc de l'initié",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6784,
+      "nom": "Dagues de l'initié",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6785,
+      "nom": "Marteau de l'initié",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6786,
+      "nom": "Pelle de l'initié",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6793,
+      "nom": "Anneau Thé",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 6839,
+      "nom": "Épée de Yingnitié",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6840,
+      "nom": "Épée de Yanguru",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6894,
+      "nom": "Surpuissant Chacha de Combat (MJ)",
+      "raison": "familier de test MJ (demande du 2026-12-01)"
+    },
+    {
+      "id": 6895,
+      "nom": "Petit Chacha de Combat (MJ)",
+      "raison": "familier de test MJ (demande du 2026-12-01)"
+    },
+    {
+      "id": 6982,
+      "nom": "Dagues Honies",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6983,
+      "nom": "Dagues Réceuses",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6984,
+      "nom": "Dagues de l'Apprenti Tueur de Bouftons",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 6988,
+      "nom": "Sulik",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 6989,
+      "nom": "Krokop",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 6990,
+      "nom": "Phalène",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 6991,
+      "nom": "Goyave",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 6992,
+      "nom": "Kannipiou",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 6993,
+      "nom": "Cape Ricéfini",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 6994,
+      "nom": "Cape Hôte",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 6996,
+      "nom": "Anneau Stradamus",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 6997,
+      "nom": "Anneau Fioutioure",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 6999,
+      "nom": "Médaille Lahilama",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 7000,
+      "nom": "Bambamulette",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 7001,
+      "nom": "Talisman du Faucheur d'Avoine",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 7002,
+      "nom": "La Résinette",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 7022,
+      "nom": "Bâton de Sangroku",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 7029,
+      "nom": "Ceinture de Sangroku",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 7031,
+      "nom": "Pendule du Gudule",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 7037,
+      "nom": "Canne de Mamie Bonbon",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 7038,
+      "nom": "Couronne du Roi Gelax",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 7039,
+      "nom": "Ceinture Noire de Frank Lee Bruce",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 7056,
+      "nom": "Krépite",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 7058,
+      "nom": "Octovius",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 7102,
+      "nom": "Épée du Chevalier de Glace",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 7104,
+      "nom": "Tongues Baques",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 7113,
+      "nom": "Dofawa",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 7116,
+      "nom": "Anneau Merta",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 7117,
+      "nom": "Alliance Ethnique",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 7118,
+      "nom": "Anneau K'Tuelle",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 7119,
+      "nom": "Anneau Ha",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 7120,
+      "nom": "Anneau Hé",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 7121,
+      "nom": "Anneau Zocomial",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 7122,
+      "nom": "Anneau Vice",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 7123,
+      "nom": "Anneau Bsène",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 7128,
+      "nom": "Anneau Karina",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 7131,
+      "nom": "Anneau Piaume",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 7132,
+      "nom": "Anneau Rigami",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 7136,
+      "nom": "Médaille Kido",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 7137,
+      "nom": "Cape Huccino",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 7138,
+      "nom": "Ortiz",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 7139,
+      "nom": "Ceinture Sula",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 7140,
+      "nom": "Xénature",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 7142,
+      "nom": "Piruk",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 7144,
+      "nom": "Blémiche",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 7145,
+      "nom": "Coiffe du Gaddie",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 7146,
+      "nom": "La Bertheuze",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 7150,
+      "nom": "La Bekille",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 7151,
+      "nom": "Koloss",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 7152,
+      "nom": "Kanistère",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 7153,
+      "nom": "Marteau Hubohu",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 7155,
+      "nom": "Marteau Nairedeubrest",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 7156,
+      "nom": "Marteau Ronto",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 7157,
+      "nom": "Marteau Ksain",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 7159,
+      "nom": "Marteau Pinière",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 7160,
+      "nom": "Arc Hanne",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 7161,
+      "nom": "Arc Assin",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 7162,
+      "nom": "Arc Lavoine",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 7163,
+      "nom": "Arc Huledela",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 7164,
+      "nom": "Arc Hisedaisange",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 7165,
+      "nom": "Baguette Nah",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 7167,
+      "nom": "Baguette Cetera",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 7168,
+      "nom": "Baguette Hylique",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 7169,
+      "nom": "Baguette Hincelle",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 7171,
+      "nom": "Baguette Ourderie",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 7173,
+      "nom": "Baguette Rangleuse",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 7174,
+      "nom": "Cape Pandawushu",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 7176,
+      "nom": "Racine Cithi",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 7177,
+      "nom": "Bandeau Pandawushu",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 7178,
+      "nom": "Racine Horodon",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 7181,
+      "nom": "Racine Sémilla",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 7182,
+      "nom": "Racine Hécouanone",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 7183,
+      "nom": "Racine Huzohide",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 7184,
+      "nom": "Racine Histre",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 7185,
+      "nom": "Racine Hécure",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 7188,
+      "nom": "Dagues Rhumes",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 7191,
+      "nom": "Sertisseur de Ramougre",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 7192,
+      "nom": "Griffe de Grizmine",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 7194,
+      "nom": "Arc Anum",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 7195,
+      "nom": "Karnak",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 7197,
+      "nom": "Marteau Bleuronne",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 7198,
+      "nom": "Razoir du Soir",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 7199,
+      "nom": "Glaive Icération",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 7200,
+      "nom": "Sabre Shodanwa",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 7201,
+      "nom": "Sabre Nidanwa",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 7203,
+      "nom": "Sabre Yondanwa",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 7204,
+      "nom": "Bâton du Shodanwa",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 7205,
+      "nom": "Bâton du Nidanwa",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 7206,
+      "nom": "Bâton du Sandanwa",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 7208,
+      "nom": "Hache du Shodanwa",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 7209,
+      "nom": "Hache du Nidanwa",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 7210,
+      "nom": "Hache du Sandanwa",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 7211,
+      "nom": "Hache du Yondanwa",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 7212,
+      "nom": "La Trancheuse de Bambou",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 7213,
+      "nom": "Pelle Rhon",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 7214,
+      "nom": "Sandales Macien",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 7215,
+      "nom": "Sandales Humeuses",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 7216,
+      "nom": "Sandales Koliques",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 7217,
+      "nom": "Sandales Hambic",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 7218,
+      "nom": "Sandales Adin",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 7219,
+      "nom": "Sandales Ailuya",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 7368,
+      "nom": "Baguette Houalle",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 7513,
+      "nom": "Sandales Titude",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 7515,
+      "nom": "Cape Itaineflam",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 7516,
+      "nom": "Coiffe du Bimd'Oule",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 7559,
+      "nom": "Goldoture",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 7902,
+      "nom": "Ceinture d'une Femme en Or",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 8088,
+      "nom": "Baguette Gyver",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8089,
+      "nom": "Baguette Iots",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8090,
+      "nom": "Bâton des Caraïbes",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8091,
+      "nom": "La Canne Bière",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8092,
+      "nom": "Les Dagues du Bouwin",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8094,
+      "nom": "L'Epée Rilleuse",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8095,
+      "nom": "Le Sabre Ayassalama",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8099,
+      "nom": "La Hache Menbien",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8100,
+      "nom": "La Hache Ticot",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8101,
+      "nom": "Le Fendoir Tichaud",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8103,
+      "nom": "Arc Rainier",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8104,
+      "nom": "Arc Chtelion",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8162,
+      "nom": "Tête de Citwouille",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 8163,
+      "nom": "Kabuto",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 8330,
+      "nom": "Coiffe du Draguaindrop",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 8331,
+      "nom": "Coiffe de la Dragueuse",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 8341,
+      "nom": "Bottananas",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 8366,
+      "nom": "Cape du Petit Chapon Rouge",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 8417,
+      "nom": "Pelle à Gâteau",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8419,
+      "nom": "Pelle Moh",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8513,
+      "nom": "Scalpel de Bworknroll",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8521,
+      "nom": "La cape rouge",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 8527,
+      "nom": "Gobtroteur",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 8530,
+      "nom": "Ruskauffe",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 8575,
+      "nom": "Le Ramboton",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8596,
+      "nom": "Griffe Pourpre",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8598,
+      "nom": "Dagues Ruyère",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8599,
+      "nom": "Griffettes",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8604,
+      "nom": "Épée Doncule",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8605,
+      "nom": "Épée Zervatif",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8607,
+      "nom": "Le Bâton Cloutay",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8608,
+      "nom": "La Bastonneuze",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8609,
+      "nom": "Geish'Arc",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8612,
+      "nom": "La Bidjiz",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8614,
+      "nom": "Pelle Ripe",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8617,
+      "nom": "Hache Ebbah",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8618,
+      "nom": "Hache Eulouh",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8701,
+      "nom": "Épée Choh",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8704,
+      "nom": "Le Nahitse",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 8820,
+      "nom": "Masque du Sergent Zoth",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 8821,
+      "nom": "Coiffe du Disciple Zoth",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 8825,
+      "nom": "Masse du Corailleur Magistral",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8829,
+      "nom": "Chapeau de Barbroussa",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 8833,
+      "nom": "Masse du Corailleur",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8836,
+      "nom": "Tige du Brouture",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8843,
+      "nom": "Chapeau de Crocodaille Dandi",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 8849,
+      "nom": "Racine de Fécorce",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8854,
+      "nom": "Crack Sparrow's Own Withered Hat",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 8860,
+      "nom": "Alliance de Corail",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 8867,
+      "nom": "Cape de la Meupette",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 8872,
+      "nom": "Palmano",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 8873,
+      "nom": "Krustoture",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 8881,
+      "nom": "Anneau Solo",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 8924,
+      "nom": "Arc à Chon",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8925,
+      "nom": "Arc Oleptik",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8926,
+      "nom": "Dagues Adou",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8927,
+      "nom": "Dagues Eudin",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8928,
+      "nom": "Dagues Ruik",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8930,
+      "nom": "Fuschia",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8934,
+      "nom": "Hache Harnée",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8935,
+      "nom": "La Bêche à Mel",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8936,
+      "nom": "Pelle Shattkitou",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8937,
+      "nom": "Pelle Aigante",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8941,
+      "nom": "Patte d'Ecaflip",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8956,
+      "nom": "Patte d'Ecaflip",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8957,
+      "nom": "Patte d'Ecaflip",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8958,
+      "nom": "Patte d'Ecaflip",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8959,
+      "nom": "Patte d'Ecaflip",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8960,
+      "nom": "Patte d'Ecaflip",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8961,
+      "nom": "Patte d'Ecaflip",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8962,
+      "nom": "Patte d'Ecaflip",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8963,
+      "nom": "Patte d'Ecaflip",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8964,
+      "nom": "Patte d'Ecaflip",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8965,
+      "nom": "Patte d'Ecaflip",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 8966,
+      "nom": "Patte d'Ecaflip Parfaite",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 9031,
+      "nom": "Annobusé de Maître Jarbo",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 9134,
+      "nom": "Arc à Lamelles",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 9135,
+      "nom": "Baguetterelle",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 9136,
+      "nom": "Bâton Champmanique",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 9186,
+      "nom": "Ceinture de Flash Gorgone",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 9192,
+      "nom": "Beignature",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 9193,
+      "nom": "Tartamulette",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 9395,
+      "nom": "Blopronne Royale",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 9402,
+      "nom": "Pantoufrelons",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 9412,
+      "nom": "Ceinture du bois de l'est",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 9413,
+      "nom": "Bottes du bois de l'est",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 9416,
+      "nom": "Anneau Zest",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 9468,
+      "nom": "Pelle Emélaka",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 9942,
+      "nom": "Anneau de la mort",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 9961,
+      "nom": "Marteau Martel",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 9972,
+      "nom": "Marteau de Forgeur de Grattoir",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 9974,
+      "nom": "Tailladeuse de Manche",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 10180,
+      "nom": "L'Esteban",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 10181,
+      "nom": "Anneau solaire",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 10186,
+      "nom": "Collier de Noké",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 10223,
+      "nom": "Pelle Hectrochoc",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 10438,
+      "nom": "Les Maidartes",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 10559,
+      "nom": "Ceinture de Tolot",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 10560,
+      "nom": "Ceinture de Mounu",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 10818,
+      "nom": "Hache de l'initié",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 10829,
+      "nom": "Kamapêche",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 10830,
+      "nom": "Banana Cape",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 10834,
+      "nom": "Coiffe Wouaf",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 10846,
+      "nom": "Phéro-Cape",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 10907,
+      "nom": "Dokille",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 10971,
+      "nom": "Sac ripant",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 11042,
+      "nom": "Cordon Père au gnon",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 11080,
+      "nom": "Bottes de Lonne",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 11419,
+      "nom": "Bottes de Kabroule",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 11604,
+      "nom": "Chapeau Stapokaliptik",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 11605,
+      "nom": "Cape Ricieuse",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 11608,
+      "nom": "Talisman Choh",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 11609,
+      "nom": "Talisman Doline",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 11618,
+      "nom": "Sandales Gorithme",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 11619,
+      "nom": "Sandales Binosse",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 11620,
+      "nom": "Anneau Frage",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 11625,
+      "nom": "Hache Haimenu",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 11627,
+      "nom": "Arc Tangente",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 11628,
+      "nom": "Pelle Tonedjone",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 11630,
+      "nom": "Marteau R'Gnole",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 11632,
+      "nom": "Baguette Hernuement",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 11634,
+      "nom": "Bâton du Shamansot",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 11706,
+      "nom": "Chapeau Tiche",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 11723,
+      "nom": "Chapeau Lichinelle",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 11731,
+      "nom": "Amulette Hendart",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 11732,
+      "nom": "Pagne du Soryo Givrefoux",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 11734,
+      "nom": "Ceinture Hanium",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 11735,
+      "nom": "Alliance Hestrale",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 11736,
+      "nom": "Alliance Sorcelée",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 11739,
+      "nom": "Bottines Hertie",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 11741,
+      "nom": "Sandales Pinistes",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 11742,
+      "nom": "Épée Kadille",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 11747,
+      "nom": "Marteau du Glouragan",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 11754,
+      "nom": "Arc Ontanporin",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 11756,
+      "nom": "Arc Ahique",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 11760,
+      "nom": "Hache Achinecride",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 11762,
+      "nom": "Pelle Dorado",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 11763,
+      "nom": "Pelle Fik",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 11794,
+      "nom": "Racine Hueuse",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 11811,
+      "nom": "Bottes en peau de Prespic",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 11816,
+      "nom": "Ceinture de Percimol",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 11820,
+      "nom": "Pelle Vétik",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 11850,
+      "nom": "Slip Iholo",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 11857,
+      "nom": "Pelle de Stroud émoussée",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 12463,
+      "nom": "Slip Vert",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 12465,
+      "nom": "Souliers Vernis Bruns",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 12466,
+      "nom": "Boracelet",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 12502,
+      "nom": "Ceinture de Pandalida",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 12657,
+      "nom": "Snarmulette",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 12658,
+      "nom": "Cosmobracelet",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 12661,
+      "nom": "Sac à Main",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 12774,
+      "nom": "Raquettes Dugraal",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 12775,
+      "nom": "Ceinture Abdominable",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 12969,
+      "nom": "Bracelet du Minotoboule",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 13063,
+      "nom": "Canne Hassukre Édulcorée",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 13064,
+      "nom": "Katar Strophe",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 13095,
+      "nom": "Bandeau Rokwa",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 13135,
+      "nom": "Casque de Metag Robill",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 13170,
+      "nom": "Amulette de Pwâk",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 13194,
+      "nom": "Chapeau Potin",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 13245,
+      "nom": "Canne Hassukre",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 13297,
+      "nom": "Bague Rafe",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 13302,
+      "nom": "Bottes Hédivines",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 13303,
+      "nom": "Ceinture Nikoti",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 13304,
+      "nom": "Ceinture Teule",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 13423,
+      "nom": "Slip de Rechange du Captain Chafer",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 13480,
+      "nom": "Araknacoiffe Velue",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 13583,
+      "nom": "Baguette du Grand Glucid",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 13584,
+      "nom": "Coffresac du Koalak",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 13896,
+      "nom": "Hache Ériphe",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 14030,
+      "nom": "Scaphandre Magmatique",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 14131,
+      "nom": "Dagues Ricol",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 14135,
+      "nom": "Pelle Vice",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 14146,
+      "nom": "Pioche Vibrante",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 14159,
+      "nom": "Cape Lati",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 14163,
+      "nom": "Sandales Ouzi",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 14164,
+      "nom": "Arc Honte",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 14170,
+      "nom": "Bandeau Ktriné",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 14271,
+      "nom": "Dés de la Chance",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 14273,
+      "nom": "Slip du Roi de Bonta",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 14274,
+      "nom": "Bâton Fracass",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 14310,
+      "nom": "Justobottes",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 14311,
+      "nom": "Justanneau",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 14506,
+      "nom": "Perruque de Iop",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 14519,
+      "nom": "Marteau du Juge Lou",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 14589,
+      "nom": "Ceintulotté",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 14593,
+      "nom": "Anomen Tengu",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 14597,
+      "nom": "Shinchamu",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 14601,
+      "nom": "Slipwaïï",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 14609,
+      "nom": "Kouinkano Noir",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 14613,
+      "nom": "Kouinkano Jaune",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 14617,
+      "nom": "Ninjamu Blanche",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 14621,
+      "nom": "Ninjamu Noire",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 14625,
+      "nom": "Ailobottes",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 14629,
+      "nom": "Makiture",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 14633,
+      "nom": "Dragoubottes Roses",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 14644,
+      "nom": "Soubretture",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 14798,
+      "nom": "Ceinture du Samouraï",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 14803,
+      "nom": "Bottes Nō",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 14806,
+      "nom": "Annolita",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 14809,
+      "nom": "Koinkoiffe Rose",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 14810,
+      "nom": "Insigne de Keukeuf",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 15217,
+      "nom": "Marteau Phossile",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 15218,
+      "nom": "Pelle de Nidas",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 15235,
+      "nom": "Dotruche",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 15240,
+      "nom": "Kamatongues",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 15241,
+      "nom": "Kamature",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 15494,
+      "nom": "Pelle de la Cour Sombre",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 15495,
+      "nom": "Arc Nécrotique",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 15779,
+      "nom": "Baguette des égarés",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 16527,
+      "nom": "Marteau de Hargnok",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 16843,
+      "nom": "Sac à Main Renforcé",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 17012,
+      "nom": "Ceinture du chasseur",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 17013,
+      "nom": "Cocobottes",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 17456,
+      "nom": "Souliers Pineux",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 17457,
+      "nom": "Anneau Welle",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 17495,
+      "nom": "Bottes de Marline",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 17508,
+      "nom": "Collier de Lilotte",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 17524,
+      "nom": "Fecaflip",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 17525,
+      "nom": "Bouquet de Roses démoniaques",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 18010,
+      "nom": "Bâthon",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 18430,
+      "nom": "Masse Boulépique",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 18438,
+      "nom": "Maracassabre",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 18668,
+      "nom": "Bouclier Volant",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 18674,
+      "nom": "Bouclier des Brigandins",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 18676,
+      "nom": "Bouclier du Bûcheron",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 18681,
+      "nom": "Bouclier Pandawa",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 18686,
+      "nom": "Bouclier Ventaille",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 18691,
+      "nom": "Bouclier Fi'Squale",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 18702,
+      "nom": "Détourné",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 18709,
+      "nom": "Bouclier à hélice",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 18714,
+      "nom": "Bouclier du tournesol sauvage",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 18808,
+      "nom": "Magture",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 18853,
+      "nom": "Épée Langue de Feu",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 19093,
+      "nom": "Pelle de Katrepat",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 19096,
+      "nom": "Marteau de Katrepat",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 19259,
+      "nom": "Bouclier Bontarien",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 19260,
+      "nom": "Bouclier Brâkmarien",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 19622,
+      "nom": "Anneau de l'Audacieux",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 20286,
+      "nom": "Dofus Argenté Scintillant",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 20833,
+      "nom": "Dofus Cacao",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie, case annotée « Dofus Cacao (celui sans le sort) » : le 20833 (Tacle 10, sans sort) ; le 20987 avec « Bénédiction chocolatée » reste"
+    },
+    {
+      "id": 20935,
+      "nom": "Spatule Tranche-Gourmands",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 22027,
+      "nom": "Marteau de boisaille fortifié",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 23267,
+      "nom": "Baguette Bainkuite",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 23272,
+      "nom": "Crache-feu Firefoux",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 23501,
+      "nom": "Bouclier d'entraînement au Pandasiman",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 23522,
+      "nom": "Bâton en bambou spirituel",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 23563,
+      "nom": "Sacrifice volontaire",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 23625,
+      "nom": "Masque de Kaonashi",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 23805,
+      "nom": "Carapace d'entraînement du Maître Torte Hou",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 24037,
+      "nom": "Maillet Pitaf",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 25235,
+      "nom": "Lame de Danaba",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 25952,
+      "nom": "Boufballe",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 27644,
+      "nom": "Yaularc",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
+    },
+    {
+      "id": 27803,
+      "nom": "Dom de Pin",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 29135,
+      "nom": "Dofus Verdoyant",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 29463,
+      "nom": "Bouclier Tonbarien",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 30356,
+      "nom": "Jyfus",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 30685,
+      "nom": "Bouclier de Boufbowler Bontarien",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 30686,
+      "nom": "Bouclier de Boufbowler Brâkmarien",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    },
+    {
+      "id": 30688,
+      "nom": "Doritoclier",
+      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
+    }
+  ]
+}

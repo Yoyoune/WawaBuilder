@@ -32,6 +32,20 @@ onglet « Panoplies » (une ligne par panoplie, rangées par niveau = niveau de 
 un type d'objet par colonne, lignes par niveau). Le relancer après une synchro.
 Option `--sortie <fichier.xlsx>` pour écrire ailleurs (fermer le fichier dans Excel avant).
 
+### Retirer des objets en les marquant en rouge
+
+Dans cet Excel, colorer en rouge (fond ou texte) ce qui doit quitter le builder, enregistrer, fermer Excel,
+puis double-cliquer sur **`Appliquer-Rouges-Excel.cmd`**. Le script garde le fichier annoté dans
+`D:\Dofus 3\Sauvegardes`, ajoute les marques à `outils\WawaSync\exclusions.json`, lance la synchro (qui propose
+de publier) et régénère l'Excel. Ce qui compte :
+- onglet « Panoplies » : ligne rouge (case Niveau, ID, Panoplie ou Nb pièces) = la panoplie et toutes ses
+  pièces ; une case de pièce rouge seule = cette pièce ;
+- onglets « Items sans panoplie » et « Items Wakfu » : case d'objet rouge = cet objet (retrouvé par nom, type
+  et niveau, ou par l'id entre parenthèses) ; cases vides et colonne Niveau ignorées ;
+- onglet « Armes hors panoplie » : ligne rouge = cette arme.
+Un texte modifié dans une case n'est plus reconnu : il apparaît dans la liste « À vérifier » du script.
+Pour voir sans rien écrire : `outils\ListesExcel\bin\ListesExcel.exe --rouges "<fichier.xlsx>"`.
+
 ## Ce que la synchro lit
 
 | Source | Utilisé pour |
@@ -54,18 +68,20 @@ Option `--sortie <fichier.xlsx>` pour écrire ailleurs (fermer le fichier dans E
   Dragodinde/Muldo/Volkorne, Dofus, trophées, prysmaradites). Les objets d'apparat, objets vivants,
   compagnons, costumes et certificats de monture ne sont pas des équipements et ne sont pas repris.
   Les listes d'exclusion du Builder 2.73 (recette obligatoire, ids > 30000, liste noire…) ne sont pas reprises.
-- **Objets retirés** (demandé le 2026-12-01, code : `RaisonExclusion` dans `outils\WawaSync\Synchro.cs`) :
+- **Retraits par id** : `outils\WawaSync\exclusions.json` (avec le nom et la raison de chaque entrée) :
+  - `panoplies` : panoplie retirée avec toutes ses pièces : les 19 panoplies de classe et la Panoplie
+    Ankarton (2026-12-01), les 122 panoplies marquées en rouge dans l'Excel (2026-12-02) ;
+  - `objets` : objets retirés un par un, même nos objets Wakfu : familiers MJ 6894 et 6895 (2026-12-01),
+    838 objets et armes marqués en rouge dans l'Excel (2026-12-02), dont le Dofus Cacao sans sort (20833).
+- **Retraits par règle** (code : `RaisonExclusion` dans `outils\WawaSync\Synchro.cs`, demandé le 2026-12-01) :
   - les objets qui ne donnent **aucun effet** (ni caractéristique, ni effet spécial) ;
   - les **armes sans caractéristique**, qui ne font que leurs dégâts d'arme (jets de dommages, vol, soin,
     poussée, retrait PA/PM) ;
-  - les familiers **6894** et **6895** (Chachas de Combat MJ) ;
-  - les **19 panoplies de classe** (81 à 92, 217, 218, 250, 370, 392, 430, 515) et la **Panoplie Ankarton**
-    (505), chacune avec toutes ses pièces ;
-  - **exception** : nos objets importés de Wakfu (ids 910001 et plus) restent toujours, même sans effet,
-    tant que leurs effets ne sont pas définis.
-- **Panoplies retirées** : celles qui n'ont plus aucune pièce dans le builder (les panoplies d'apparat,
-  dont la « Panoplie d'appart de Bakara » au nom mal orthographié dans le jeu) et les 20 citées ci-dessus.
-  La liste complète des objets et panoplies retirés est dans le rapport de synchro.
+  - **exception** : nos objets importés de Wakfu (ids 910001 et plus) ne sont pas touchés par ces deux
+    règles tant que leurs effets ne sont pas définis.
+- **Panoplies retirées** : celles de `exclusions.json` et celles qui n'ont plus aucune pièce dans le builder
+  (les panoplies d'apparat, dont la « Panoplie d'appart de Bakara » au nom mal orthographié dans le jeu).
+  La liste complète des objets et panoplies retirés, avec la raison, est dans le rapport de synchro.
 - Libellés d'effets : texte français du client, ramené au vocabulaire du Builder 2.73 (jets d'armes entre
   parenthèses « (dommages Eau) », « Puissance (pièges) », « (dommages Meilleur élément) »…), car les calculs
   de l'interface reposent sur ces libellés.
