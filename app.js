@@ -476,9 +476,11 @@ let activeCategory = null;
 let BREEDS = [];
 
 async function main() {
+  // items/sets are rewritten by every Jondo sync (Synchroniser-Jondo.cmd): "no-cache" makes the browser
+  // revalidate them (cheap 304 when unchanged) instead of showing a stale copy for up to 10 min after a publish.
   const [items, sets, breeds] = await Promise.all([
-    fetch("data/items.json").then(r => r.json()),
-    fetch("data/sets.json").then(r => r.json()),
+    fetch("data/items.json", { cache: "no-cache" }).then(r => r.json()),
+    fetch("data/sets.json", { cache: "no-cache" }).then(r => r.json()),
     fetch("data/spells.json").then(r => r.json()),
   ]);
   BREEDS = breeds;
