@@ -1,0 +1,7 @@
+# outil de synchro : binaires et rapports locaux
+outils/WawaSync/bin/
+outils/WawaSync/obj/
+outils/WawaSync/rapport/
+*.bak_*
+Thumbs.db
+desktop.ini
