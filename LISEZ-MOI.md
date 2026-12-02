@@ -60,6 +60,7 @@ Pour voir sans rien écrire : `outils\ListesExcel\bin\ListesExcel.exe --rouges "
 | client `Content\Data\…itemsetsdataroot…` | noms des panoplies |
 | client `Content\Picto\Items\item_assets_1x.bundle` | icônes 64 px |
 | `WakfuImports\contenu\textes_fr.json` et `contenu\pictos\item_<id>_1x.bundle` | noms et icônes de nos ajouts (objets 910001+) |
+| `WakfuImports\contenu\donnees\ItemSetsDataRoot.bundle` (table servie au jeu par le mod) | noms de nos panoplies (9001+), absentes de la table officielle du client |
 
 ## Règles de la synchro
 
