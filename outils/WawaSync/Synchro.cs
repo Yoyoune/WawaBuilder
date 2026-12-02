@@ -190,6 +190,14 @@ public sealed class Synchro
 
         // ---------- sets (Jondo datos/item_sets.json) + French names (client ItemSetsDataRoot) ----------
         var nomsPanos = Client.LireDataRoot(Path.Combine(dataDir, "data_assets_itemsetsdataroot.asset.bundle"), "ItemSetData", "nameId");
+        // our sets (Nos ajouts, 9001+) only exist in the table the mod serves to the game (official + ours)
+        string panosAjouts = Path.Combine(o.Ajouts ?? "", "donnees", "ItemSetsDataRoot.bundle");
+        if (File.Exists(panosAjouts))
+        {
+            int avant = nomsPanos.Count;
+            foreach (var kv in Client.LireDataRoot(panosAjouts, "ItemSetData", "nameId")) nomsPanos[kv.Key] = kv.Value;
+            Ligne($"Noms de panoplies : table officielle + table servie par le mod ({nomsPanos.Count - avant} panoplie(s) en plus)");
+        }
         var panoplies = new List<PanoplieSortie>();
         using (var doc = JsonDocument.Parse(File.ReadAllText(setsJson)))
             foreach (var p in doc.RootElement.EnumerateObject())
