@@ -481,7 +481,7 @@ async function main() {
   const [items, sets, breeds] = await Promise.all([
     fetch("data/items.json", { cache: "no-cache" }).then(r => r.json()),
     fetch("data/sets.json", { cache: "no-cache" }).then(r => r.json()),
-    fetch("data/spells.json").then(r => r.json()),
+    fetch("data/spells.json", { cache: "no-cache" }).then(r => r.json()),
   ]);
   BREEDS = breeds;
 
@@ -1410,7 +1410,7 @@ const WIKI_PAGES = [
 // anomaly guardians and wanted notices. Icons are the monster portraits in icons/monsters/<monsterId>.png.
 let wikiData = null;
 async function loadWikiData() {
-  if (!wikiData) wikiData = await fetch("data/wiki.json").then(r => r.json());
+  if (!wikiData) wikiData = await fetch("data/wiki.json", { cache: "no-cache" }).then(r => r.json());
   return wikiData;
 }
 
@@ -2822,6 +2822,7 @@ function displayEffectsForItem(item, charLevel = getCharLevel()) {
 }
 
 function effectPlainText(effect) {
+  if (effect.operator === "/") return effect.label; // spell text line (state, summon, shield...): the sentence is complete
   const negative = effect.operator === "-";
   const sign = negative ? "-" : "+";
   return `${sign}${effectValueText(effect)} ${stripSign(effect.label)}`;
@@ -2847,6 +2848,8 @@ function weaponEffectClass(label) {
 }
 
 function effectHtml(effect) {
+  // Spell text line (WawaSync: operator "/" = the client's whole sentence - state, summon, shield, teleport...).
+  if (effect.operator === "/") return `<span class="eff pos">${escapeHtml(effect.label)}</span>`;
   // Weapon "lost AP" effect: shown as "-1 PA" (matching what it actually does to the
   // target) rather than the raw "+1 (Retrait PA)" the underlying label/operator imply.
   // Its own darker blue keeps it visually distinct from the "Eau" damage/vol lines.
@@ -5579,14 +5582,14 @@ function renderSpellVariantCard(spell, level, simOpts) {
 
 // ---------- Bellaphone : Bellaura (6 colours) ----------
 
-// The 6 Bellaura colour sub-spells (14790-14795, data/bellaphone.json, exported by ItemExporter). Icons = the 6 Stasis Dofus, in the order of the Dofus.
+// The 6 Bellaura (data/bellaphone.json, written by outils/WawaSync from Jondo: the switch spells 50143-50148 and what their halo gives allies / enemies).
 const BELLAURA_ICON_ORDER = ["pourpre", "emeraude", "turquoise", "ebene", "ivoire", "ocre"];
-const SERENADE_SPELL_ID = 2138; // variant of Epee Opaline : its 6 grades = the effects of the 6 Bellaura (grade n = serenadeGrade n)
+const SERENADE_SPELL_ID = 33310; // Jondo SÃ©rÃ©nade : WawaSync gives it 6 grades = the ultimate it casts for each Bellaura (grade n = serenadeGrade n)
 let bellaphoneData = null;
 
 async function loadBellaphoneData() {
   // versioned URL : a browser/CDN cached copy of the older file (without allies/enemies) must never be reused
-  if (!bellaphoneData) bellaphoneData = await fetch("data/bellaphone.json?v=20261124b", { cache: "no-cache" }).then(r => r.json());
+  if (!bellaphoneData) bellaphoneData = await fetch("data/bellaphone.json?v=20261209a", { cache: "no-cache" }).then(r => r.json());
   return bellaphoneData;
 }
 

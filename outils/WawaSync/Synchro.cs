@@ -441,7 +441,7 @@ public sealed class Synchro
     /// "Bénédiction des Dofus :\n• ... &lt;sprite name="eau"&gt; 400 Chance". app.js already writes
     /// "name : description", so the repeated name and the tags are removed.
     /// </summary>
-    static string DescriptionSort(string nom, string desc)
+    internal static string DescriptionSort(string nom, string desc)
     {
         desc = BaliseTmp.Replace(desc.Replace("\r", ""), "");
         desc = System.Text.RegularExpressions.Regex.Replace(desc, @"[ \t]{2,}", " ");
@@ -458,7 +458,7 @@ public sealed class Synchro
     }
 
     /// <summary>"#1{{~1~2 à }}#2 Vitalité" -> "Vitalité" (2.73 StripDescriptionTemplate).</summary>
-    static string SansGabarit(string text)
+    internal static string SansGabarit(string text)
     {
         var sb = new StringBuilder();
         int depth = 0;

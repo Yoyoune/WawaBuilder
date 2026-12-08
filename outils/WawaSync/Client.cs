@@ -53,14 +53,17 @@ public static class Client
         readonly AssetsManager _am = new();
         readonly AssetsFileInstance _inst;
         readonly Dictionary<int, AssetFileInfo> _parId = new();
-        readonly string _dossierAjouts, _taille;
+        readonly string _dossierAjouts, _taille, _prefixeAjout;
 
         public int NbClient => _parId.Count;
 
-        public Icones(string bundleClient, string dossierAjouts, string taille)
+        /// <param name="prefixeAjout">our bundles' name before the id: item_ (items), spell_sort_ (spells, textures
+        /// "sort_&lt;id&gt;"), monster_ (monster pictures)</param>
+        public Icones(string bundleClient, string dossierAjouts, string taille, string prefixeAjout = "item_")
         {
             _taille = taille;
             _dossierAjouts = dossierAjouts;
+            _prefixeAjout = prefixeAjout;
             _inst = _am.LoadAssetsFileFromBundle(_am.LoadBundleFile(bundleClient, true), 0, false);
             foreach (var abInfo in _inst.file.GetAssetsOfType(AssetClassID.AssetBundle))
             {
@@ -71,15 +74,22 @@ public static class Client
                     long pid = c["second"]["asset"]["m_PathID"].AsLong;
                     var info = _inst.file.GetAssetInfo(pid);
                     if (info == null || info.TypeId != (int)AssetClassID.Texture2D) continue;
-                    if (int.TryParse(Path.GetFileNameWithoutExtension(chemin), out var id)) _parId[id] = info;
+                    if (IdFinal(Path.GetFileNameWithoutExtension(chemin)) is int id) _parId[id] = info;
                 }
             }
             if (_parId.Count == 0)
                 foreach (var info in _inst.file.GetAssetsOfType(AssetClassID.Texture2D))
                 {
                     var bf = _am.GetBaseField(_inst, info);
-                    if (int.TryParse(bf["m_Name"].AsString, out var id)) _parId[id] = info;
+                    if (IdFinal(bf["m_Name"].AsString) is int id) _parId[id] = info;
                 }
+        }
+
+        /// <summary>"12135", "sort_12135" -> 12135 (the trailing number of an asset name).</summary>
+        static int? IdFinal(string nom)
+        {
+            var m = System.Text.RegularExpressions.Regex.Match(nom ?? "", @"(\d+)$");
+            return m.Success && int.TryParse(m.Groups[1].Value, out var id) ? id : null;
         }
 
         public string Source(int iconId)
@@ -88,7 +98,7 @@ public static class Client
             return _parId.ContainsKey(iconId) ? "client" : null;
         }
 
-        string CheminAjout(int iconId) => Path.Combine(_dossierAjouts ?? "", $"item_{iconId}_{_taille}.bundle");
+        string CheminAjout(int iconId) => Path.Combine(_dossierAjouts ?? "", $"{_prefixeAjout}{iconId}_{_taille}.bundle");
 
         /// <summary>PNG bytes of the icon, or null when neither our additions nor the client have it.</summary>
         public byte[] Png(int iconId)
@@ -103,7 +113,7 @@ public static class Client
                     foreach (var info in inst.file.GetAssetsOfType(AssetClassID.Texture2D))
                     {
                         var bf = am.GetBaseField(inst, info);
-                        if (bf["m_Name"].AsString == iconId.ToString()) { choisi = info; break; }
+                        if (IdFinal(bf["m_Name"].AsString) == iconId) { choisi = info; break; }
                         choisi ??= info;
                     }
                     if (choisi != null) return Decoder(am, inst, choisi);
