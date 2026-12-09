@@ -110,6 +110,10 @@ Les pages de donjons de `data\wiki.json` (rubrique « Donjons ») sont régéné
 demandé le 2026-12-08). `--essai` calcule sans rien écrire (les miniatures vont alors dans
 `outils\WawaSync\rapport\icones-essai\`), `--relecture <dossier>` écrit en plus une fiche par page (ancien texte,
 salles, sorts, comportements, sorts automatiques et invocations de chaque monstre) pour rédiger les mécaniques.
+Dans ces fiches, « au bout de N tour(s) » est le délai d'un effet : il ne s'applique que N tours après avoir été
+lancé, ou, sur une ligne à déclencheur, il n'est armé qu'au bout de ces N tours. Exemple : au grade 5, Cire Momore
+tue tous les ennemis au bout de 24 tours. Ce délai n'était pas affiché avant le 2026-12-09 ; les textes ont été
+revérifiés ce jour-là.
 Autres options : `--salles <tsv>` (une autre sortie de l'outil salles-monstres), `--nos-ajouts <dossier>` (par
 défaut `D:\Dofus 3\Nos ajouts`, pour les fiches des donjons Wakfu), `--sans-icones` (ne refait pas les miniatures).
 Rapport : `outils\WawaSync\rapport\derniere-synchro-wiki.txt`.
@@ -134,7 +138,12 @@ Ce qui est **calculé** à chaque passage :
     leurs boss sont repris des en-têtes de l'ancienne page ;
 - la famille (`race` du monstre, nom du client), la ligne de capacités de chaque monstre et la « Présentation »
   des boss (dégâts mêlée/distance, poison, soin, invocation, boosts, malus, retraits PA/PM/PO, placement…),
-  d'après les effets de ses sorts au grade le plus haut ;
+  d'après les effets de ses sorts. Le grade décrit est le plus haut de ceux que Jondo fait apparaître : 1 à 5
+  (`MaxGradesPerMonster`). Le 6e grade (« Aberration », états « (Songes) ») et les grades 6 à 10 de quelques
+  boss n'apparaissent jamais en jeu. Un sort compte s'il est lancé à l'un de ces grades, au plus haut d'entre eux,
+  car un grade peut perdre un sort : le Scarafeuille Immature n'invoque qu'aux grades 1 à 4. Le comportement
+  décrit est celui du grade 5, ou du grade le plus haut qui en a un (correction du 2026-12-09 : 34 textes de
+  mécanique avaient été écrits d'après le 6e grade) ;
 - les miniatures `icons\monsters\<id>.png` de tous les monstres que montre le wiki (client
   `Picto\Monsters\monster_assets_2x.bundle`, nos monstres dans `WakfuImports\contenu\pictos`), réduites à 96 px ;
   celles que plus aucune page ne montre sont retirées.
@@ -156,8 +165,11 @@ Ce qui est **écrit à la main** :
     `famille` : nom de famille affiché) ;
   - `monstres` et `pages` : corrections à la main, qui passent par-dessus `mecaniques.json`.
 Le rapport liste les monstres qui ont un comportement mais pas de texte (comportements de challenge, purement
-visuels ou illisibles : voir `remarques-redaction.md`). Les champs `succes` et `stasis` des pages officielles
-sont gardés tels quels ; ils sont vides pour les nouvelles pages.
+visuels ou illisibles : voir `remarques-redaction.md`). Le champ `succes` des pages officielles est gardé tel
+quel ; il est vide pour les nouvelles pages. Plus de colonne Stasis depuis le 2026-12-09 (il n'y aura pas de
+mécanique Stasis sur le serveur) : les pages n'ont plus de champ `stasis`, WawaSync n'en écrit plus. Le même jour,
+la page « Songe de Mériana » (seule page de Songe) a été retirée de `wiki.json` : WawaSync ne la remet pas, il ne
+refait que les pages déjà présentes et les `nouveaux`.
 
 ## Différences avec le Builder 2.73
 
@@ -172,7 +184,12 @@ sont gardés tels quels ; ils sont vides pour les nouvelles pages.
 
 ## Encore propre au 2.73 (à adapter plus tard si besoin)
 
-Formules de stats de base, reliques de boss, prestige, coût des points de caractéristiques, runes Stasis et
-forgemagie, montée des familiers avec le niveau du personnage, emplacements « Rune légendaire » et
-« Artéfact » (vides avec Jondo), pages du wiki autres que les donjons (et les succès et Stasis des donjons),
-compagnons.
+Formules de stats de base, coût des points de caractéristiques, runes Stasis et forgemagie, montée des
+familiers avec le niveau du personnage, emplacements « Rune légendaire » et « Artéfact » (vides avec Jondo),
+pages du wiki autres que les donjons (et les succès des donjons).
+
+Retiré le 2026-12-09 (demandes de l'utilisateur) : les sections « Reliques de boss » et « Prestige » de la
+colonne des statistiques du builder (les builds et liens enregistrés avec leurs champs `parchotage` et
+`prestige` se chargent toujours, ces champs sont ignorés) ; les onglets « Boss Ultime » (avec ses compagnons :
+`data\companions.json`, `icons\companions\`), « Relique de donjon » et « Prestige » du wiki ; la colonne Stasis
+des pages de donjons. L'onglet « Stasis » du wiki reste pour le moment.

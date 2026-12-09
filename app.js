@@ -442,13 +442,11 @@ let equipped = {};
 let rollOverrides = {};
 /** uiSlotId -> [{ label, value }] */
 let forgemagie = {};
-/** statLabel -> manually added points (free-form, unrelated to the level-based budget) */
-let parchotage = {};
-/** Selected Prestige rank, 0 (none) to 5 - bonuses are cumulative (see PRESTIGE_BONUSES). */
-let prestige = 0;
+// The "Reliques de boss" (stored as "parchotage") and "Prestige" sections were taken out of the builder on 2026-12-09
+// (user: the server has neither): builds and links saved with those fields still load, the fields are ignored.
 /** statLabel -> points allocated from the level-based characteristic point budget */
 let characteristicPoints = {};
-/** [{ name, charLevel, equipped: {uiSlotId:itemId}, rollOverrides, forgemagie, parchotage, characteristicPoints, savedAt }] */
+/** [{ name, charLevel, equipped: {uiSlotId:itemId}, rollOverrides, forgemagie, characteristicPoints, savedAt }] */
 let savedBuilds = [];
 /** ordered list of item ids sent to the atelier */
 let atelierOrder = [];
@@ -511,9 +509,7 @@ async function main() {
   loadAtelier();
   handleImportFromUrl();
   renderPaperdoll();
-  renderParchotageGrid();
   renderCharacteristicPointsGrid();
-  renderPrestige();
   renderBaseStats();
   renderStats();
   renderBuildCategoryFilterChips();
@@ -721,9 +717,7 @@ async function main() {
     equipped = {};
     rollOverrides = {};
     forgemagie = {};
-    parchotage = {};
     characteristicPoints = {};
-    prestige = 0;
     hiddenItemIds = new Set();
     hiddenSetIds = new Set();
     activeBuildName = null;
@@ -733,21 +727,11 @@ async function main() {
     saveCustomization();
     saveHidden();
     renderPaperdoll();
-    renderParchotageGrid();
     renderCharacteristicPointsGrid();
-    renderPrestige();
     renderStats();
     renderItemList();
     renderSetsList();
     closeSidePanel();
-  });
-
-  document.getElementById("parchotageMaxBtn").addEventListener("click", () => {
-    parchotage = Object.fromEntries(RELIC_STATS.map(({ stat, max }) => [stat, max]));
-    saveCustomization();
-    renderParchotageGrid();
-    renderStats();
-    renderPaperdoll();
   });
 }
 
@@ -799,16 +783,14 @@ function loadCustomization() {
     const data = JSON.parse(raw);
     rollOverrides = data.rollOverrides || {};
     forgemagie = data.forgemagie || {};
-    parchotage = data.parchotage || {};
     characteristicPoints = data.characteristicPoints || {};
-    prestige = clampPrestige(data.prestige);
   } catch (e) {
     console.warn("Could not restore saved customization", e);
   }
 }
 
 function saveCustomization() {
-  localStorage.setItem(STORAGE_KEY_CUSTOM, JSON.stringify({ rollOverrides, forgemagie, parchotage, characteristicPoints, prestige }));
+  localStorage.setItem(STORAGE_KEY_CUSTOM, JSON.stringify({ rollOverrides, forgemagie, characteristicPoints }));
 }
 
 function loadHidden() {
@@ -979,9 +961,7 @@ function saveCurrentAsBuild(name) {
     equipped: equippedToIds(),
     rollOverrides: JSON.parse(JSON.stringify(rollOverrides)),
     forgemagie: JSON.parse(JSON.stringify(forgemagie)),
-    parchotage: JSON.parse(JSON.stringify(parchotage)),
     characteristicPoints: JSON.parse(JSON.stringify(characteristicPoints)),
-    prestige,
     breedId: selectedBuildBreed,
     categories: existingIdx >= 0 ? savedBuilds[existingIdx].categories : [],
     savedAt: new Date().toISOString(),
@@ -1088,9 +1068,7 @@ function exportBuild(build) {
     equipped: build.equipped,
     rollOverrides: build.rollOverrides,
     forgemagie: build.forgemagie,
-    parchotage: build.parchotage,
     characteristicPoints: build.characteristicPoints,
-    prestige: build.prestige || 0,
     breedId: build.breedId || 0,
   };
   const url =`${location.origin}${location.pathname}?import=${encodeBuildForUrl(snapshot)}`;
@@ -1138,9 +1116,7 @@ function loadBuildByName(name) {
   equipped = equippedFromIds(build.equipped);
   rollOverrides = JSON.parse(JSON.stringify(build.rollOverrides || {}));
   forgemagie = JSON.parse(JSON.stringify(build.forgemagie || {}));
-  parchotage = JSON.parse(JSON.stringify(build.parchotage || {}));
   characteristicPoints = JSON.parse(JSON.stringify(build.characteristicPoints || {}));
-  prestige = clampPrestige(build.prestige);
   if (build.charLevel) document.getElementById("charLevel").value = build.charLevel;
 
   activeBuildName = name;
@@ -1151,9 +1127,7 @@ function loadBuildByName(name) {
   saveCustomization();
   closeSidePanel();
   renderPaperdoll();
-  renderParchotageGrid();
   renderCharacteristicPointsGrid();
-  renderPrestige();
   renderBaseStats();
   renderStats();
 }
@@ -1344,10 +1318,8 @@ function statsForBuild(build) {
     equippedFromIds(build.equipped),
     build.rollOverrides || {},
     build.forgemagie || {},
-    build.parchotage || {},
     build.charLevel || 200,
-    build.characteristicPoints || {},
-    clampPrestige(build.prestige)
+    build.characteristicPoints || {}
   );
 }
 
@@ -1398,10 +1370,7 @@ const WIKI_PAGES = [
   { key: "donjon", label: "Donjon" },
   { key: "avis-de-recherche", label: "Avis de recherche" },
   { key: "anomalie-temporelle", label: "Anomalie Temporelle" },
-  { key: "boss-ultime", label: "Boss Ultime" },
   { key: "stasis", label: "Stasis" },
-  { key: "relique-de-donjon", label: "Relique de donjon" },
-  { key: "prestige", label: "Prestige" },
   { key: "songe", label: "Songe" },
   { key: "forgemagie", label: "Forgemagie" },
 ];
@@ -1430,7 +1399,6 @@ const WIKI_ENTRY_LISTS = {
   "donjon": d => d.dungeons,
   "anomalie-temporelle": d => d.anomalies,
   "avis-de-recherche": d => d.avis,
-  "boss-ultime": d => d.ultimes.concat(d.companions || []),
 };
 
 /** Icon button (a link): opens the entry's own wiki page, #wiki/<category>/<slug>. */
@@ -1594,7 +1562,7 @@ function wikiAppendInline(target, content) {
   if (last < content.length) target.appendChild(document.createTextNode(content.slice(last)));
 }
 
-/** One entry's page: dungeons get two titled columns (normal / Stasis mode), other entries a single column. */
+/** One entry's page: dungeons get two titled columns (the dungeon / Succès), other entries a single column. */
 function renderWikiEntry(root, catKey, entry) {
   document.title = `${entry.name} — Wiki Askawawa 2.73`;
   // Dungeon pages have no separate header: the left column's title is the dungeon name.
@@ -1639,41 +1607,14 @@ function wikiMakeCol(heading, text, titleClass) {
   return col;
 }
 
-/** The 3 columns of a dungeon: dungeon (white title) | Succès (gold) | Stasis (violet). */
+/** The 2 columns of a dungeon: dungeon (white title) | Succès (gold). No Stasis column: the server has no Stasis
+ *  mechanic (2026-12-09). */
 function wikiDungeonColumns(entry) {
-  const three = document.createElement("div");
-  three.className = "wiki-two-col wiki-three-col";
-  three.appendChild(wikiMakeCol(entry.name, entry.normal, "wiki-title-white"));
-  three.appendChild(wikiMakeCol("Succès", entry.succes, "wiki-title-gold"));
-  three.appendChild(wikiMakeCol("Stasis", entry.stasis, "wiki-title-violet"));
-  return three;
-}
-
-// Boss Ultime window: the companions available on the placement cells, by element (entry.lineup = names per element).
-const WIKI_LINEUP_ELEMENTS = [["eau", "Eau"], ["feu", "Feu"], ["air", "Air"], ["terre", "Terre"], ["multi", "Multi"]];
-const WIKI_ROMAN = ["I", "II", "III", "IV", "V"];
-
-/** Wiki text of the "Compagnons" column: one section per element (I to V), each companion with its miniature. */
-function wikiLineupText(entry) {
-  const lines = [];
-  WIKI_LINEUP_ELEMENTS.forEach(([key, label], i) => {
-    lines.push(`## ${WIKI_ROMAN[i]}. Compagnon {c:blue|${label}}`);
-    for (const name of (entry.lineup && entry.lineup[key]) || []) {
-      const comp = ((wikiData && wikiData.companions) || []).find(c => c.name === name);
-      lines.push(comp ? `{icon:${comp.icon}|${name}|34}${name}` : name);
-    }
-  });
-  return lines.join("\n");
-}
-
-/** The 3 columns of a Boss Ultime: Compagnons | dungeon (teleporter name) | Stasis (violet). */
-function wikiUltimeColumns(entry) {
-  const three = document.createElement("div");
-  three.className = "wiki-two-col wiki-three-col wiki-ultime-cols";
-  three.appendChild(wikiMakeCol("Compagnons", wikiLineupText(entry), "wiki-title-white"));
-  three.appendChild(wikiMakeCol(entry.dungeon || entry.name, entry.normal, "wiki-title-white"));
-  // Boss Ultime fights have no Stasis version : only the 2 columns (Compagnons | dungeon).
-  return three;
+  const cols = document.createElement("div");
+  cols.className = "wiki-two-col wiki-dungeon-cols";
+  cols.appendChild(wikiMakeCol(entry.name, entry.normal, "wiki-title-white"));
+  cols.appendChild(wikiMakeCol("Succès", entry.succes, "wiki-title-gold"));
+  return cols;
 }
 
 // Dungeon columns by teleporter level: 1-50, 60-100, 110-150, 160-190, 200.
@@ -1688,7 +1629,7 @@ function wikiDungeonColumn(level) {
 // Categories whose icons open the entry in a window over the icon page (like the item/set browsers)
 // instead of replacing the page. Route stays #wiki/<category>/<slug>, so the link is shareable and
 // closing the window goes back to #wiki/<category>.
-const WIKI_MODAL_CATEGORIES = new Set(["anomalie-temporelle", "donjon", "boss-ultime", "avis-de-recherche"]);
+const WIKI_MODAL_CATEGORIES = new Set(["anomalie-temporelle", "donjon", "avis-de-recherche"]);
 
 function closeWikiEntryModal() {
   const ov = document.getElementById("wikiEntryOverlay");
@@ -1702,33 +1643,6 @@ function dismissWikiEntryModal() {
   else closeWikiEntryModal();
 }
 
-// Companions of the Boss Ultime page (data/companions.json: every companion with the spells it gets when incarnated).
-let wikiCompanions = null;
-async function loadWikiCompanions() {
-  if (!wikiCompanions) wikiCompanions = await fetch("data/companions.json").then(r => r.json());
-  return wikiCompanions;
-}
-
-/** One companion spell, shown like a class spell card; the grade tabs (1/2/3) are clickable here. */
-function wikiCompanionSpellCard(spell) {
-  const wrap = document.createElement("div");
-  wrap.className = "wiki-companion-spell";
-  const draw = (level) => {
-    const grade = pickGradeForLevel(spell, level);
-    // "débloqué Nv." only makes sense for class spells: companions get every spell at once.
-    const card = renderSpellVariantCard({ ...spell, obtainLevel: grade ? grade.minPlayerLevel : spell.obtainLevel }, level, { healIntelligence: true });
-    wrap.innerHTML = "";
-    wrap.appendChild(card);
-    card.querySelectorAll(".spell-card-grade").forEach((tab, i) => {
-      if (!spell.grades[i]) return;
-      tab.style.cursor = "pointer";
-      tab.addEventListener("click", () => draw(spell.grades[i].minPlayerLevel));
-    });
-  };
-  draw(200);
-  return wrap;
-}
-
 function openWikiEntryModal(entry, catKey) {
   const modal = document.getElementById("wikiEntryModal");
   const title = document.getElementById("wikiEntryTitle");
@@ -1736,30 +1650,13 @@ function openWikiEntryModal(entry, catKey) {
   if (!modal || !title || !body) return;
   title.innerHTML = "";
   body.innerHTML = "";
-  // Dungeons: big transparent window holding the 3 columns (the columns carry the titles).
-  const ultime = !!entry.lineup; // Boss Ultime: same big transparent 3-column window as a dungeon
-  const dj = catKey === "donjon" || ultime;
-  const companion = !!entry.companionId;
+  // Dungeons: big transparent window holding the 2 columns (the columns carry the titles).
+  const dj = catKey === "donjon";
   modal.classList.toggle("wiki-entry-modal-dj", dj);
-  modal.classList.toggle("modal-xwide", dj || companion);
-  modal.classList.toggle("modal-medium", !dj && !companion);
-  if (companion) {
-    const img = document.createElement("img");
-    img.className = "wiki-modal-icon";
-    img.src = entry.icon;
-    img.alt = "";
-    title.appendChild(img);
-    title.appendChild(document.createTextNode(entry.name));
-    const grid = document.createElement("div");
-    grid.className = "wiki-companion-spells";
-    body.appendChild(grid);
-    loadWikiCompanions().then(list => {
-      const comp = list.find(c => c.id === entry.companionId);
-      if (!comp) { grid.innerHTML = '<div class="stat-empty">Aucun sort trouvé.</div>'; return; }
-      for (const sp of comp.spells) grid.appendChild(wikiCompanionSpellCard(sp));
-    }).catch(e => console.error("companions.json", e));
-  } else if (dj) {
-    body.appendChild(ultime ? wikiUltimeColumns(entry) : wikiDungeonColumns(entry));
+  modal.classList.toggle("modal-xwide", dj);
+  modal.classList.toggle("modal-medium", !dj);
+  if (dj) {
+    body.appendChild(wikiDungeonColumns(entry));
   } else {
     const img = document.createElement("img");
     img.className = "wiki-modal-icon";
@@ -1831,8 +1728,7 @@ async function renderWikiPage(key, slug) {
   } else {
     const grid = document.createElement("div");
     grid.className = "wiki-icon-grid";
-    // Boss Ultime: the 10 bosses here, the companions get their own grid under the text (below).
-    for (const e of (key === "boss-ultime" ? data.ultimes : WIKI_ENTRY_LISTS[key](data))) grid.appendChild(wikiIconButton(e, key));
+    for (const e of WIKI_ENTRY_LISTS[key](data)) grid.appendChild(wikiIconButton(e, key));
     root.appendChild(grid);
   }
 
@@ -1853,14 +1749,6 @@ async function renderWikiPage(key, slug) {
       block.appendChild(fig);
     }
     root.appendChild(block);
-  }
-
-  // Boss Ultime: one icon per incarnable companion under the explanation text; each opens its spell list.
-  if (key === "boss-ultime" && data.companions && data.companions.length) {
-    const cgrid = document.createElement("div");
-    cgrid.className = "wiki-icon-grid wiki-companion-grid";
-    for (const c of data.companions) cgrid.appendChild(wikiIconButton(c, key));
-    root.appendChild(cgrid);
   }
 
   if (WIKI_MODAL_CATEGORIES.has(key)) root.dataset.listKey = key;
@@ -1895,7 +1783,7 @@ function initWikiMenu() {
   // Clicking the gaps around/between the dungeon columns closes the window too.
   const entryBody = document.getElementById("wikiEntryBody");
   if (entryBody) entryBody.addEventListener("click", (ev) => {
-    if (ev.target === entryBody || ev.target.classList.contains("wiki-three-col")) dismissWikiEntryModal();
+    if (ev.target === entryBody || ev.target.classList.contains("wiki-dungeon-cols")) dismissWikiEntryModal();
   });
   if (entryOverlay) entryOverlay.addEventListener("click", (ev) => {
     if (ev.target === entryOverlay) dismissWikiEntryModal();
@@ -3061,7 +2949,7 @@ function itemHasUnmetConditions(item) {
   if (!item) return false;
   if (item.level > getCharLevel()) return true;
   if (!item.conditions || item.conditions.length === 0) return false;
-  const combined = computeCombinedStats(equipped, rollOverrides, forgemagie, parchotage, getCharLevel(), characteristicPoints, prestige);
+  const combined = computeCombinedStats(equipped, rollOverrides, forgemagie, getCharLevel(), characteristicPoints);
   return item.conditions.some(c => conditionIsUnmet(c, combined));
 }
 
@@ -3272,7 +3160,7 @@ function pushDamageLine(effects, combinedStats, level) {
 }
 
 function computeWeaponDamageSimulation(weapon, masteryEnabled) {
-  const combined = computeCombinedStats(equipped, rollOverrides, forgemagie, parchotage, getCharLevel(), characteristicPoints, prestige);
+  const combined = computeCombinedStats(equipped, rollOverrides, forgemagie, getCharLevel(), characteristicPoints);
   const critRate = Math.min(100, Math.max(0, (weapon.criticalHitProbability || 0) + (combined.get("% Critique") || 0)));
   const isMelee = weapon.minRange <= 1 && weapon.weaponRange <= 1;
   // "Maîtrise des armes" is a weapon-damage-panel-only toggle: it never touches
@@ -3318,7 +3206,7 @@ function computeWeaponDamageSimulation(weapon, masteryEnabled) {
  * "critical" value that's really just the normal roll plus the player's crit stats.
  */
 function computeSpellGradeDamageSimulation(grade, simOpts) {
-  const combined = computeCombinedStats(equipped, rollOverrides, forgemagie, parchotage, getCharLevel(), characteristicPoints, prestige);
+  const combined = computeCombinedStats(equipped, rollOverrides, forgemagie, getCharLevel(), characteristicPoints);
   const hasCritVariant = (grade.criticalEffects || []).length > 0;
   const critRate = Math.min(100, Math.max(0, (grade.criticalHitProbability || 0) + (combined.get("% Critique") || 0)));
   const isMelee = grade.minRange <= 1 && grade.range <= 1;
@@ -4352,70 +4240,6 @@ function renderBaseStats() {
   `;
 }
 
-// ---------- Reliques de boss (free-form, capped per stat at the total the relics can give) ----------
-// (internally still called "parchotage" - saved builds and combined-stats code key on it)
-
-const RELIC_STATS = [
-  { stat: "Force", max: 150 },
-  { stat: "Intelligence", max: 150 },
-  { stat: "Agilité", max: 150 },
-  { stat: "Chance", max: 150 },
-  { stat: "Vitalité", max: 150 },
-  { stat: "Sagesse", max: 150 },
-  { stat: "Initiative", max: 300 },
-  { stat: "% Critique", max: 5 },
-  { stat: "Dommages Neutre", max: 10 },
-  { stat: "Dommages Terre", max: 10 },
-  { stat: "Dommages Feu", max: 10 },
-  { stat: "Dommages Eau", max: 10 },
-  { stat: "Dommages Air", max: 10 },
-  { stat: "Dommages Poussée", max: 10 },
-  { stat: "Dommages Critiques", max: 10 },
-];
-
-function renderParchotageGrid() {
-  const grid = document.getElementById("parchotageGrid");
-  grid.innerHTML = "";
-  for (const { stat, max } of RELIC_STATS) {
-    const field = document.createElement("label");
-    field.className = "parchotage-field";
-    const span = document.createElement("span");
-    span.className = "relic-stat-name";
-    span.textContent = stat;
-    const input = document.createElement("input");
-    input.type = "number";
-    input.min = 0;
-    input.max = max;
-    input.value = parchotage[stat] || 0;
-    const apply = (v) => {
-      parchotage[stat] = v;
-      saveCustomization();
-      renderStats();
-      renderPaperdoll();
-    };
-    input.addEventListener("input", () => {
-      let v = parseInt(input.value, 10);
-      if (isNaN(v) || v < 0) v = 0;
-      if (v > max) { v = max; input.value = max; }
-      apply(v);
-    });
-    const maxBtn = document.createElement("button");
-    maxBtn.type = "button";
-    maxBtn.className = "parchotage-max-btn relic-max-btn";
-    maxBtn.textContent = "Max";
-    maxBtn.title = `Mettre au maximum (+${max})`;
-    maxBtn.addEventListener("click", (ev) => {
-      ev.preventDefault();
-      input.value = max;
-      apply(max);
-    });
-    field.appendChild(span);
-    field.appendChild(input);
-    field.appendChild(maxBtn);
-    grid.appendChild(field);
-  }
-}
-
 // ---------- Points de caractéristiques à répartir (level-based budget) ----------
 
 function characteristicPointsBudget(level) {
@@ -4596,52 +4420,7 @@ function computeActiveSets(equippedMap = equipped) {
   return result;
 }
 
-// Prestige ranks are cumulative: rank N gives every bonus from rank 1 to N. The "+20 to each of
-// the 5 stats" line is read as Force/Intelligence/Chance/Agilité/Sagesse (Vitalité excluded, it
-// already has its own rank-2 line) - adjust here if that's wrong.
-const PRESTIGE_BONUSES = [
-  [["Sagesse", 30]],
-  [["Vitalité", 30]],
-  [["Dommages", 2]],
-  [["Force", 20], ["Intelligence", 20], ["Chance", 20], ["Agilité", 20], ["Sagesse", 20]],
-  [["Dommages", 3]],
-];
-const PRESTIGE_NUMERALS = ["0", "I", "II", "III", "IV", "V"];
-
-function clampPrestige(v) {
-  const n = parseInt(v, 10);
-  return isNaN(n) ? 0 : Math.min(PRESTIGE_BONUSES.length, Math.max(0, n));
-}
-
-function prestigeBonusText(rank) {
-  const totals = new Map();
-  for (const bonuses of PRESTIGE_BONUSES.slice(0, rank)) {
-    for (const [stat, value] of bonuses) totals.set(stat, (totals.get(stat) || 0) + value);
-  }
-  return [...totals].map(([stat, value]) => `+${value} ${stat}`).join(", ") || "Aucun bonus";
-}
-
-function renderPrestige() {
-  const row = document.getElementById("prestigeRow");
-  row.innerHTML = "";
-  for (let rank = 0; rank <= PRESTIGE_BONUSES.length; rank++) {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "filter-chip" + (rank === prestige ? " active" : "");
-    btn.textContent = `Prestige ${PRESTIGE_NUMERALS[rank]}`;
-    btn.title = prestigeBonusText(rank);
-    btn.addEventListener("click", () => {
-      prestige = rank;
-      saveCustomization();
-      renderPrestige();
-      renderStats();
-      renderPaperdoll();
-    });
-    row.appendChild(btn);
-  }
-}
-
-function computeCombinedStats(equippedMap, rollOverridesObj, forgemagieObj, parchotageObj, charLevel, characteristicPointsObj, prestigeRank = 0) {
+function computeCombinedStats(equippedMap, rollOverridesObj, forgemagieObj, charLevel, characteristicPointsObj) {
   const base = computeBaseStats(charLevel);
   const itemTotals = computeItemStats(equippedMap, rollOverridesObj, forgemagieObj, charLevel);
   const activeSets = computeActiveSets(equippedMap);
@@ -4652,14 +4431,8 @@ function computeCombinedStats(equippedMap, rollOverridesObj, forgemagieObj, parc
   for (const { tierEffects } of activeSets) {
     for (const effect of tierEffects) addEffectToTotals(combined, effect);
   }
-  for (const [stat, value] of Object.entries(parchotageObj)) {
-    if (value) combined.set(stat, (combined.get(stat) || 0) + value);
-  }
   for (const [stat, value] of Object.entries(characteristicPointsObj || {})) {
     if (value) combined.set(stat, (combined.get(stat) || 0) + value);
-  }
-  for (const bonuses of PRESTIGE_BONUSES.slice(0, prestigeRank)) {
-    for (const [stat, value] of bonuses) combined.set(stat, (combined.get(stat) || 0) + value);
   }
   // Characteristic-derived stats (server StatsFields formulas), then the artifact conversions on those totals, then the formulas
   // again on the post-artifact characteristics (an artifact can change Agilité/Sagesse/Chance, which feed those formulas).
@@ -4765,7 +4538,7 @@ function sortStatEntries(entries) {
 }
 
 function renderStats() {
-  const combined = computeCombinedStats(equipped, rollOverrides, forgemagie, parchotage, getCharLevel(), characteristicPoints, prestige);
+  const combined = computeCombinedStats(equipped, rollOverrides, forgemagie, getCharLevel(), characteristicPoints);
   const activeSets = computeActiveSets(equipped);
 
   const statsEl = document.getElementById("statsContent");

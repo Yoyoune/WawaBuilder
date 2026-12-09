@@ -200,18 +200,17 @@ body.wiki-mode .layout { display: none; }
 .wiki-c-violet { color: #b07cff; }
 .wiki-c-gold { color: #f2c14e; font-weight: 700; }
 .wiki-text-col h3.wiki-title-gold { color: #f2c14e; font-size: 21px; font-weight: 700; }
-/* Dungeon page: dungeon | Succès | Stasis. */
+/* Dungeon page: dungeon | Succès (no Stasis column since 2026-12-09: the server has no Stasis mechanic). */
 /* Left (dungeon) column is the widest: it holds the monsters and the boss mechanics. */
-.wiki-three-col { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr) minmax(0, 1fr); }
-@media (max-width: 1000px) { .wiki-three-col { grid-template-columns: 1fr; } }
+.wiki-dungeon-cols { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); }
+@media (max-width: 1000px) { .wiki-dungeon-cols { grid-template-columns: 1fr; } }
 .wiki-text-col h3 { text-align: center; }
 .wiki-text-col h3.wiki-title-white { color: #ffffff; font-size: 21px; font-weight: 700; }
-.wiki-text-col h3.wiki-title-violet { color: #b07cff; font-size: 21px; font-weight: 700; }
 /* Line starting with a monster icon: icon, then text, vertically centred. */
 .wiki-text-body p.wiki-icon-line { display: flex; align-items: center; gap: 10px; text-align: left; margin-bottom: 4px; }
 .wiki-text-body p.wiki-icon-line .wiki-inline-icon { margin: 0; flex-shrink: 0; }
-/* Dungeon window: the 3 columns float over the dungeon list (transparent frame, close button top right). */
-.modal.wiki-entry-modal-dj { background: transparent; border: none; box-shadow: none; max-width: 1800px; width: 100%; max-height: 100%; }
+/* Dungeon window: the 2 columns float over the dungeon list (transparent frame, close button top right). */
+.modal.wiki-entry-modal-dj { background: transparent; border: none; box-shadow: none; max-width: 1400px; width: 100%; max-height: 100%; }
 .wiki-entry-modal-dj .browser-header { border-bottom: none; padding: 0 0 8px; justify-content: flex-end; }
 .wiki-entry-modal-dj .browser-header h2 { display: none; }
 .wiki-entry-modal-dj .browser-header button { width: 34px; height: 34px; border-radius: 50%; background: var(--panel); border: 1px solid var(--border); color: var(--text); line-height: 1; }
@@ -1571,17 +1570,12 @@ body.wiki-mode .layout { display: none; }
   margin-bottom: 8px;
 }
 .parchotage-max-btn:hover { border-color: var(--accent); background: #2f2a1e; }
-.parchotage-quick-row { display: flex; flex-wrap: wrap; gap: 6px; }
-.parchotage-quick-row .parchotage-max-btn { margin-bottom: 8px; }
+/* "Points à répartir" grid (the "Reliques de boss" and "Prestige" sections were removed on 2026-12-09). */
 .parchotage-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 6px 10px;
 }
-.prestige-row { display: flex; flex-wrap: wrap; gap: 6px; }
-.parchotage-grid-relics { grid-template-columns: 1fr; }
-.parchotage-grid-relics .relic-stat-name { flex: 1; }
-.parchotage-grid-relics .relic-max-btn { margin-bottom: 0; padding: 3px 8px; }
 .parchotage-field {
   display: flex;
   align-items: center;
@@ -1949,14 +1943,6 @@ body.mobile-mode .equipped-tooltip { max-width: 90vw; }
 .wiki-table.wiki-table-left tbody tr:nth-child(even) td { background: rgba(255, 255, 255, 0.035); }
 .wiki-cell-line + .wiki-cell-line { margin-top: 2px; }
 
-/* Boss Ultime: companion icons under the explanation text, and their spell window (class-spell cards). */
-.wiki-companion-grid { margin-top: 24px; }
-.wiki-companion-spells { display: grid; grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); gap: 16px; align-items: start; }
-@media (max-width: 500px) { .wiki-companion-spells { grid-template-columns: 1fr; } }
-.wiki-companion-spell { min-width: 0; }
-/* Boss Ultime window: narrow companion list | dungeon text | Stasis. */
-.wiki-ultime-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); }
-@media (max-width: 1000px) { .wiki-ultime-cols { grid-template-columns: 1fr; } }
 /* Bullet under a sub-line (">> - text"): indented further, smaller font, dot in the margin. */
 .wiki-text-body p.wiki-sub-bullet { position: relative; padding-left: 64px; font-size: 13px; margin-top: -4px; margin-bottom: 4px; }
 .wiki-text-body p.wiki-sub-bullet::before { content: "•"; position: absolute; left: 50px; }
