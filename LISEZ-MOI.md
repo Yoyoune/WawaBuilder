@@ -101,7 +101,9 @@ Pour voir sans rien écrire : `outils\ListesExcel\bin\ListesExcel.exe --rouges "
   montre ; pièges et glyphes remplacés par ce que fait le sort déclenché ; le reste (états, invocations,
   téléportations…) en ligne de texte. Les numéros de classe du builder sont gardés (Forgelance 19, Shinra 20,
   Bellaphone 21, sorts communs -1) pour ne pas casser les builds enregistrés. Les sorts dont l'effet est codé
-  dans le serveur (Shinra : Izanagi, Kawarimi, Banshô Ten'in, Shinra Tensei) n'ont que leur description.
+  dans le serveur (Shinra : Izanagi, Banshô Ten'in, Shinra Tensei) n'ont que leur description. Depuis le
+  2026-12-09, Kawarimi affiche en plus l'état qu'il pose (« État Kawarimi (1 tour) ») : l'esquive à 30 % est
+  dans le serveur, sa description la dit.
 
 ## Wiki des donjons
 
