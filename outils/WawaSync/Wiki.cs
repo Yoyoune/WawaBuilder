@@ -20,7 +20,9 @@ namespace WawaSync;
 /// and the Songe de Mériana page and the Boss Ultime / Relique de donjon / Prestige tabs were taken out the same day.
 ///
 ///  - which monsters a dungeon has: outils\WawaSync\wiki\salles-monstres.tsv, written by Nos ajouts\outils\salles-monstres
-///    (Jondo's own spawn code run on a sandbox copy), bosses = Jondo's Dungeons.Bosses (or the config);
+///    (Jondo's own spawn code run on a sandbox copy), bosses = Jondo's Dungeons.Bosses as that survey gives them (the
+///    Dungeons table of world.db, rewritten only when the server starts, just fills a dungeon the survey gave none), or
+///    the config;
 ///  - capacities (« Dégâts mêlée + RET PM + Invocation »): every spell the monster casts at one of the grades Jondo hands
 ///    out (MonsterTemplates.spells, at the highest such grade), the spells they cast and the traps/glyphs they lay
 ///    followed 3 levels deep;
@@ -96,9 +98,13 @@ public sealed partial class Sorts
             ChargerMonstres();
             ChargerRaces(content);
             var jondo = LireSalles(salles);
+            // the survey's boss column (Jondo's own code on today's files) wins: the Dungeons table of world.db is only
+            // rewritten when the server starts, so it can still hold the bosses of before a change (2026-12-09: Nowel 37/38,
+            // whose bosses Jondo had swapped, put back in datos\dungeons.json; the table, from the last start, still had them
+            // swapped, and both bosses showed on both pages). It only fills a dungeon the survey gave no boss.
             Requete("SELECT Id, Bosses FROM Dungeons", r =>
             {
-                if (!jondo.TryGetValue(r.GetInt32(0), out var d) || r.IsDBNull(1)) return;
+                if (!jondo.TryGetValue(r.GetInt32(0), out var d) || r.IsDBNull(1) || d.Boss.Count > 0) return;
                 foreach (Match m in Regex.Matches(r.GetString(1), @"\d+"))
                     if (int.TryParse(m.Value, out var b) && b > 0 && !d.Boss.Contains(b)) d.Boss.Add(b);
             });

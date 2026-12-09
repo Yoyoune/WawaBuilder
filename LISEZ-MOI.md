@@ -120,10 +120,14 @@ Rapport : `outils\WawaSync\rapport\derniere-synchro-wiki.txt`.
 
 Ce qui est **calculé** à chaque passage :
 - les monstres de chaque donjon :
-  - donjons officiels et La Source : ceux qui apparaissent vraiment dans les salles de Jondo et les boss de la
-    table `Dungeons`, lus dans `outils\WawaSync\wiki\salles-monstres.tsv`. Ce fichier est la sortie de l'outil
+  - donjons officiels et La Source : ceux qui apparaissent vraiment dans les salles de Jondo, et leurs boss, lus dans
+    `outils\WawaSync\wiki\salles-monstres.tsv`. Ce fichier est la sortie de l'outil
     `D:\Dofus 3\Nos ajouts\outils\salles-monstres`, qui fait tourner le code d'apparition des monstres du serveur
-    compilé sur une copie de ses données. Dernier calcul : 2026-12-09 13:43, sur la disposition des donjons relue sur
+    compilé sur une copie de ses données. Les boss viennent de ce relevé : la table `Dungeons` de `world.db` ne sert
+    qu'à compléter un donjon qui n'y a pas de boss, car le serveur ne la réécrit qu'à son démarrage (le 2026-12-09,
+    elle avait encore les boss de Nowel inversés et les deux pages montraient les deux boss). Dernier calcul :
+    2026-12-09 14:15, après l'installation de 14:14 (boss de la Caverne de Nowel et de la Maison du Papa Nowel remis à
+    l'endroit : `Nos ajouts\donnees\corrections-donjons-jondo.json`), sur la disposition des donjons relue sur
     le builder (`Nos ajouts\donnees\donjons-officiels.json` : seulement les espèces d'origine de chaque donjon, une
     liste écrite par salle ; installée à 13:36, La Source à 13:41 ; serveur compilé à 10:00). Le fichier ne garde que
     les salles de Jondo : les lignes « hors salles de Jondo » (donjon -1), qu'ajoute la liste de cartes en plus du
