@@ -1,5 +1,5 @@
 {
-  "remarque": "Réglages du wiki des donjons, lus par WawaSync --wiki (voir Wiki.cs). « officiels » : page de wiki.json (son slug, sinon son nom) -> donjon(s) Jondo, boss, regroupements, monstres en plus ou en moins (Bworks et Hypogée : nouvelle disposition de « Emplacement donjon », Nos ajouts\\donnees\\donjons-officiels.json). « nouveaux » : pages ajoutées, rebâties à chaque passage (La Source d'après les salles de Jondo ; donjons Wakfu = « nosAjouts » : fiche Nos ajouts\\donnees\\donjons\\<id> *.json, qui donne nom, niveau, boss et monstres ; « famille » = nom de famille affiché). « monstres » et « pages » : corrections à la main, qui passent par-dessus les textes rédigés dans mecaniques.json.",
+  "remarque": "Réglages du wiki des donjons, lus par WawaSync --wiki (voir Wiki.cs). « officiels » : page de wiki.json (son slug, sinon son nom) -> donjon(s) Jondo, boss, regroupements, monstres en plus ou en moins (bossEnPlus, monstresEnPlus, sansMonstres) ; les monstres des salles viennent de salles-monstres.tsv, calculé sur la disposition installée (« Emplacement donjon ») : à refaire quand les donjons de Jondo changent. « nouveaux » : pages ajoutées, rebâties à chaque passage (La Source d'après les salles de Jondo ; donjons Wakfu = « nosAjouts » : fiche Nos ajouts\\donnees\\donjons\\<id> *.json, qui donne nom, niveau, boss et monstres ; « famille » = nom de famille affiché). « monstres » et « pages » : corrections à la main, qui passent par-dessus les textes rédigés dans mecaniques.json.",
   "officiels": {
     "Clos des Blops": {
       "jondo": [11, 9003, 9004, 9005, 9006],
@@ -23,13 +23,6 @@
     "Temple Maudit d'Araknas": {
       "jondo": 96,
       "boss": [1195]
-    },
-    "Donjon des Bworks": {
-      "bossEnPlus": [60014],
-      "monstresEnPlus": [2680]
-    },
-    "Hypogée de l'Obsidiantre": {
-      "sansMonstres": [3419]
     }
   },
   "nouveaux": [

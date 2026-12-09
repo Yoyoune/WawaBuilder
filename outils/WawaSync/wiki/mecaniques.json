@@ -24,7 +24,7 @@
     "487": { "mecanique": "Invoque des Flammèches Terreuses : elles attirent de 4 cases et leur sort Immolation inflige des dommages Terre égaux à 150 % de leurs PV" },
     "498": { "mecanique": "Gagne l’état Rancune et 2 PM (permanents) à chaque mort d’un de ses alliés" },
     "669": { "mecanique": "Le Craqueleur Légendaire peut lancer Pierre Étourdissante (12 PA, PO 0) : 11 à 20 dommages Feu et -100 PA. Son sort Coeur de Craqueleur lui donne 1 PA." },
-    "780": { "mecanique": "En début de combat, Skeunk reçoit un bonus de chaque Mélomaniaque : Rubise (+15 % de Soins finaux), Diamantine (dommages subis réduits de 10 %), Émeraude (+2 PM) et Saphira (+2 PA). Il perd chaque bonus à la mort du monstre correspondant." },
+    "780": { "mecanique": "En début de combat, Skeunk reçoit un bonus de chaque Mélomaniaque : Rubise (+15 % de Soins finaux), Diamantine (dommages subis réduits de 10 %), Émeraude (+2 PM) et Saphira (+2 PA). Il perd chaque bonus à la mort du monstre correspondant ; Émeraude n’apparaît pas dans le donjon, donc ses 2 PM lui restent tout le combat." },
     "798": { "mecanique": "En début de tour, gagne 1 PA, 1 PM, 20 % Vitalité et 30 % Rés Terre, Feu, Eau et Air, de façon permanente (Scaracroissance)" },
     "800": { "mecanique": "Le Tofu Fugace (invoqué par Lancer de Tofu Fugace) meurt à la fin de son tour." },
     "854": { "mecanique": "Crocabulia invoque lui aussi les coquilles (voir la mécanique de la famille) et en reçoit un bonus doublé : soin de 20 % de ses PV max, +20 % de dommages finaux (4 tours), +4 PM (4 tours), Bouclier de 800 % du niveau (1 tour)." },

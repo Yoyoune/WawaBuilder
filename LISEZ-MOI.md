@@ -116,11 +116,18 @@ Rapport : `outils\WawaSync\rapport\derniere-synchro-wiki.txt`.
 
 Ce qui est **calculé** à chaque passage :
 - les monstres de chaque donjon :
-  - donjons officiels et La Source : ceux des salles de Jondo (`outils\WawaSync\wiki\salles-monstres.tsv`, sortie
-    de l'outil `D:\Dofus 3\Nos ajouts\outils\salles-monstres`, qui fait tourner le code d'apparition des monstres
-    de Jondo sur une copie : à relancer si les donjons de Jondo changent) et les boss de la table `Dungeons` ;
-    les écarts de la nouvelle disposition (`Nos ajouts\donnees\donjons-officiels.json`, installée le 2026-12-09)
-    sont dans `donjons.json` : Throll (60014) et Kreuvète (2680) aux Bworks, plus de S.L.O.P. (3419) à l'Hypogée ;
+  - donjons officiels et La Source : ceux qui apparaissent vraiment dans les salles de Jondo et les boss de la
+    table `Dungeons`, lus dans `outils\WawaSync\wiki\salles-monstres.tsv`. Ce fichier est la sortie de l'outil
+    `D:\Dofus 3\Nos ajouts\outils\salles-monstres`, qui fait tourner le code d'apparition des monstres du serveur
+    compilé sur une copie de ses données. Dernier calcul : 2026-12-09 05:36, sur la nouvelle disposition des donjons
+    (`Nos ajouts\donnees\donjons-officiels.json`, installée à 01:27, serveur recompilé à 01:31). **À refaire, puis
+    `--wiki`, chaque fois que les donjons de Jondo changent.** Le serveur n'applique de cette disposition que les
+    salles gardées, les listes par salle (`rosters`), les salles à monstre seul et les boss en plus : la liste
+    `especes` n'est qu'indicative, d'où Trooll Apprivoisé et Kreuvète absents des Bworks.
+    Recette (5 s, sans serveur ni réseau) : un dossier « bac » hors de Jondo avec des copies de `.jondo-root`,
+    `datos\`, `content\`, `bases\world.db` et `bases\nos_ajouts_lignees.json` (jamais `auth.db`), `srv\` = copie de
+    `D:\Dofus 3\Jondo-build\server` avec les fichiers `salles-monstres.*` de l'outil (`bin\`) à côté ; puis
+    `dotnet <bac>\srv\salles-monstres.dll <bac> <sortie.tsv>`, et copier la sortie dans `wiki\salles-monstres.tsv` ;
   - donjons Wakfu : la fiche `Nos ajouts\donnees\donjons\<id> <nom>.json` (celle qu'installe `Installer.ps1`) :
     nom, niveau, boss et monstres des salles ;
   - Grozilla et Grasmera (4 pages), Caverne de Cire Momore et Songe de Mériana n'ont pas de salle dans Jondo :
