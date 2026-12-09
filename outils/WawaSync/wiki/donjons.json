@@ -1,0 +1,91 @@
+{
+  "remarque": "Réglages du wiki des donjons, lus par WawaSync --wiki (voir Wiki.cs). « officiels » : page de wiki.json (son slug, sinon son nom) -> donjon(s) Jondo, boss, regroupements, monstres en plus ou en moins (Bworks et Hypogée : nouvelle disposition de « Emplacement donjon », Nos ajouts\\donnees\\donjons-officiels.json). « nouveaux » : pages ajoutées, rebâties à chaque passage (La Source d'après les salles de Jondo ; donjons Wakfu = « nosAjouts » : fiche Nos ajouts\\donnees\\donjons\\<id> *.json, qui donne nom, niveau, boss et monstres ; « famille » = nom de famille affiché). « monstres » et « pages » : corrections à la main, qui passent par-dessus les textes rédigés dans mecaniques.json.",
+  "officiels": {
+    "Clos des Blops": {
+      "jondo": [11, 9003, 9004, 9005, 9006],
+      "boss": [1184, 1185, 1186, 1187],
+      "groupe": "Blops Royaux",
+      "generalites": "On choisit le Blop Royal que l’on souhaite affronter dans la salle."
+    },
+    "Gelaxième Dimenson": {
+      "jondo": [24, 9009, 9010, 9011, 9012, 9013],
+      "boss": [58, 85, 86, 430],
+      "groupe": "Gelées Royales",
+      "generalites": "On choisit la Gelée Royale que l’on souhaite affronter, ou les 4 à la fois."
+    },
+    "Laboratoire du Tynril": {
+      "groupe": "Tynrils"
+    },
+    "Tanière Givrefoux": {
+      "jondo": [58, 9007, 9008],
+      "boss": [3234, 2967]
+    },
+    "Temple Maudit d'Araknas": {
+      "jondo": 96,
+      "boss": [1195]
+    },
+    "Donjon des Bworks": {
+      "bossEnPlus": [60014],
+      "monstresEnPlus": [2680]
+    },
+    "Hypogée de l'Obsidiantre": {
+      "sansMonstres": [3419]
+    }
+  },
+  "nouveaux": [
+    { "name": "Cachette du Vent Voyageur", "level": 200, "jondo": 214 },
+    { "name": "Échos Hiératiques", "level": 200, "jondo": 220 },
+
+    { "nosAjouts": 9102, "famille": "Piou" },
+    { "nosAjouts": 9101, "famille": "Monstres du Repos" },
+    { "nosAjouts": 9109, "famille": "Gardiens solitaires" },
+    { "nosAjouts": 9104, "famille": "Fantômes de Brâkmar" },
+    { "nosAjouts": 9103, "famille": "Moogr" },
+    { "nosAjouts": 9107, "famille": "Palmikos" },
+    { "nosAjouts": 9105, "famille": "Gardiens solitaires" },
+    { "nosAjouts": 9106, "famille": "Skouale" },
+    { "nosAjouts": 9108, "famille": "Bestioles de la Bourgade" },
+    { "nosAjouts": 9111, "famille": "Orrok" },
+    { "nosAjouts": 9148, "famille": "Bworks du clan de Bworkana" },
+    { "nosAjouts": 9110, "famille": "Gardiens solitaires" },
+    { "nosAjouts": 9112, "famille": "Croques-Miteux" },
+    { "nosAjouts": 9114, "famille": "Shushus Tourmentés" },
+    { "nosAjouts": 9115, "famille": "Shushus Empalés" },
+    { "nosAjouts": 9116, "famille": "Gardiens solitaires" },
+    { "nosAjouts": 9139, "famille": "Carapattes" },
+    { "nosAjouts": 9113, "famille": "Faune des Pins Perdus" },
+    { "nosAjouts": 9117, "famille": "Gliglis" },
+    { "nosAjouts": 9119, "famille": "Viticultistes" },
+    { "nosAjouts": 9121, "famille": "Enutrésors" },
+    { "nosAjouts": 9118, "famille": "Légumutants" },
+    { "nosAjouts": 9120, "famille": "Srambadiens" },
+    { "nosAjouts": 9122, "famille": "Blops Musicaux" },
+    { "nosAjouts": 9123, "famille": "Sabléoptères" },
+    { "nosAjouts": 9149, "famille": "Gardiens solitaires" },
+    { "nosAjouts": 9124, "famille": "Sporems" },
+    { "nosAjouts": 9131, "famille": "Dragoeufs Elevés" },
+    { "nosAjouts": 9126, "famille": "Tropikes" },
+    { "nosAjouts": 9128, "famille": "Gerbouille" },
+    { "nosAjouts": 9137, "famille": "Plantigardes" },
+    { "nosAjouts": 9125, "famille": "Crocos Dunil" },
+    { "nosAjouts": 9127, "famille": "Kannivores" },
+    { "nosAjouts": 9129, "famille": "Blerox" },
+    { "nosAjouts": 9133, "famille": "Gardiens solitaires" },
+    { "nosAjouts": 9130, "famille": "Créatures du Dor'Mor" },
+    { "nosAjouts": 9132, "famille": "Fléopards" },
+    { "nosAjouts": 9134, "famille": "Toundrasoirs" },
+    { "nosAjouts": 9135, "famille": "Crustargneux" },
+    { "nosAjouts": 9136, "famille": "Vandaliénés" },
+    { "nosAjouts": 9138, "famille": "Cagnardeurs" },
+    { "nosAjouts": 9143, "famille": "Gardiens solitaires" },
+    { "nosAjouts": 9140, "famille": "Phytomorphes" },
+    { "nosAjouts": 9141, "famille": "Vidéants" },
+    { "nosAjouts": 9142, "famille": "Démhorribles" },
+    { "nosAjouts": 9144, "famille": "Égarés" },
+    { "nosAjouts": 9145, "famille": "Savanastraux" },
+    { "nosAjouts": 9146, "famille": "Primassifs" },
+    { "nosAjouts": 9147, "famille": "Férociraptors" },
+    { "nosAjouts": 9150, "famille": "Gardiens solitaires" }
+  ],
+  "monstres": {}
+}

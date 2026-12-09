@@ -101,7 +101,7 @@ public static class Client
         string CheminAjout(int iconId) => Path.Combine(_dossierAjouts ?? "", $"{_prefixeAjout}{iconId}_{_taille}.bundle");
 
         /// <summary>PNG bytes of the icon, or null when neither our additions nor the client have it.</summary>
-        public byte[] Png(int iconId)
+        public byte[] Png(int iconId, int max = 0)
         {
             if (_dossierAjouts != null && File.Exists(CheminAjout(iconId)))
             {
@@ -116,14 +116,14 @@ public static class Client
                         if (IdFinal(bf["m_Name"].AsString) == iconId) { choisi = info; break; }
                         choisi ??= info;
                     }
-                    if (choisi != null) return Decoder(am, inst, choisi);
+                    if (choisi != null) return Decoder(am, inst, choisi, max);
                 }
                 finally { am.UnloadAll(); }
             }
-            return _parId.TryGetValue(iconId, out var i) ? Decoder(_am, _inst, i) : null;
+            return _parId.TryGetValue(iconId, out var i) ? Decoder(_am, _inst, i, max) : null;
         }
 
-        static byte[] Decoder(AssetsManager am, AssetsFileInstance inst, AssetFileInfo info)
+        static byte[] Decoder(AssetsManager am, AssetsFileInstance inst, AssetFileInfo info, int max)
         {
             var bf = am.GetBaseField(inst, info);
             var tf = TextureFile.ReadTextureFile(bf);
@@ -139,7 +139,37 @@ public static class Client
                     rgba[dst] = bgra[src + 2]; rgba[dst + 1] = bgra[src + 1]; rgba[dst + 2] = bgra[src]; rgba[dst + 3] = bgra[src + 3];
                 }
             }
+            if (max > 0 && (w > max || h > max)) (rgba, w, h) = Reduire(rgba, w, h, max);
             return WawaSync.Png.Encode(rgba, w, h);
+        }
+
+        /// <summary>Area-average reduction so that the larger side is <paramref name="max"/> (alpha-weighted: no dark fringes).</summary>
+        static (byte[], int, int) Reduire(byte[] src, int w, int h, int max)
+        {
+            double f = (double)max / Math.Max(w, h);
+            int nw = Math.Max(1, (int)Math.Round(w * f)), nh = Math.Max(1, (int)Math.Round(h * f));
+            var dst = new byte[nw * nh * 4];
+            double sx = (double)w / nw, sy = (double)h / nh;
+            for (int y = 0; y < nh; y++)
+                for (int x = 0; x < nw; x++)
+                {
+                    double x0 = x * sx, x1 = x0 + sx, y0 = y * sy, y1 = y0 + sy, r = 0, g = 0, b = 0, a = 0, aire = 0;
+                    for (int yy = (int)y0; yy < Math.Min(h, (int)Math.Ceiling(y1)); yy++)
+                    {
+                        double py = Math.Min(y1, yy + 1) - Math.Max(y0, yy);
+                        for (int xx = (int)x0; xx < Math.Min(w, (int)Math.Ceiling(x1)); xx++)
+                        {
+                            double p = py * (Math.Min(x1, xx + 1) - Math.Max(x0, xx));
+                            int i = (yy * w + xx) * 4;
+                            double al = src[i + 3] * p;
+                            r += src[i] * al; g += src[i + 1] * al; b += src[i + 2] * al; a += al; aire += p;
+                        }
+                    }
+                    int o = (y * nw + x) * 4;
+                    if (a > 0) { dst[o] = (byte)Math.Round(r / a); dst[o + 1] = (byte)Math.Round(g / a); dst[o + 2] = (byte)Math.Round(b / a); }
+                    dst[o + 3] = (byte)Math.Round(aire > 0 ? a / aire : 0);
+                }
+            return (dst, nw, nh);
         }
 
         public void Dispose() => _am.UnloadAll();

@@ -5,3 +5,7 @@ outils/WawaSync/rapport/
 *.bak_*
 Thumbs.db
 desktop.ini
+
+# copie brute des lignes de « Donjon Wakfu.docx » (retours compris) : sert seulement aux fiches de relecture du wiki,
+# gardée en local (dépôt public)
+outils/WawaSync/wiki/doc-wakfu.tsv

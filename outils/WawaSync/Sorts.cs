@@ -30,7 +30,7 @@ namespace WawaSync;
 ///  - anything else the tooltip shows (states, summons, shields, teleports...) becomes a text line: operator "/",
 ///    label = the client's sentence with its numbers, state, monster or spell names filled in (app.js prints it as is).
 /// </summary>
-public sealed class Sorts
+public sealed partial class Sorts
 {
     readonly Options o;
     readonly StringBuilder rap = new();
@@ -230,27 +230,9 @@ public sealed class Sorts
         Ligne("");
         Ligne($"WawaSync - sorts de classe Jondo -> WawaBuilder ({DateTime.Now:yyyy-MM-dd HH:mm})");
 
-        var cs = new SqliteConnectionStringBuilder { DataSource = db, Mode = SqliteOpenMode.ReadOnly, Pooling = false }.ToString();
-        cx = new SqliteConnection(cs);
-        cx.Open();
         try
         {
-            Requete("SELECT Key, Text FROM Translations", r =>
-            {
-                if (long.TryParse(r.GetString(0), NumberStyles.Integer, CultureInfo.InvariantCulture, out var k) && !r.IsDBNull(1)) traductions[k] = r.GetString(1);
-            });
-            Requete("SELECT Id, Characteristic, Category, BonusType, DescriptionId, Description FROM Effects", r =>
-                effets[r.GetInt32(0)] = new Effet(Int(r, 1), Int(r, 2), Int(r, 3), r.IsDBNull(4) ? 0 : r.GetInt64(4), r.IsDBNull(5) ? null : r.GetString(5)));
-            Requete("SELECT Id, json_extract(Data,'$.nameId'), json_extract(Data,'$.descriptionId'), json_extract(Data,'$.iconId'), NameId FROM SpellTemplates", r =>
-            {
-                long nom = r.IsDBNull(1) ? (r.IsDBNull(4) ? 0 : r.GetInt64(4)) : r.GetInt64(1);
-                modeles[r.GetInt32(0)] = (nom, r.IsDBNull(2) ? 0 : r.GetInt64(2), Int(r, 3));
-            });
-            Requete("SELECT Id, NameId FROM Monsters", r => nomsMonstres[r.GetInt32(0)] = r.IsDBNull(1) ? 0 : r.GetInt64(1));
-            Requete("SELECT Id, NameId FROM MonsterTemplates", r => { if (!r.IsDBNull(1)) nomsMonstres[r.GetInt32(0)] = r.GetInt64(1); });
-            textes = new Textes(frBin, Path.Combine(o.Ajouts ?? "", "textes_fr.json"), traductions);
-            ChargerEtats(content);
-            Ligne($"Jondo : {modeles.Count} sorts, {effets.Count} effets ; {nomsEtats.Count} noms d'états");
+            Charger(db, content, frBin);
 
             // ---------- pairs ----------
             var paires = new List<(int id, int race, int baseId, int variante)>();
@@ -325,7 +307,7 @@ public sealed class Sorts
                                string.Join(" ; ", (g?.Effects ?? new()).Select(e => e.Operator == "/" ? e.Label : $"{e.Operator}{(e.Min == e.Max ? e.Min?.ToString() : $"{e.Min}-{e.Max}")} {e.Label}")));
                     }
         }
-        finally { cx.Dispose(); }
+        finally { cx?.Dispose(); }
 
         Ligne($"Sorts terminés en {chrono.Elapsed.TotalSeconds:F1} s.");
         string dossierRapport = Path.Combine(o.Sortie, "outils", "WawaSync", "rapport");
@@ -333,6 +315,30 @@ public sealed class Sorts
         File.WriteAllText(Path.Combine(dossierRapport, "derniere-synchro-sorts.txt"), rap.ToString(), new UTF8Encoding(false));
         Console.WriteLine($"Rapport des sorts : {Path.Combine(dossierRapport, "derniere-synchro-sorts.txt")}");
         return 0;
+    }
+
+    /// <summary>What the spells and the wiki both read: Jondo's texts, effects, spell and monster names, state names.</summary>
+    void Charger(string db, string content, string frBin)
+    {
+        var cs = new SqliteConnectionStringBuilder { DataSource = db, Mode = SqliteOpenMode.ReadOnly, Pooling = false }.ToString();
+        cx = new SqliteConnection(cs);
+        cx.Open();
+        Requete("SELECT Key, Text FROM Translations", r =>
+        {
+            if (long.TryParse(r.GetString(0), NumberStyles.Integer, CultureInfo.InvariantCulture, out var k) && !r.IsDBNull(1)) traductions[k] = r.GetString(1);
+        });
+        Requete("SELECT Id, Characteristic, Category, BonusType, DescriptionId, Description FROM Effects", r =>
+            effets[r.GetInt32(0)] = new Effet(Int(r, 1), Int(r, 2), Int(r, 3), r.IsDBNull(4) ? 0 : r.GetInt64(4), r.IsDBNull(5) ? null : r.GetString(5)));
+        Requete("SELECT Id, json_extract(Data,'$.nameId'), json_extract(Data,'$.descriptionId'), json_extract(Data,'$.iconId'), NameId FROM SpellTemplates", r =>
+        {
+            long nom = r.IsDBNull(1) ? (r.IsDBNull(4) ? 0 : r.GetInt64(4)) : r.GetInt64(1);
+            modeles[r.GetInt32(0)] = (nom, r.IsDBNull(2) ? 0 : r.GetInt64(2), Int(r, 3));
+        });
+        Requete("SELECT Id, NameId FROM Monsters", r => nomsMonstres[r.GetInt32(0)] = r.IsDBNull(1) ? 0 : r.GetInt64(1));
+        Requete("SELECT Id, NameId FROM MonsterTemplates", r => { if (!r.IsDBNull(1)) nomsMonstres[r.GetInt32(0)] = r.GetInt64(1); });
+        textes = new Textes(frBin, Path.Combine(o.Ajouts ?? "", "textes_fr.json"), traductions);
+        ChargerEtats(content);
+        Ligne($"Jondo : {modeles.Count} sorts, {effets.Count} effets ; {nomsEtats.Count} noms d'états");
     }
 
     // ---------- spells ----------

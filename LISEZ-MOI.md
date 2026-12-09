@@ -4,20 +4,27 @@ Builder d'équipements pour le serveur **Jondo** (Dofus 3, client 3.6.10.11).
 
 C'est une copie complète du *Askawawa 2.73 Builder* (même interface, mêmes fonctions), devenue un projet
 **indépendant** : rien n'est partagé avec le dépôt `Askawawa-2.73-Builder`, et les modifications de l'un ne
-touchent jamais l'autre. Les équipements, panoplies et icônes viennent de Jondo ; le reste (sorts de classe,
-wiki, compagnons, Bellaphone) est pour l'instant la copie de ce qu'avait le Builder 2.73.
+touchent jamais l'autre. Les équipements, panoplies et icônes, les sorts des classes et les sorts communs (avec
+les Bellaura du Bellaphone) et les pages de donjons du wiki viennent de Jondo ; le reste (compagnons, autres pages
+du wiki, formules du 2.73) est pour l'instant la copie de ce qu'avait le Builder 2.73.
 
 ## Mettre à jour avec Jondo
 
 Double-cliquer sur **`Synchroniser-Jondo.cmd`** (à la racine de ce dossier). Le script :
 
 1. compile l'outil `outils\WawaSync` la première fois (SDK .NET 10 nécessaire) ;
-2. relit Jondo et le client, puis réécrit `data\items.json`, `data\sets.json` et les icônes `icons\<iconId>.png` ;
+2. relit Jondo et le client, puis réécrit `data\items.json`, `data\sets.json` et les icônes `icons\<iconId>.png`,
+   puis les sorts : `data\spells.json` (classes et « Sorts communs »), `data\bellaphone.json` (Bellaura) et
+   `icons\spells\<iconId>.png` ;
 3. affiche ce qui a changé et propose de publier sur GitHub (commit + push).
+
+Le wiki des donjons se met à jour à part (voir « Wiki des donjons » plus bas).
 
 Il ne fait que **lire** Jondo et le client : il peut tourner pendant que le serveur ou le jeu sont lancés.
 Le rapport détaillé de la dernière synchro est dans `outils\WawaSync\rapport\derniere-synchro.txt`
-(effets utilisés et leurs libellés, effets écartés, objets de nos ajouts).
+(effets utilisés et leurs libellés, effets écartés, objets de nos ajouts) et
+`outils\WawaSync\rapport\derniere-synchro-sorts.txt` (sorts de chaque classe, effets écartés).
+Options de `outils\WawaSync\bin\WawaSync.exe` : `--sans-sorts` (équipements seulement), `--seulement-sorts`.
 
 Voir le site en local sans publier : `powershell -ExecutionPolicy Bypass -File outils\serveur-local.ps1`,
 puis ouvrir <http://localhost:8131/>.
@@ -87,7 +94,63 @@ Pour voir sans rien écrire : `outils\ListesExcel\bin\ListesExcel.exe --rouges "
   parenthèses « (dommages Eau) », « Puissance (pièges) », « (dommages Meilleur élément) »…), car les calculs
   de l'interface reposent sur ces libellés.
 - Panoplies : pièces et bonus de `item_sets.json` ; `bonuses[n-1]` = bonus avec n pièces.
-- Les sorts de classe (`data\spells.json`) ne sont **pas** synchronisés pour l'instant.
+- Sorts (code : `outils\WawaSync\Sorts.cs`, demandé le 2026-12-08) : ce qu'une classe a, c'est ce que Jondo
+  lui donne (`datos\spell_variants.json` : une paire sort/variante par emplacement, race 19 = sorts communs ;
+  une paire dont le nom commence par « [!] » n'est pas sortie et n'est pas reprise) ; nom, description et icône
+  dans `SpellTemplates`, un grade par ligne de `SpellLevels`. Effets affichés = ceux que l'infobulle du client
+  montre ; pièges et glyphes remplacés par ce que fait le sort déclenché ; le reste (états, invocations,
+  téléportations…) en ligne de texte. Les numéros de classe du builder sont gardés (Forgelance 19, Shinra 20,
+  Bellaphone 21, sorts communs -1) pour ne pas casser les builds enregistrés. Les sorts dont l'effet est codé
+  dans le serveur (Shinra : Izanagi, Kawarimi, Banshô Ten'in, Shinra Tensei) n'ont que leur description.
+
+## Wiki des donjons
+
+Les pages de donjons de `data\wiki.json` (rubrique « Donjons ») sont régénérées depuis Jondo par
+`outils\WawaSync\bin\WawaSync.exe --sortie "D:\Dofus 3\WawaBuilder" --wiki` (code : `outils\WawaSync\Wiki.cs`,
+demandé le 2026-12-08). `--essai` calcule sans rien écrire (les miniatures vont alors dans
+`outils\WawaSync\rapport\icones-essai\`), `--relecture <dossier>` écrit en plus une fiche par page (ancien texte,
+salles, sorts, comportements, sorts automatiques et invocations de chaque monstre) pour rédiger les mécaniques.
+Autres options : `--salles <tsv>` (une autre sortie de l'outil salles-monstres), `--nos-ajouts <dossier>` (par
+défaut `D:\Dofus 3\Nos ajouts`, pour les fiches des donjons Wakfu), `--sans-icones` (ne refait pas les miniatures).
+Rapport : `outils\WawaSync\rapport\derniere-synchro-wiki.txt`.
+
+Ce qui est **calculé** à chaque passage :
+- les monstres de chaque donjon :
+  - donjons officiels et La Source : ceux des salles de Jondo (`outils\WawaSync\wiki\salles-monstres.tsv`, sortie
+    de l'outil `D:\Dofus 3\Nos ajouts\outils\salles-monstres`, qui fait tourner le code d'apparition des monstres
+    de Jondo sur une copie : à relancer si les donjons de Jondo changent) et les boss de la table `Dungeons` ;
+    les écarts de la nouvelle disposition (`Nos ajouts\donnees\donjons-officiels.json`, installée le 2026-12-09)
+    sont dans `donjons.json` : Throll (60014) et Kreuvète (2680) aux Bworks, plus de S.L.O.P. (3419) à l'Hypogée ;
+  - donjons Wakfu : la fiche `Nos ajouts\donnees\donjons\<id> <nom>.json` (celle qu'installe `Installer.ps1`) :
+    nom, niveau, boss et monstres des salles ;
+  - Grozilla et Grasmera (4 pages), Caverne de Cire Momore et Songe de Mériana n'ont pas de salle dans Jondo :
+    leurs boss sont repris des en-têtes de l'ancienne page ;
+- la famille (`race` du monstre, nom du client), la ligne de capacités de chaque monstre et la « Présentation »
+  des boss (dégâts mêlée/distance, poison, soin, invocation, boosts, malus, retraits PA/PM/PO, placement…),
+  d'après les effets de ses sorts au grade le plus haut ;
+- les miniatures `icons\monsters\<id>.png` de tous les monstres que montre le wiki (client
+  `Picto\Monsters\monster_assets_2x.bundle`, nos monstres dans `WakfuImports\contenu\pictos`), réduites à 96 px ;
+  celles que plus aucune page ne montre sont retirées.
+
+Ce qui est **écrit à la main** :
+- `outils\WawaSync\wiki\mecaniques.json` : la **mécanique** de chaque monstre (375 textes) et les textes de page
+  (50 : généralités, mécanique de famille), rédigés le 2026-12-09 à partir des fiches de relecture, en vérifiant
+  chaque monstre dans les données de Jondo (et, pour nos monstres 60001+, dans `wiki\doc-wakfu.tsv`, copie de leur
+  ligne de « Donjon Wakfu.docx » ; fichier gardé en local, hors du dépôt public). Un comportement de monstre est un petit programme (états, seuils, sorts en
+  chaîne) qu'une phrase automatique raconte mal. Les doutes des rédacteurs (lectures à vérifier en jeu,
+  mécaniques 2.73 disparues des données, mécaniques d'après le document seulement) sont dans
+  `wiki\remarques-redaction.md`. Les invocations n'ont pas de ligne : leur mécanique est dans celle de
+  leur invocateur. Une mécanique qui commence par « - » s'affiche en liste sous « Mécanique : » ;
+- `outils\WawaSync\wiki\donjons.json` :
+  - `officiels` : réglages d'une page existante (donjons Jondo, boss et leur ordre, boss regroupés sous un titre
+    comme « Blops Royaux », généralités, `bossEnPlus`, `monstresEnPlus`, `sansMonstres`) ;
+  - `nouveaux` : pages ajoutées, refaites à chaque passage (marquées `"nouveau": true` dans `wiki.json`) : les 2
+    donjons de La Source (`jondo` : donjon de Jondo) et les 50 donjons Wakfu (`nosAjouts` : id de la fiche ;
+    `famille` : nom de famille affiché) ;
+  - `monstres` et `pages` : corrections à la main, qui passent par-dessus `mecaniques.json`.
+Le rapport liste les monstres qui ont un comportement mais pas de texte (comportements de challenge, purement
+visuels ou illisibles : voir `remarques-redaction.md`). Les champs `succes` et `stasis` des pages officielles
+sont gardés tels quels ; ils sont vides pour les nouvelles pages.
 
 ## Différences avec le Builder 2.73
 
@@ -104,4 +167,5 @@ Pour voir sans rien écrire : `outils\ListesExcel\bin\ListesExcel.exe --rouges "
 
 Formules de stats de base, reliques de boss, prestige, coût des points de caractéristiques, runes Stasis et
 forgemagie, montée des familiers avec le niveau du personnage, emplacements « Rune légendaire » et
-« Artéfact » (vides avec Jondo), wiki Askawawa, classe Bellaphone, sorts de classe.
+« Artéfact » (vides avec Jondo), pages du wiki autres que les donjons (et les succès et Stasis des donjons),
+compagnons.
