@@ -56,6 +56,8 @@ public sealed partial class Sorts
     sealed class Page
     {
         public string Nom, Groupe, Generalites, MecaniqueFamille, Complement;
+        /// <summary>Name of the boss part's heading: « Boss » unless the config's « titre » says otherwise (« Titan »).</summary>
+        public string Etiquette = "Boss";
         public int Niveau;
         public int? Jondo;
         public List<int> JondoIds = new();
@@ -428,6 +430,7 @@ public sealed partial class Sorts
             Niveau = c["level"]?.GetValue<int>() ?? (int?)fiche?["niveau"] ?? 0,
             Groupe = c["groupe"]?.GetValue<string>(),
             Generalites = c["generalites"]?.GetValue<string>(),
+            Etiquette = c["titre"]?.GetValue<string>() ?? "Boss",
         };
         if (p.Nom == null) { Ligne("  ATTENTION une entrée de « nouveaux » n'a ni name ni nosAjouts : ignorée"); return null; }
         if (c["famille"] is JsonNode f) p.Familles = f is JsonArray fa ? fa.Select(x => x!.GetValue<string>()).ToList() : new List<string> { f.GetValue<string>() };
@@ -487,7 +490,7 @@ public sealed partial class Sorts
         if (p.Groupe != null || boss.Count == 1)
         {
             string titre = p.Groupe ?? NomMonstre(boss[0]);
-            l.Add($"## {chiffre}. Boss : {{c:green|{titre}}} {string.Concat(boss.Select(b => Icone(b, 40)))}");
+            l.Add($"## {chiffre}. {p.Etiquette} : {{c:green|{titre}}} {string.Concat(boss.Select(b => Icone(b, 40)))}");
             if (p.Generalites != null) l.Add("Généralités : " + p.Generalites);
             l.Add("Présentation : " + CapacitesDe(boss));
             // a group of bosses (Blops Royaux, Gelées Royales, Tynrils): one shared text, or one line per boss that has one
@@ -498,7 +501,7 @@ public sealed partial class Sorts
         }
         else
         {
-            l.Add($"## {chiffre}. Boss : {string.Join("   ", boss.Select(b => $"{{c:green|{NomMonstre(b)}}} {Icone(b, 40)}"))}");
+            l.Add($"## {chiffre}. {p.Etiquette} : {string.Join("   ", boss.Select(b => $"{{c:green|{NomMonstre(b)}}} {Icone(b, 40)}"))}");
             if (p.Generalites != null) l.Add("Généralités : " + p.Generalites);
             foreach (var b in boss)
             {

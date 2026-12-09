@@ -90,7 +90,10 @@
     { "nosAjouts": 9145, "famille": "Savanastraux" },
     { "nosAjouts": 9146, "famille": "Primassifs" },
     { "nosAjouts": 9147, "famille": "Férociraptors" },
-    { "nosAjouts": 9150, "famille": "Gardiens solitaires" }
+    { "nosAjouts": 9150, "famille": "Gardiens solitaires" },
+
+    { "name": "Temple de Gargandyas", "level": 200, "boss": [8062], "titre": "Titan" },
+    { "name": "Temple de Zuhul", "level": 200, "boss": [8427], "titre": "Titan" }
   ],
   "monstres": {}
 }

@@ -158,7 +158,7 @@ Ce qui est **calculé** à chaque passage :
   celles que plus aucune page ne montre sont retirées.
 
 Ce qui est **écrit à la main** :
-- `outils\WawaSync\wiki\mecaniques.json` : la **mécanique** de chaque monstre (375 textes) et les textes de page
+- `outils\WawaSync\wiki\mecaniques.json` : la **mécanique** de chaque monstre (379 textes) et les textes de page
   (50 : généralités, mécanique de famille), rédigés le 2026-12-09 à partir des fiches de relecture, en vérifiant
   chaque monstre dans les données de Jondo (et, pour nos monstres 60001+, dans `wiki\doc-wakfu.tsv`, copie de leur
   ligne de « Donjon Wakfu.docx » ; fichier gardé en local, hors du dépôt public). Un comportement de monstre est un petit programme (états, seuils, sorts en
@@ -170,8 +170,9 @@ Ce qui est **écrit à la main** :
   - `officiels` : réglages d'une page existante (donjons Jondo, boss et leur ordre, boss regroupés sous un titre
     comme « Blops Royaux », généralités, `bossEnPlus`, `monstresEnPlus`, `sansMonstres`) ;
   - `nouveaux` : pages ajoutées, refaites à chaque passage (marquées `"nouveau": true` dans `wiki.json`) : les 2
-    donjons de La Source (`jondo` : donjon de Jondo) et les 50 donjons Wakfu (`nosAjouts` : id de la fiche ;
-    `famille` : nom de famille affiché) ;
+    donjons de La Source (`jondo` : donjon de Jondo), les 50 donjons Wakfu (`nosAjouts` : id de la fiche ;
+    `famille` : nom de famille affiché) et, depuis le 2026-12-09, les temples des 2 titans, Gargandyas et Zuhul
+    (`boss` : le titan seul ; `titre` : le mot du titre de sa partie, « Titan » au lieu de « Boss ») ;
   - `monstres` et `pages` : corrections à la main, qui passent par-dessus `mecaniques.json`.
 Le rapport liste les monstres qui ont un comportement mais pas de texte (comportements de challenge, purement
 visuels ou illisibles : voir `remarques-redaction.md`). Le champ `succes` des pages officielles est gardé tel
