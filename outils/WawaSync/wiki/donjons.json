@@ -23,6 +23,18 @@
     "Temple Maudit d'Araknas": {
       "jondo": 96,
       "boss": [1195]
+    },
+    "Antre du Dragon Cochon": {
+      "generalites": "Salle 1 : les Porcos ; salle 2 : la Gorgouille, seule ; salle 3 : le Dragon Cochon avec des Porcos."
+    },
+    "Théâtre de Dramak": {
+      "generalites": "Le Dramak n’apparaît qu’une fois, dans la 2e salle ; le Maître des Pantins se combat seul, dans la 3e."
+    },
+    "Plateau de Ush": {
+      "sansMonstres": [4265]
+    },
+    "Palais du roi Nidas": {
+      "sansMonstres": [3649]
     }
   },
   "nouveaux": [
@@ -56,7 +68,7 @@
     { "nosAjouts": 9123, "famille": "Sabléoptères" },
     { "nosAjouts": 9149, "famille": "Gardiens solitaires" },
     { "nosAjouts": 9124, "famille": "Sporems" },
-    { "nosAjouts": 9131, "famille": "Dragoeufs Elevés" },
+    { "nosAjouts": 9131, "famille": "Dragoeufs Elevés", "boss": [60202, 60127] },
     { "nosAjouts": 9126, "famille": "Tropikes" },
     { "nosAjouts": 9128, "famille": "Gerbouille" },
     { "nosAjouts": 9137, "famille": "Plantigardes" },

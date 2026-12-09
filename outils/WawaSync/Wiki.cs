@@ -511,11 +511,13 @@ public sealed partial class Sorts
 
     string Icone(int m, int h) => $"{{icon:icons/monsters/{m}.png|{NomMonstre(m)}|{h}}}";
 
-    /// <summary>« Fuji Givrefoux Nourricière » -> « Fuji » when no other boss of the room starts the same way.</summary>
+    /// <summary>« Fuji Givrefoux Nourricière » -> « Fuji » when no other boss of the room starts the same way
+    /// (« Minibulia, Dragon Poché » -> « Minibulia » : the comma is not part of it).</summary>
     string NomCourt(int b, List<int> boss)
     {
-        string nom = NomMonstre(b), premier = nom.Split(' ')[0];
-        return boss.Count(x => NomMonstre(x).Split(' ')[0] == premier) == 1 ? premier : nom;
+        static string Premier(string n) => n.Split(' ')[0].TrimEnd(',', ';', ':');
+        string nom = NomMonstre(b), premier = Premier(nom);
+        return boss.Count(x => Premier(NomMonstre(x)) == premier) == 1 ? premier : nom;
     }
 
     string NomRace(int race) => nomsRaces.TryGetValue(race, out var n) && textes.Get(n) is string s && s.Length > 0 ? s : null;
