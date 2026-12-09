@@ -15,18 +15,25 @@ namespace WawaSync;
 /// Rewrites the "normal" text of every entry of data/wiki.json "dungeons" from what Jondo does, in the 2.73 wiki's
 /// layout (« ## I. Famille de monstre », one line per monster « Nom : capacités », « ## II. Boss », « Présentation »,
 /// « Mécanique »), adds the dungeons listed in outils\WawaSync\wiki\donjons.json (La Source, Wakfu) and redraws
-/// icons/monsters/&lt;monster id&gt;.png from the Dofus 3 pictures. "succes", "stasis" and every other list of wiki.json
-/// are kept as they are.
+/// icons/monsters/&lt;monster id&gt;.png from the Dofus 3 pictures. "succes" and every other list of wiki.json are kept
+/// as they are. No page has a "stasis" column any more: the server will have no Stasis mechanic (user, 2026-12-09),
+/// and the Songe de Mériana page and the Boss Ultime / Relique de donjon / Prestige tabs were taken out the same day.
 ///
 ///  - which monsters a dungeon has: outils\WawaSync\wiki\salles-monstres.tsv, written by Nos ajouts\outils\salles-monstres
 ///    (Jondo's own spawn code run on a sandbox copy), bosses = Jondo's Dungeons.Bosses (or the config);
-///  - capacities (« Dégâts mêlée + RET PM + Invocation »): every spell of the monster (MonsterTemplates.spells, at the
-///    grade its top grade uses), the spells they cast and the traps/glyphs they lay followed 3 levels deep;
+///  - capacities (« Dégâts mêlée + RET PM + Invocation »): every spell the monster casts at one of the grades Jondo hands
+///    out (MonsterTemplates.spells, at the highest such grade), the spells they cast and the traps/glyphs they lay
+///    followed 3 levels deep;
 ///  - mechanics: the monster's behaviour spell (its grade's startingSpellId, a SpellLevels.Id, cast by Jondo when the
 ///    fight begins: what makes a boss one), read row by row with its trigger, and the texts of the config.
+/// « Top grade » = the 5th at most: Jondo trims every monster to grades 1-5 (MobMember.MaxGradesPerMonster), so a 6th
+/// grade and beyond (the « Aberration » of many bosses, with another starting spell) never shows in the game.
 /// </summary>
 public sealed partial class Sorts
 {
+    /// <summary>Grades Jondo hands out (Jondo.Unity.Server MobSpawnManager, MobMember.MaxGradesPerMonster).</summary>
+    const int GradesJondo = 5;
+
     sealed class Monstre
     {
         public int Id, Race, Gfx, Niveau, Comportement;
@@ -144,7 +151,6 @@ public sealed partial class Sorts
                 if (c["slug"] is JsonNode s) e["slug"] = s.GetValue<string>();
                 e["normal"] = "";
                 e["succes"] = c["succes"]?.GetValue<string>() ?? "";
-                e["stasis"] = c["stasis"]?.GetValue<string>() ?? "";
                 // an entry of the same name already in wiki.json (a previous run) is replaced, not doubled
                 var ancien = pages.FindIndex(x => (string)x.entree["name"] == p.Nom && (string)x.entree["slug"] == (string)e["slug"]);
                 if (ancien >= 0) { pages[ancien] = (pages[ancien].entree, p); continue; }
@@ -226,21 +232,36 @@ public sealed partial class Sorts
             if (!r.IsDBNull(4))
                 using (var d = JsonDocument.Parse(r.GetString(4)))
                     foreach (var x in d.RootElement.EnumerateArray()) gradesSorts.Add(x.ValueKind == JsonValueKind.String ? x.GetString() : "");
-            for (int i = 0; i < sorts.Count; i++)
-            {
-                // "grade,level;grade,level;..." one per monster grade: the spell's grade at the monster's top grade
-                int g = 0;
-                var der = i < gradesSorts.Count ? gradesSorts[i]?.Split(';', StringSplitOptions.RemoveEmptyEntries).LastOrDefault() : null;
-                if (der != null) int.TryParse(der.Split(',')[0], out g);
-                m.Liste.Add((sorts[i], g));
-            }
+            // the top grade Jondo hands out (index), its level, and its behaviour, else that of the highest lower grade
+            // that has one (lower grades spawn too)
+            int haut = 0;
             if (!r.IsDBNull(5))
                 using (var d = JsonDocument.Parse(r.GetString(5)))
                 {
                     var gs = d.RootElement.EnumerateArray().ToList();
-                    for (int k = gs.Count - 1; k >= 0 && m.Comportement == 0; k--) m.Comportement = IntJ(gs[k], "startingSpellId");
-                    if (gs.Count > 0) m.Niveau = IntJ(gs[^1], "level");
+                    haut = Math.Max(0, Math.Min(gs.Count, GradesJondo) - 1);
+                    for (int k = Math.Min(haut, gs.Count - 1); k >= 0 && m.Comportement == 0; k--) m.Comportement = IntJ(gs[k], "startingSpellId");
+                    if (gs.Count > 0) m.Niveau = IntJ(gs[Math.Min(haut, gs.Count - 1)], "level");
                 }
+            for (int i = 0; i < sorts.Count; i++)
+            {
+                // "grade,level;grade,level;..." one per monster grade, read as Jondo reads it (DatabaseManager:
+                // perGrade[Clamp(gradeIndex, 0, n - 1)]; 0 = the spell is absent at that grade and never cast,
+                // SpellsAbsentAtGrade; no entry = grade 1). Every spell the monster casts at one of the grades Jondo hands
+                // out (1-5: grade 6+ never spawns), at the highest of them: the Scarafeuille Immature summons at grades
+                // 1-4 only, the Aberration spells of grade 6 are never cast.
+                if (sorts[i] <= 0) continue;
+                var entrees = i < gradesSorts.Count ? gradesSorts[i]?.Split(';', StringSplitOptions.RemoveEmptyEntries) : null;
+                int g = 1;
+                if (entrees is { Length: > 0 })
+                {
+                    g = 0;
+                    for (int k = haut; k >= 0 && g <= 0; k--)
+                        if (!int.TryParse(entrees[Math.Min(k, entrees.Length - 1)].Split(',')[0], out g)) g = 1;
+                    if (g <= 0) continue;
+                }
+                m.Liste.Add((sorts[i], g));
+            }
             monstres[m.Id] = m;
         });
     }
@@ -765,7 +786,7 @@ public sealed partial class Sorts
         foreach (var e in g.Effets)
         {
             string txt = e.EffectId == 950 || e.EffectId == 951 || e.EffectId == 952 ? $"{TexteEffet(e.EffectId)} = {NomEtat(e.Value) ?? "(sans nom)"} #{e.Value}" : (Phrase(e) ?? TexteEffet(e.EffectId));
-            sb.AppendLine($"{indent}[{e.Declencheurs}|{e.Masque}|f{e.Flags}] {e.EffectId} {SansBalises(txt)} (d{e.DiceNum},{e.DiceSide} v{e.Value} t{e.Duration} z{(char)e.Shape}{e.P1})");
+            sb.AppendLine($"{indent}[{e.Declencheurs}|{e.Masque}|f{e.Flags}] {e.EffectId} {SansBalises(txt)} (d{e.DiceNum},{e.DiceSide} v{e.Value} t{e.Duration}{(e.Delai > 0 ? $" r{e.Delai}" : "")} z{(char)e.Shape}{e.P1})");
             if ((EffetsLanceSort.Contains(e.EffectId) || EffetsPiege.Contains(e.EffectId)) && e.DiceNum > 0)
             {
                 var cle = (e.DiceNum, Math.Max(1, e.DiceSide));
@@ -1081,7 +1102,7 @@ public sealed partial class Sorts
             string quand = string.IsNullOrEmpty(e.Declencheurs) || e.Declencheurs == "I" ? "" : $"[{DeclencheurLisible(e.Declencheurs)}] ";
             bool lance = EffetsLanceSort.Contains(e.EffectId), piege = EffetsPiege.Contains(e.EffectId);
             string quoi;
-            if (lance) quoi = $"lance « {NomSort(e.DiceNum)} » [{e.DiceNum} g{Math.Max(1, e.DiceSide)}]";
+            if (lance) quoi = $"lance « {NomSort(e.DiceNum)} » [{e.DiceNum} g{Math.Max(1, e.DiceSide)}]{QuiLance(e)}";
             else if (piege) quoi = $"{(e.EffectId == 400 ? "pose un piège" : e.EffectId == 2022 ? "pose une rune" : "pose un glyphe")} « {NomSort(e.DiceNum)} » [{e.DiceNum} g{Math.Max(1, e.DiceSide)}]";
             else if (e.EffectId == 950 || e.EffectId == 951 || e.EffectId == 952)
             {
@@ -1090,8 +1111,9 @@ public sealed partial class Sorts
             }
             else quoi = SansBalises(Phrase(e) ?? TexteEffet(e.EffectId)) ?? $"effet {e.EffectId}";
             string duree = e.Duration < 0 ? ", permanent" : e.Duration > 0 && !(quoi.EndsWith("tour)") || quoi.EndsWith("tours)")) ? $", {e.Duration} tour(s)" : "";
+            string delai = e.Delai > 0 ? $", au bout de {e.Delai} tour(s)" : "";
             string zone = ZoneLisible(e);
-            sb.AppendLine($"{indent}{quand}{quoi} -> {MasqueLisible(e.Masque)}{zone}{duree}");
+            sb.AppendLine($"{indent}{quand}{quoi} -> {MasqueLisible(e.Masque)}{zone}{delai}{duree}");
             if ((lance || piege) && e.DiceNum > 0)
             {
                 var cle = (e.DiceNum, Math.Max(1, e.DiceSide));
@@ -1106,27 +1128,69 @@ public sealed partial class Sorts
     bool Bruit(Brut e) => e.EffectId is 149 or 333 or 335 or 666 or 1060 or 3792 or 3793
        ;
 
+    /// <summary>
+    /// Who casts the child spell and at what, after Jondo's own table (EffectEngine.Familia: does the candidate cast it, what it
+    /// aims at). Added on 2026-12-09: the review files wrote all of them as "he casts it on these targets", which hid that 2160
+    /// takes ONE target, the nearest, and that with 792 and its cousins each target casts the child itself.
+    /// A 1017 aimed at the bearer himself on a hook that a blow, a push or a death sets off is cast at the one who set it off:
+    /// EffectEngine never lets a child's caster be its target, and puts the triggering attacker in his place (Morve érosive's
+    /// Érosion goes to the pusher, Appel mortel de la Lune kills the killer). Not at the start or end of a turn, nor in a
+    /// nested cast, which Jondo resolves as a plain cast.
+    /// </summary>
+    static string QuiLance(Brut e)
+    {
+        if (e.EffectId is 1017 or 2017 && SurLuiSeul(e.Masque) && SurUnCoup(e.Declencheurs))
+            return " (il le lance sur celui qui a déclenché)";
+        return QuiLanceSelonEffet(e);
+    }
+
+    /// <summary>Whether the bearer himself is among the candidates: a "c" or "C" class. The longer tokens (E1200, e76, F5819,
+    /// *E1200) only filter, and on a hook the candidate is the bearer alone (soloAlObjetivo), so "lui-même, alliés" counts too.</summary>
+    static bool SurLuiSeul(string masque) =>
+        (masque ?? "").Split(',').Any(t => t.Trim() is "c" or "C");
+
+    static bool SurUnCoup(string declencheurs) =>
+        (declencheurs ?? "").Split('|').Select(t => t.Trim()).Any(t => t.Length > 0 && t is not ("I" or "TB" or "TE"));
+
+    static string QuiLanceSelonEffet(Brut e) => e.EffectId switch
+    {
+        792 or 793 or 2792 or 2793 or 2795 => " (chaque cible se le lance)",
+        2160 => " (sur la seule cible la plus proche)",
+        1017 or 2017 => " (chaque cible le lance sur lui)",
+        2794 => " (chaque cible le lance sur la case visée)",
+        2960 => " (sur la case visée)",
+        1018 => " (lancé sur chaque cible par celui qui a déclenché)",
+        1019 => " (celui qui a déclenché se le lance)",
+        _ => "",
+    };
+
+    /// <summary>
+    /// The zone in words, after Jondo's Zone.cs. Fixed on 2026-12-09: 'I' is every cell at P1 steps or more (I0 = the whole
+    /// map) and was written "tout le terrain"; L and '/' are one line and T and '-' one perpendicular line, also at 63 (a line
+    /// to the edge of the map, not the whole map); '-' used to read "diagonale".
+    /// </summary>
     static string ZoneLisible(Brut e)
     {
         char s = (char)e.Shape;
-        if (e.P1 >= 63 || s == 'A' || s == 'a' || s == 'I') return " (tout le terrain)";
+        if (s == 'A' || s == 'a') return " (tout le terrain)";
+        if (s == 'I') return e.P1 <= 0 ? " (tout le terrain)" : $" (à {e.P1} cases ou plus)";
+        if (s is 'L' or 'l' or '/') return e.P1 >= 63 ? " (ligne jusqu'au bord)" : $" (ligne {e.P1})";
+        if (s is 'T' or '-') return e.P1 >= 63 ? " (ligne perpendiculaire jusqu'au bord)" : $" (ligne perpendiculaire {e.P1})";
+        if (e.P1 >= 63) return " (tout le terrain)";
         return s switch
         {
             'P' => "",
             'C' => $" (cercle {e.P1})",
             'X' => $" (croix {e.P1})",
-            'L' or 'l' => $" (ligne {e.P1})",
             'G' => $" (carré {e.P1})",
             'O' => $" (anneau {e.P1})",
             'Q' => $" (croix vide {e.P1})",
-            'T' => $" (ligne perpendiculaire {e.P1})",
             'V' => $" (cône {e.P1})",
             '+' => $" (croix diagonale {e.P1})",
             '#' => $" (diagonales {e.P1})",
             '*' => $" (étoile {e.P1})",
             'U' => $" (demi-cercle {e.P1})",
             'D' => $" (damier {e.P1})",
-            '-' => $" (diagonale {e.P1})",
             'R' => $" (rectangle {e.P1}x{e.P2})",
             'W' => $" (carré {e.P1} sans les diagonales)",   // Jondo Zone.cs SquareWithoutDiagonals
             'Z' => $" (hors du cercle {e.P1})",               // Jondo Zone.cs OutsideComplexCircle
@@ -1264,7 +1328,7 @@ public sealed partial class Sorts
         // every monster picture of the wiki: the ones the pages cite, the ones the other lists show, and any
         // {icon:icons/monsters/<id>.png} written in another page's text (app.js and wiki.json are the only users)
         var voulus = new SortedSet<int>(cites);
-        foreach (var cle in new[] { "dungeons", "anomalies", "avis", "companions", "ultimes" })
+        foreach (var cle in new[] { "dungeons", "anomalies", "avis" })
             foreach (var n in wiki[cle] as JsonArray ?? new JsonArray())
                 if (n?["monsterId"] is JsonNode v && v.GetValueKind() == JsonValueKind.Number) voulus.Add(v.GetValue<int>());
         foreach (Match x in Regex.Matches(wiki.ToJsonString(), @"icons/monsters/(\d+)\.png")) voulus.Add(int.Parse(x.Groups[1].Value));

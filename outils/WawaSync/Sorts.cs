@@ -189,6 +189,9 @@ public sealed partial class Sorts
     sealed class Brut
     {
         public int EffectId, Flags, DiceNum, DiceSide, Value, Duration, Shape = 'P', P1, P2;
+        /// <summary>Turns before the effect applies (EffectsJson "delay"): Cire Momore's grade-1 « Tue la cible » on every
+        /// enemy has 24, a time limit and not an instant kill.</summary>
+        public int Delai;
         public string Masque = "", Declencheurs = "";
         public bool EstVisible => (Flags & Visible) != 0;
     }
@@ -689,7 +692,7 @@ public sealed partial class Sorts
             var b = new Brut
             {
                 EffectId = IntJ(e, "effectId"), Flags = IntJ(e, "m_flags"), DiceNum = IntJ(e, "diceNum"), DiceSide = IntJ(e, "diceSide"),
-                Value = IntJ(e, "value"), Duration = IntJ(e, "duration"),
+                Value = IntJ(e, "value"), Duration = IntJ(e, "duration"), Delai = IntJ(e, "delay"),
                 Masque = e.TryGetProperty("targetMask", out var m) && m.ValueKind == JsonValueKind.String ? m.GetString() : "",
                 Declencheurs = e.TryGetProperty("triggers", out var t) && t.ValueKind == JsonValueKind.String ? t.GetString() : "",
             };
