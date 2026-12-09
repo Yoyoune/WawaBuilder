@@ -123,8 +123,11 @@ Ce qui est **calculé** à chaque passage :
   - donjons officiels et La Source : ceux qui apparaissent vraiment dans les salles de Jondo et les boss de la
     table `Dungeons`, lus dans `outils\WawaSync\wiki\salles-monstres.tsv`. Ce fichier est la sortie de l'outil
     `D:\Dofus 3\Nos ajouts\outils\salles-monstres`, qui fait tourner le code d'apparition des monstres du serveur
-    compilé sur une copie de ses données. Dernier calcul : 2026-12-09 05:36, sur la nouvelle disposition des donjons
-    (`Nos ajouts\donnees\donjons-officiels.json`, installée à 01:27, serveur recompilé à 01:31). **À refaire, puis
+    compilé sur une copie de ses données. Dernier calcul : 2026-12-09 13:43, sur la disposition des donjons relue sur
+    le builder (`Nos ajouts\donnees\donjons-officiels.json` : seulement les espèces d'origine de chaque donjon, une
+    liste écrite par salle ; installée à 13:36, La Source à 13:41 ; serveur compilé à 10:00). Le fichier ne garde que
+    les salles de Jondo : les lignes « hors salles de Jondo » (donjon -1), qu'ajoute la liste de cartes en plus du
+    script de galerie, en sont retirées. **À refaire, puis
     `--wiki`, chaque fois que les donjons de Jondo changent.** Le serveur n'applique de cette disposition que les
     salles gardées, les listes par salle (`rosters`), les salles à monstre seul et les boss en plus : la liste
     `especes` n'est qu'indicative, d'où Trooll Apprivoisé et Kreuvète absents des Bworks.
