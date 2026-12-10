@@ -5112,6 +5112,51 @@
       "id": 97,
       "nom": "Dagues de Boisaille",
       "raison": "retirées du builder seulement, à la demande (message du 2026-12-10, « dague de boisaille » : la seule dague de Boisaille du jeu), arme seule : restent en jeu"
+    },
+    {
+      "id": 251,
+      "nom": "Barbe Grise",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-10, liste de 9 objets) : reste en jeu"
+    },
+    {
+      "id": 1432,
+      "nom": "Pelle Houze",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-10, liste de 9 objets) : reste en jeu"
+    },
+    {
+      "id": 1662,
+      "nom": "Ambramulette Arakne",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-10, liste de 9 objets) : reste en jeu"
+    },
+    {
+      "id": 159,
+      "nom": "La Broche Céleste",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-10, liste de 9 objets) : reste en jeu"
+    },
+    {
+      "id": 1474,
+      "nom": "Amulette de Xélor",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-10, liste de 9 objets) : reste en jeu"
+    },
+    {
+      "id": 18429,
+      "nom": "Hache du Mantiscore",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-10, liste de 9 objets) : reste en jeu"
+    },
+    {
+      "id": 6506,
+      "nom": "Anneau du Mineur Gogorifiant",
+      "raison": "retiré du builder seulement, à la demande (message du 2026-12-10, liste de 9 objets) : reste en jeu"
+    },
+    {
+      "id": 2616,
+      "nom": "Halle de Barde",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-10, liste de 9 objets) : reste en jeu (niveau 90 en jeu, voir Nos ajouts\\donnees\\niveaux-objets.json)"
+    },
+    {
+      "id": 6505,
+      "nom": "Marteau Réhadaure",
+      "raison": "retiré du builder seulement, à la demande (message du 2026-12-10, liste de 9 objets) : reste en jeu"
     }
   ]
 }
