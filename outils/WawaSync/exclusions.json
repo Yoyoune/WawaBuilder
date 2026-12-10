@@ -850,6 +850,36 @@
       "id": 466,
       "nom": "Panoplie du Vampyre maudit",
       "raison": "retirée à la demande (message du 2026-12-10)"
+    },
+    {
+      "id": 1119,
+      "nom": "Cendres de Guira",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-10) : reste en jeu"
+    },
+    {
+      "id": 1120,
+      "nom": "Reliques d'Elil",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-10) : reste en jeu"
+    },
+    {
+      "id": 1121,
+      "nom": "Souvenirs de Ninma",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-10) : reste en jeu"
+    },
+    {
+      "id": 1122,
+      "nom": "Vestiges de Tiama",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-10) : reste en jeu"
+    },
+    {
+      "id": 1123,
+      "nom": "Trésors d'Utu",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-10) : reste en jeu"
+    },
+    {
+      "id": 1124,
+      "nom": "Stigmates d'Eresh",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-10) : reste en jeu"
     }
   ],
   "objets": [
