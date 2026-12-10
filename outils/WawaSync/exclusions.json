@@ -5102,6 +5102,16 @@
       "id": 11947,
       "nom": "Hache Hélème",
       "raison": "retirée à la demande (message du 2026-12-10), arme seule"
+    },
+    {
+      "id": 44,
+      "nom": "Épée de Boisaille",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-10, « epée de boisaille »), arme seule : reste en jeu"
+    },
+    {
+      "id": 97,
+      "nom": "Dagues de Boisaille",
+      "raison": "retirées du builder seulement, à la demande (message du 2026-12-10, « dague de boisaille » : la seule dague de Boisaille du jeu), arme seule : restent en jeu"
     }
   ]
 }
