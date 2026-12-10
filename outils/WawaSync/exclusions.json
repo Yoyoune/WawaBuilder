@@ -760,6 +760,21 @@
       "id": 927,
       "nom": "Panoppinz",
       "raison": "retirée à la demande (message du 2026-12-08 au soir)"
+    },
+    {
+      "id": 964,
+      "nom": "Panoplie de l'Apiculteur",
+      "raison": "retirée à la demande (message du 2026-12-10)"
+    },
+    {
+      "id": 360,
+      "nom": "Panoplie de Soissanth",
+      "raison": "retirée à la demande (message du 2026-12-10)"
+    },
+    {
+      "id": 330,
+      "nom": "Panoplie du Barbétoal",
+      "raison": "retirée à la demande (message du 2026-12-10)"
     }
   ],
   "objets": [
