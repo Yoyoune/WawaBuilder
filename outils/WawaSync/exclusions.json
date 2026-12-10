@@ -880,6 +880,21 @@
       "id": 1124,
       "nom": "Stigmates d'Eresh",
       "raison": "retirée du builder seulement, à la demande (message du 2026-12-10) : reste en jeu"
+    },
+    {
+      "id": 259,
+      "nom": "Panoplie de Théodoran Ax",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-10, avec le 3e lot de niveaux) : reste en jeu"
+    },
+    {
+      "id": 510,
+      "nom": "Panoplie Clochecuivre",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-10, avec le 3e lot de niveaux) : reste en jeu"
+    },
+    {
+      "id": 23,
+      "nom": "Panoplie Moskito",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-10, avec le 3e lot de niveaux) : reste en jeu"
     }
   ],
   "objets": [
