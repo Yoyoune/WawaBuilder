@@ -895,6 +895,81 @@
       "id": 23,
       "nom": "Panoplie Moskito",
       "raison": "retirée du builder seulement, à la demande (message du 2026-12-10, avec le 3e lot de niveaux) : reste en jeu"
+    },
+    {
+      "id": 2,
+      "nom": "Panoplie du Kwak de Flammes",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-12 : les 4 panoplies du Kwak) : reste en jeu"
+    },
+    {
+      "id": 13,
+      "nom": "Panoplie du Kwak de Glace",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-12 : les 4 panoplies du Kwak) : reste en jeu"
+    },
+    {
+      "id": 14,
+      "nom": "Panoplie du Kwak de Terre",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-12 : les 4 panoplies du Kwak) : reste en jeu"
+    },
+    {
+      "id": 15,
+      "nom": "Panoplie du Kwak de Vent",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-12 : les 4 panoplies du Kwak) : reste en jeu"
+    },
+    {
+      "id": 27,
+      "nom": "Panoplie du Scarafeuille Vert",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-12 : les 5 panoplies scarafeuille) : reste en jeu"
+    },
+    {
+      "id": 28,
+      "nom": "Panoplie du Scarafeuille Rouge",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-12 : les 5 panoplies scarafeuille) : reste en jeu"
+    },
+    {
+      "id": 29,
+      "nom": "Panoplie du Scarafeuille Blanc",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-12 : les 5 panoplies scarafeuille) : reste en jeu"
+    },
+    {
+      "id": 30,
+      "nom": "Panoplie du Scarafeuille Bleu",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-12 : les 5 panoplies scarafeuille) : reste en jeu"
+    },
+    {
+      "id": 49,
+      "nom": "Panoplie du Scarafeuille Noir",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-12 : les 5 panoplies scarafeuille) : reste en jeu"
+    },
+    {
+      "id": 98,
+      "nom": "Panoplie Blop Griotte",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-12 : les 4 panoplies blop normales, les Royales restent) : reste en jeu"
+    },
+    {
+      "id": 99,
+      "nom": "Panoplie Blop Reinette",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-12 : les 4 panoplies blop normales, les Royales restent) : reste en jeu"
+    },
+    {
+      "id": 100,
+      "nom": "Panoplie Blop Coco",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-12 : les 4 panoplies blop normales, les Royales restent) : reste en jeu"
+    },
+    {
+      "id": 101,
+      "nom": "Panoplie Blop Indigo",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-12 : les 4 panoplies blop normales, les Royales restent) : reste en jeu"
+    },
+    {
+      "id": 154,
+      "nom": "Panoplie de Kloug",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-12 : Panoplie de Kloug) : reste en jeu"
+    },
+    {
+      "id": 33,
+      "nom": "Panoplie Larvesque",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-12 : Panoplie Larvesque) : reste en jeu"
     }
   ],
   "objets": [
