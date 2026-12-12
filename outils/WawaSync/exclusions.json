@@ -5232,6 +5232,11 @@
       "id": 6505,
       "nom": "Marteau Réhadaure",
       "raison": "retiré du builder seulement, à la demande (message du 2026-12-10, liste de 9 objets) : reste en jeu"
+    },
+    {
+      "id": 910182,
+      "nom": "Dofus Prismatique",
+      "raison": "retiré du builder seulement, à la demande (message du 2026-12-13 : « Retire le dofus prismatique du Builder ») : reste en jeu (notre objet Wakfu, niveau 150 inchangé ; les autres Dofus du builder passent au niveau 6)"
     }
   ]
 }

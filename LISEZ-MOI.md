@@ -194,9 +194,13 @@ refait que les pages déjà présentes et les `nouveaux`.
 
 ## Encore propre au 2.73 (à adapter plus tard si besoin)
 
-Formules de stats de base, coût des points de caractéristiques, runes Stasis et forgemagie, montée des
-familiers avec le niveau du personnage, emplacements « Rune légendaire » et « Artéfact » (vides avec Jondo),
-pages du wiki autres que les donjons (et les succès des donjons).
+Formules de stats de base, coût des points de caractéristiques, runes Stasis et forgemagie, emplacements
+« Rune légendaire » et « Artéfact » (vides avec Jondo), pages du wiki autres que les donjons (et les succès des
+donjons).
+
+Retiré le 2026-12-13 (demande de l'utilisateur) : la montée des effets des familiers et montiliers avec le
+niveau du personnage (formule du serveur 2.73, que Jondo n'a pas) ; un familier affiche et compte ses effets
+comme les autres objets, jet réglable compris.
 
 Retiré le 2026-12-09 (demandes de l'utilisateur) : les sections « Reliques de boss » et « Prestige » de la
 colonne des statistiques du builder (les builds et liens enregistrés avec leurs champs `parchotage` et

@@ -706,11 +706,6 @@ async function main() {
     renderStats();
     renderPaperdoll();
     renderCurrentlyEquipped();
-    // A pet's (Familier/Montilier) effects panel shows level-scaled values (see
-    // displayEffectsForItem) - re-render it live if it's the one currently open, same as
-    // renderStats/renderPaperdoll/renderCurrentlyEquipped above already do for their own
-    // charLevel-dependent bits.
-    if (activeUiSlot && isPetItem(equipped[activeUiSlot])) renderDetail(activeUiSlot);
   });
   document.getElementById("resetBtn").addEventListener("click", () => {
     if (!confirm("Retirer tout l'équipement (et les réglages de jet/forgemagie) ?")) return;
@@ -2046,7 +2041,7 @@ function showEquippedTooltip(anchorEl, item) {
 
   const eff = document.createElement("div");
   eff.className = "item-effects";
-  eff.innerHTML = effectsGridHtml(displayEffectsForItem(item), { specialSpellName: item.specialSpellName, specialSpellDescription: item.specialSpellDescription });
+  eff.innerHTML = effectsGridHtml(item.effects || [], { specialSpellName: item.specialSpellName, specialSpellDescription: item.specialSpellDescription });
   tooltip.appendChild(eff);
 
   if (item.weaponRange !== undefined || item.apCost !== undefined) {
@@ -2191,7 +2186,7 @@ function renderCurrentlyEquipped() {
   if (item.effects && item.effects.length) {
     const eff = document.createElement("div");
     eff.className = "item-effects";
-    eff.innerHTML = effectsGridHtml(displayEffectsForItem(item), { specialSpellName: item.specialSpellName, specialSpellDescription: item.specialSpellDescription });
+    eff.innerHTML = effectsGridHtml(item.effects || [], { specialSpellName: item.specialSpellName, specialSpellDescription: item.specialSpellDescription });
     body.appendChild(eff);
   }
   card.appendChild(body);
@@ -2293,7 +2288,7 @@ function renderItemCard(item, isEquipped, charLevel) {
   if ((item.effects && item.effects.length) || item.specialSpellDescription) {
     const eff = document.createElement("div");
     eff.className = "item-effects";
-    eff.innerHTML = effectsGridHtml(displayEffectsForItem(item), { specialSpellName: item.specialSpellName, specialSpellDescription: item.specialSpellDescription });
+    eff.innerHTML = effectsGridHtml(item.effects || [], { specialSpellName: item.specialSpellName, specialSpellDescription: item.specialSpellDescription });
     body.appendChild(eff);
   }
 
@@ -2478,7 +2473,7 @@ function renderDetail(uiSlotId) {
   effSection.className = "detail-section";
   effSection.innerHTML = "<h3>Effets de l'objet (jet)</h3>";
 
-  const effects = displayEffectsForItem(item);
+  const effects = item.effects || [];
   if (effects.length === 0) {
     const none = document.createElement("div");
     none.className = "stat-empty";
@@ -2672,42 +2667,9 @@ const STASIS_RUNES = [
   { key: "stasisdeux", title: "Rune Stasisdeux", groups: STASIS_COMMON_EFFECTS },
 ];
 
-// ---------- Familier/Montilier dynamic level scaling ----------
-// In-game a pet's (Familier/Montilier, the "familier" slot - dragodindes/montures use a
-// separate item.slot and are untouched by this) stats aren't a fixed roll like other gear:
-// they scale linearly with the owning character's level, via a "pet level" that caps at 101
-// once the character reaches level 150. Mirrors PetItem.cs's Level property and
-// ChangeEffectsSquallingOnLevel exactly (server-authoritative formula).
-const PET_MAX_LEVEL = 101;
-const PET_CHAR_LEVEL_FOR_MAX = 150;
-
-function isPetItem(item) {
-  return !!item && item.slot === "familier";
-}
-
-function petLevelForCharLevel(charLevel) {
-  return Math.min(Math.floor(charLevel * PET_MAX_LEVEL / PET_CHAR_LEVEL_FOR_MAX), PET_MAX_LEVEL);
-}
-
-/** A pet effect's *current* value at the given character level. effect.max is always the
- * ceiling reached at pet level 101, regardless of what min says (some pet effects store
- * min=max already, others store a legacy min=1 range that in-game is never actually rolled -
- * the value is always deterministic from level, see ChangeEffectsSquallingOnLevel). */
-function scaledPetEffectValue(effect, charLevel) {
-  const max = effect.max !== undefined ? effect.max : (effect.value !== undefined ? effect.value : 0);
-  return Math.floor(max / PET_MAX_LEVEL * petLevelForCharLevel(charLevel));
-}
-
-/** Returns item.effects as-is for normal gear, or a level-scaled copy (single value, no
- * more misleading "1 à 300" range) for Familiers/Montiliers - use this instead of
- * item.effects wherever pet effects are displayed or totaled. */
-function displayEffectsForItem(item, charLevel = getCharLevel()) {
-  if (!isPetItem(item) || !item.effects) return item.effects || [];
-  return item.effects.map(e => {
-    const v = scaledPetEffectValue(e, charLevel);
-    return { ...e, min: v, max: v, value: v };
-  });
-}
+// Familiers/Montiliers: no level scaling with Jondo (the 2.73 server's PetItem.cs scaled a pet's
+// stats with the character's level; Jondo doesn't, so that formula was removed on 2026-12-13 at the
+// user's request): their effects are shown and totaled like any other item's, roll overrides included.
 
 function effectPlainText(effect) {
   if (effect.operator === "/") return effect.label; // spell text line (state, summon, shield...): the sentence is complete
@@ -3470,7 +3432,7 @@ function openSetPreview(setId) {
     if ((item.effects && item.effects.length) || item.specialSpellDescription) {
       const eff = document.createElement("div");
       eff.className = "set-item-effects";
-      eff.innerHTML = effectsGridHtml(displayEffectsForItem(item), { specialSpellName: item.specialSpellName, specialSpellDescription: item.specialSpellDescription });
+      eff.innerHTML = effectsGridHtml(item.effects || [], { specialSpellName: item.specialSpellName, specialSpellDescription: item.specialSpellDescription });
       row.appendChild(eff);
     }
 
@@ -4164,7 +4126,7 @@ function renderSetCard(set) {
     if ((item.effects && item.effects.length) || item.specialSpellDescription) {
       const eff = document.createElement("div");
       eff.className = "set-item-effects";
-      eff.innerHTML = effectsGridHtml(displayEffectsForItem(item), { specialSpellName: item.specialSpellName, specialSpellDescription: item.specialSpellDescription });
+      eff.innerHTML = effectsGridHtml(item.effects || [], { specialSpellName: item.specialSpellName, specialSpellDescription: item.specialSpellDescription });
       row.appendChild(eff);
     }
 
@@ -4375,14 +4337,10 @@ function addEffectToTotals(totals, effect, overrideValue) {
   totals.set(label, (totals.get(label) || 0) + sign * value);
 }
 
-function computeItemStats(equippedMap = equipped, rollOverridesObj = rollOverrides, forgemagieObj = forgemagie, charLevel = getCharLevel()) {
+function computeItemStats(equippedMap = equipped, rollOverridesObj = rollOverrides, forgemagieObj = forgemagie) {
   const totals = new Map();
   for (const [uiSlotId, item] of Object.entries(equippedMap)) {
-    const pet = isPetItem(item);
-    // Pets aren't player-roll-overridable (their value is deterministic from character
-    // level, not a chosen roll) - skip rollOverridesObj entirely for them, even if a stale
-    // override was stored before this level-scaling existed.
-    const effects = pet ? displayEffectsForItem(item, charLevel) : (item.effects || []);
+    const effects = item.effects || [];
     effects.forEach((effect, idx) => {
       // Effect_SubPMAttack (effect id 127, label "- PM") is a -1 PM debuff the weapon
       // inflicts on the TARGET when a melee hit lands, not a stat malus on the wearer - it
@@ -4390,7 +4348,7 @@ function computeItemStats(equippedMap = equipped, rollOverridesObj = rollOverrid
       // 2026-10-01; still shown in the item's own tooltip via isWeaponBlockEffect, just not
       // counted here).
       if (effect.effectId === 127) return;
-      const override = pet ? undefined : (rollOverridesObj[uiSlotId] && rollOverridesObj[uiSlotId][idx]);
+      const override = rollOverridesObj[uiSlotId] && rollOverridesObj[uiSlotId][idx];
       addEffectToTotals(totals, effect, override);
     });
     for (const fm of forgemagieObj[uiSlotId] || []) {
@@ -4422,7 +4380,7 @@ function computeActiveSets(equippedMap = equipped) {
 
 function computeCombinedStats(equippedMap, rollOverridesObj, forgemagieObj, charLevel, characteristicPointsObj) {
   const base = computeBaseStats(charLevel);
-  const itemTotals = computeItemStats(equippedMap, rollOverridesObj, forgemagieObj, charLevel);
+  const itemTotals = computeItemStats(equippedMap, rollOverridesObj, forgemagieObj);
   const activeSets = computeActiveSets(equippedMap);
 
   const combined = new Map();
