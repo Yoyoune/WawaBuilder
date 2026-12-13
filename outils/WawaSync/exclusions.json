@@ -995,6 +995,21 @@
       "id": 996,
       "nom": "Panoplie des Pins Perdus",
       "raison": "retirée du builder seulement, à la demande (message du 2026-12-13 : « Retire du builder Panoplie des Pins Perdus ») : reste en jeu"
+    },
+    {
+      "id": 979,
+      "nom": "Panoplie du Grolandais",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-13, 5e série : « Retrait du builder de la Panoplie du Grolandais ») : reste en jeu"
+    },
+    {
+      "id": 473,
+      "nom": "Panoplie du Dragoeuf Cuirassé",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-13, 5e série : « Retrait du builder de la Panoplie du Dragoeuf Cuirassé ») : reste en jeu, sans le Casque Dragoeuf 8287 (sorti de la panoplie en jeu, il reste au builder comme objet seul)"
+    },
+    {
+      "id": 56,
+      "nom": "Panoplie du Dragoeuf Vagabond",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-13, 5e série : « Retrait du builder de la Panoplie du Dragoeuf Vagabond ») : reste en jeu, sans les Dagues 8414 et la Baguette 8296 du Dragoeuf (sorties de la panoplie en jeu, elles restent au builder comme objets seuls)"
     }
   ],
   "objets": [
@@ -5262,6 +5277,16 @@
       "id": 910182,
       "nom": "Dofus Prismatique",
       "raison": "retiré du builder seulement, à la demande (message du 2026-12-13 : « Retire le dofus prismatique du Builder ») : reste en jeu (notre objet Wakfu, niveau 150 inchangé ; les autres Dofus du builder passent au niveau 6)"
+    },
+    {
+      "id": 8929,
+      "nom": "Kriss Toubal",
+      "raison": "retiré du builder seulement, à la demande (message du 2026-12-13, 5e série : « retire aussi du builder Kriss toubal ») : reste en jeu"
+    },
+    {
+      "id": 11624,
+      "nom": "Sabre Heutelle",
+      "raison": "retiré du builder seulement, à la demande (message du 2026-12-13, 5e série : « retire aussi sabre heutelle ») : reste en jeu"
     }
   ]
 }
