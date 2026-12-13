@@ -970,6 +970,26 @@
       "id": 33,
       "nom": "Panoplie Larvesque",
       "raison": "retirée du builder seulement, à la demande (message du 2026-12-12 : Panoplie Larvesque) : reste en jeu"
+    },
+    {
+      "id": 64,
+      "nom": "Panoplie Cérémoniale",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-13 : « retire du builder la Panoplie Cérémoniale ») : reste en jeu"
+    },
+    {
+      "id": 39,
+      "nom": "Panoplie d'Elya Wood",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-13 : « et aussi retire la Panoplie d'Elya Wood ») : reste en jeu"
+    },
+    {
+      "id": 205,
+      "nom": "Panoplie Moutheuze",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-13 : « retire aussi Panoplie Moutheuze ») : reste en jeu"
+    },
+    {
+      "id": 478,
+      "nom": "Panoplie Plantala",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-13 : « retire aussi Panoplie Plantala ») : reste en jeu"
     }
   ],
   "objets": [
