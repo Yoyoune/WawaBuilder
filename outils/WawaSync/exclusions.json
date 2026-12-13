@@ -1010,6 +1010,51 @@
       "id": 56,
       "nom": "Panoplie du Dragoeuf Vagabond",
       "raison": "retirée du builder seulement, à la demande (message du 2026-12-13, 5e série : « Retrait du builder de la Panoplie du Dragoeuf Vagabond ») : reste en jeu, sans les Dagues 8414 et la Baguette 8296 du Dragoeuf (sorties de la panoplie en jeu, elles restent au builder comme objets seuls)"
+    },
+    {
+      "id": 9020,
+      "nom": "Jamall’Oplie",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-13 : « retire la Jamall’Oplie du builder ») : reste en jeu"
+    },
+    {
+      "id": 426,
+      "nom": "Vernoplie",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-13, 6e série : « On retire Vernoplie du builder ») : reste en jeu"
+    },
+    {
+      "id": 107,
+      "nom": "Panoplie Tue-Mouche",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-13, 6e série : « On retire la Panoplie Tue-Mouche du builder ») : reste en jeu"
+    },
+    {
+      "id": 1075,
+      "nom": "Panoplie du Shushu Debruk'Sayl",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-13, 6e série : « On retrire la Panoplie du Shushu Debruk'Sayl du builder ») : reste en jeu"
+    },
+    {
+      "id": 1012,
+      "nom": "Panoplie des Kabombz",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-13, 6e série : « On retire Panoplie des Kabombz du builder ») : reste en jeu"
+    },
+    {
+      "id": 962,
+      "nom": "Panoplie du Tynril",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-13, 6e série : « On retire Panoplie du Tynril du builder ») : reste en jeu"
+    },
+    {
+      "id": 9025,
+      "nom": "Sporoplie",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-13, 6e série : « On retire la Sporoplie du builder ») : reste en jeu"
+    },
+    {
+      "id": 9030,
+      "nom": "Furaxoplie",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-13, 6e série : « retire aussi la fuxaoplie du builder », lu Furaxoplie) : reste en jeu"
+    },
+    {
+      "id": 9039,
+      "nom": "Panoplie Plantigarde",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-13, 6e série : « retire aussi la Panoplie Plantigarde du builder ») : reste en jeu"
     }
   ],
   "objets": [
