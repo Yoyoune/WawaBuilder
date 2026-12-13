@@ -990,6 +990,11 @@
       "id": 478,
       "nom": "Panoplie Plantala",
       "raison": "retirée du builder seulement, à la demande (message du 2026-12-13 : « retire aussi Panoplie Plantala ») : reste en jeu"
+    },
+    {
+      "id": 996,
+      "nom": "Panoplie des Pins Perdus",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-13 : « Retire du builder Panoplie des Pins Perdus ») : reste en jeu"
     }
   ],
   "objets": [
