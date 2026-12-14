@@ -33,6 +33,9 @@ const UI_SLOTS = [
 // Server-specific base-stat formulas (Game/Actors/Stats/StatsFields.cs:227-247).
 // Not vanilla Dofus values - this server is rebalanced.
 const PARCHOTAGE_STATS = ["Force", "Intelligence", "Chance", "Agilité", "Vitalité", "Sagesse"];
+// Jondo gives every character 100 scroll points in each of the 6 characteristics at creation (apart from the points spent,
+// see Jondo CharacterCreationHandler.ScrolledStat): always counted in the totals, shown as a fixed box before each input.
+const SCROLLED_STAT = 100;
 
 // 2026-08-31: familiers/dragodindes have no crafting recipe (Recipes.d2o/`recipes` table) -
 // they're obtained via the Astrub exchange NPC's trade dialog instead (npcs_actions.Id=20002,
@@ -4634,7 +4637,12 @@ function renderCharacteristicPointsGrid() {
       renderStats();
       renderPaperdoll();
     });
+    const scrolled = document.createElement("span");
+    scrolled.className = "parchotage-scrolled";
+    scrolled.textContent = SCROLLED_STAT;
+    scrolled.title = `Parchemins : +${SCROLLED_STAT} ${stat}, déjà acquis par tous les personnages sur Jondo (compté dans les statistiques)`;
     field.appendChild(span);
+    field.appendChild(scrolled);
     field.appendChild(input);
     field.appendChild(result);
     grid.appendChild(field);
@@ -4715,6 +4723,7 @@ function computeCombinedStats(equippedMap, rollOverridesObj, forgemagieObj, char
   for (const [stat, value] of Object.entries(characteristicPointsObj || {})) {
     if (value) combined.set(stat, (combined.get(stat) || 0) + value);
   }
+  for (const stat of PARCHOTAGE_STATS) combined.set(stat, (combined.get(stat) || 0) + SCROLLED_STAT);
   // Characteristic-derived stats (server StatsFields formulas), then the artifact conversions on those totals, then the formulas
   // again on the post-artifact characteristics (an artifact can change Agilité/Sagesse/Chance, which feed those formulas).
   const before = characteristicFormulaBonuses(combined);

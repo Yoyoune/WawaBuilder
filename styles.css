@@ -1599,6 +1599,17 @@ body.wiki-mode .layout { display: none; }
   justify-content: flex-start;
 }
 .parchotage-field-points span:first-child { flex: 1; }
+/* fixed "100" box: the scroll points every Jondo character already has (2026-12-15) */
+.parchotage-scrolled {
+  width: 34px;
+  text-align: center;
+  padding: 3px 0;
+  border-radius: 4px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+  cursor: help;
+}
 .parchotage-points-result {
   flex-basis: 100%;
   text-align: right;
