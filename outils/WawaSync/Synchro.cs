@@ -131,6 +131,18 @@ public sealed class Synchro
         int SuperType(int id) => types.TryGetValue(id, out var t) ? t.super
             : typesClient.TryGetValue(id, out var v) && v.TryGetValue("superTypeId", out var s) ? (int)s : -1;
 
+        // ---------- artefacts legendaires (2026-12-14) : datos\nos_ajouts_artefacts.json (ecrit par Nos ajouts\Installer.ps1),
+        // { "emplacements": { "28": [335], "31": [336] } } : case 28 (ancien Compagnon) -> artefactLegendaire1, 31 -> artefactLegendaire2
+        var artefacts = new Dictionary<int, string>();
+        string artefactsJson = Path.Combine(datos, "nos_ajouts_artefacts.json");
+        if (File.Exists(artefactsJson))
+            using (var doc = JsonDocument.Parse(File.ReadAllText(artefactsJson)))
+                if (doc.RootElement.TryGetProperty("emplacements", out var em))
+                    foreach (var p in em.EnumerateObject())
+                        foreach (var ty in p.Value.EnumerateArray())
+                            artefacts[ty.GetInt32()] = p.Name == "28" ? "artefactLegendaire1" : "artefactLegendaire2";
+        Ligne($"Artéfacts légendaires : {artefacts.Count} type(s) d'objet");
+
         // ---------- equipment ----------
         var sortie = new List<ObjetSortie>();
         var usageEffets = new Dictionary<int, int>();
@@ -138,9 +150,14 @@ public sealed class Synchro
         var typesInconnus = new SortedDictionary<int, int>();
         foreach (var ob in objets.Values.OrderBy(x => x.Id))
         {
-            int st = SuperType(ob.Type);
-            if (st < 0) { typesInconnus[ob.Type] = typesInconnus.GetValueOrDefault(ob.Type) + 1; continue; }
-            if (!EmplacementParSuperType.TryGetValue(st, out var emplacement)) continue;
+            // 2026-12-14 : artefacts legendaires (types a nous, cases 28 et 31 du jeu) : leur emplacement du builder
+            bool artefact = artefacts.TryGetValue(ob.Type, out var emplacement);
+            if (!artefact)
+            {
+                int st = SuperType(ob.Type);
+                if (st < 0) { typesInconnus[ob.Type] = typesInconnus.GetValueOrDefault(ob.Type) + 1; continue; }
+                if (!EmplacementParSuperType.TryGetValue(st, out emplacement)) continue;
+            }
 
             var item = new ObjetSortie
             {
@@ -148,15 +165,15 @@ public sealed class Synchro
                 Name = textes.Get(ob.NameId) ?? $"Objet #{ob.Id}",
                 Level = ob.Level,
                 TypeId = ob.Type,
-                TypeName = NomType(ob.Type),
+                TypeName = artefact ? (emplacement == "artefactLegendaire1" ? "Artéfact Légendaire 1" : "Artéfact Légendaire 2") : NomType(ob.Type),
                 Slot = emplacement,
                 IconId = ob.IconId,
                 TwoHanded = false,
                 ItemSetId = ob.ItemSetId,
                 RawCriteria = ob.Criteres ?? "",
                 Conditions = Criteres.Lire(ob.Criteres),
-                ApCost = ob.ApCost, MinRange = ob.MinRange, WeaponRange = ob.Range,
-                CriticalHitProbability = ob.CritProb, CriticalHitBonus = ob.CritBonus, MaxCastPerTurn = ob.MaxCast,
+                ApCost = artefact ? null : ob.ApCost, MinRange = artefact ? null : ob.MinRange, WeaponRange = artefact ? null : ob.Range,
+                CriticalHitProbability = artefact ? null : ob.CritProb, CriticalHitBonus = artefact ? null : ob.CritBonus, MaxCastPerTurn = artefact ? null : ob.MaxCast,
             };
             foreach (var rid in ob.Rids)
             {

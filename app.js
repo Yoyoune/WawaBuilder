@@ -18,10 +18,10 @@ const UI_SLOTS = [
   { id: "ceinture", label: "Ceinture", dataSlot: "ceinture", icon: "icons/slot-placeholders/ceinture.png" },
   { id: "bottes", label: "Bottes", dataSlot: "bottes", icon: "icons/slot-placeholders/bottes.png" },
   { id: "familier", label: "Familier", dataSlot: "familier", icon: "icons/slot-placeholders/familier.png" },
-  // 2026-10-27: the 12 legendary "Fragment" runes, drawn as a half-size square (placeholder = greyed Fragment icon).
-  { id: "runeLeg", label: "Rune légendaire", dataSlot: "runeLegendaire", icon: "icons/slot-placeholders/rune.png", small: true },
-  // 2026-10-29: the 10 Artéfacts, second half-size square under the rune slot (placeholder = greyed Artéfact de Percimol icon).
-  { id: "artefact", label: "Artéfact", dataSlot: "artefact", icon: "icons/slot-placeholders/artefact.png", small: true },
+  // 2026-12-14: the two Artéfact Légendaire slots (the game's old Compagnon and Consommable de combat slots, 28 and 31),
+  // in place of the 2.73 legendary rune and Artéfact slots; placeholders = the game's own star and prism icons, greyed.
+  { id: "artefactLeg1", label: "Artéfact Légendaire 1", dataSlot: "artefactLegendaire1", icon: "icons/slot-placeholders/artefact-legendaire-1.png", small: true },
+  { id: "artefactLeg2", label: "Artéfact Légendaire 2", dataSlot: "artefactLegendaire2", icon: "icons/slot-placeholders/artefact-legendaire-2.png", small: true },
   { id: "dofus1", label: "Dofus", dataSlot: "dofus", icon: "icons/slot-placeholders/dofus.png", group: "dofus" },
   { id: "dofus2", label: "Dofus", dataSlot: "dofus", icon: "icons/slot-placeholders/dofus.png", group: "dofus" },
   { id: "dofus3", label: "Dofus", dataSlot: "dofus", icon: "icons/slot-placeholders/dofus.png", group: "dofus" },
@@ -203,11 +203,12 @@ const FAMILIAR_EXCHANGES = {
 // WawaBuilder (Jondo / Dofus 3 data, synced by outils/WawaSync): every equipment Jondo has is
 // exported, so the dofus slot holds Dofus, Trophées AND Prysmaradites (the 2.73 builder had
 // dropped the last two) - the dofus slot opens a picker again, like the familier slot.
-// Familier slot: "Familier / Montilier" (types 18 and 121) vs "Monture" (Dofus 3 mounts are
+// Familier slot (2026-12-14 : three choices): "Familier" (type 18), "Montilier" (type 121) and "Monture" (Dofus 3 mounts are
 // items: Dragodinde 331, Muldo 332, Volkorne 333).
 const SLOT_CATEGORY_CHOICES = {
   familier: [
-    { key: "familier", label: "Familier / Montilier", icon: "icons/slot-placeholders/familier.png" },
+    { key: "familier", label: "Familier", icon: "icons/slot-placeholders/familier.png" },
+    { key: "montilier", label: "Montilier", icon: "icons/ui/montilier.png" },
     { key: "monture", label: "Monture", icon: "icons/ui/monture.png" },
   ],
   dofus: [
@@ -217,13 +218,14 @@ const SLOT_CATEGORY_CHOICES = {
   ],
 };
 const CATEGORY_LABELS = {
-  familier: "Familier / Montilier",
+  familier: "Familier",
+  montilier: "Montilier",
   monture: "Monture",
   dofus: "Dofus",
   trophee: "Trophée",
   prysmaradite: "Prysmaradite",
-  runeLegendaire: "Runes légendaires",
-  artefact: "Artéfacts",
+  artefactLegendaire1: "Artéfacts Légendaires 1",
+  artefactLegendaire2: "Artéfacts Légendaires 2",
 };
 // Item type ids (superType 13, shared with real Dofus 23).
 const TROPHEE_TYPE_ID = 151;
@@ -234,6 +236,10 @@ const PRYSMARADITE_TYPE_ID = 217;
 const MONTURE_TYPE_IDS = new Set([331, 332, 333]);
 function isMonture(item) {
   return MONTURE_TYPE_IDS.has(item.typeId);
+}
+const MONTILIER_TYPE_ID = 121;
+function isMontilier(item) {
+  return item.typeId === MONTILIER_TYPE_ID;
 }
 
 /** Dofus slot sub-category of an item: "trophee", "prysmaradite" or "dofus". */
@@ -251,7 +257,8 @@ function idSuffix(id) {
 function itemMatchesCategory(item, category) {
   if (category === "trophee" || category === "prysmaradite" || category === "dofus") return item.slot === "dofus" && dofusCategory(item) === category;
   if (category === "monture") return item.slot === "familier" && isMonture(item);
-  if (category === "familier") return item.slot === "familier" && !isMonture(item);
+  if (category === "montilier") return item.slot === "familier" && isMontilier(item);
+  if (category === "familier") return item.slot === "familier" && !isMonture(item) && !isMontilier(item);
   return item.slot === category;
 }
 
@@ -1824,7 +1831,7 @@ const PAPERDOLL_LAYOUT = [
   null, "coiffe", "cape",
   "anneau1", "amulette", "anneau2",
   "arme", "ceinture", "bouclier",
-  ["runeLeg", "artefact"], "bottes", "familier",
+  ["artefactLeg1", "artefactLeg2"], "bottes", "familier",
 ];
 
 function renderPaperdoll() {
@@ -2228,7 +2235,8 @@ function renderItemList() {
   let list;
   if (activeCategory === "trophee" || activeCategory === "prysmaradite" || activeCategory === "dofus") list = (ITEMS_BY_SLOT.get("dofus") || []).filter(i => dofusCategory(i) === activeCategory);
   else if (activeCategory === "monture") list = (ITEMS_BY_SLOT.get("familier") || []).filter(isMonture);
-  else if (activeCategory === "familier") list = (ITEMS_BY_SLOT.get("familier") || []).filter(i => !isMonture(i));
+  else if (activeCategory === "montilier") list = (ITEMS_BY_SLOT.get("familier") || []).filter(isMontilier);
+  else if (activeCategory === "familier") list = (ITEMS_BY_SLOT.get("familier") || []).filter(i => !isMonture(i) && !isMontilier(i));
   else list = (ITEMS_BY_SLOT.get(activeCategory) || []).slice();
   list = list.filter(i => !hiddenItemIds.has(i.id));
   if (search) list = list.filter(i => i.name.toLowerCase().includes(search));
@@ -4763,7 +4771,7 @@ let hiddenModalMode = null;
 /** Hidden items belonging to the currently browsed category (dofus/trophée and familier/monture each share one ITEMS_BY_SLOT bucket, split via itemMatchesCategory). */
 function hiddenItemsInCurrentCategory() {
   const bucket = activeCategory === "trophee" || activeCategory === "prysmaradite" || activeCategory === "dofus" ? "dofus"
-    : activeCategory === "monture" ? "familier"
+    : activeCategory === "monture" || activeCategory === "montilier" ? "familier"
     : activeCategory;
   return (ITEMS_BY_SLOT.get(bucket) || []).filter(i => hiddenItemIds.has(i.id) && itemMatchesCategory(i, activeCategory));
 }

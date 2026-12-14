@@ -1139,6 +1139,36 @@
   ],
   "objets": [
     {
+      "id": 32163,
+      "nom": "Ferveur d'Amayiro",
+      "raison": "retiré du builder à la demande (2026-12-14, message des artéfacts légendaires)"
+    },
+    {
+      "id": 20355,
+      "nom": "Frisson de Brumaire",
+      "raison": "retiré du builder à la demande (2026-12-14, message des artéfacts légendaires)"
+    },
+    {
+      "id": 32114,
+      "nom": "Ardeur d'Oto Mustam",
+      "raison": "retiré du builder à la demande (2026-12-14, message des artéfacts légendaires)"
+    },
+    {
+      "id": 22412,
+      "nom": "Pestilence de Corruption",
+      "raison": "retiré du builder à la demande (2026-12-14, message des artéfacts légendaires)"
+    },
+    {
+      "id": 20357,
+      "nom": "Droiture de Fallanster",
+      "raison": "retiré du builder à la demande (2026-12-14, message des artéfacts légendaires)"
+    },
+    {
+      "id": 20358,
+      "nom": "Trompe-la-Mort",
+      "raison": "retiré du builder à la demande (2026-12-14, message des artéfacts légendaires)"
+    },
+    {
       "id": 49,
       "nom": "Épée de Fouraille",
       "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Armes hors panoplie"
