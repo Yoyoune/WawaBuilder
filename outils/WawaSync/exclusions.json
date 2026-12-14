@@ -1055,6 +1055,36 @@
       "id": 9039,
       "nom": "Panoplie Plantigarde",
       "raison": "retirée du builder seulement, à la demande (message du 2026-12-13, 6e série : « retire aussi la Panoplie Plantigarde du builder ») : reste en jeu"
+    },
+    {
+      "id": 9032,
+      "nom": "Dragoeufoplie",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-14 : « Retire Dragoeufoplie du builder ») : reste en jeu"
+    },
+    {
+      "id": 9027,
+      "nom": "TorukMaktoplie",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-14 : « Retire TorukMaktoplie du builder ») : reste en jeu"
+    },
+    {
+      "id": 277,
+      "nom": "Panoplie du Nocturlabe",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-14 : « Retire Panoplie du Nocturlabe du builder ») : reste en jeu"
+    },
+    {
+      "id": 9038,
+      "nom": "Panoplie Phacochemardesque",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-14 : « Retire Panoplie Phacochemardesque du builder ») : reste en jeu"
+    },
+    {
+      "id": 281,
+      "nom": "Panoplie de Missiz Frizz",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-14 : « Retire Panoplie de Missiz Frizz du builder ») : reste en jeu"
+    },
+    {
+      "id": 9035,
+      "nom": "Panoplie Bufflamboyante",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-14 : « Retire Panoplie Bufflamboyante du builder ») : reste en jeu"
     }
   ],
   "objets": [
