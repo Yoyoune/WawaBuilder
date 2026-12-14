@@ -1135,6 +1135,16 @@
       "id": 9041,
       "nom": "Panoplie des Phytomorphes",
       "raison": "retirée du builder seulement, à la demande (message du 2026-12-14, 7e série : « et aussi retire du builder Panoplie des Phytomorphes ») : reste en jeu"
+    },
+    {
+      "id": 202,
+      "nom": "Panoplie d'Hichète",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-14 : « retire Panoplie d'Hichète du builder ») : reste en jeu"
+    },
+    {
+      "id": 185,
+      "nom": "Panoplie d'Ougicle",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-14 : « et retire aussi Panoplie d'Ougicle du builder ») : reste en jeu"
     }
   ],
   "objets": [
