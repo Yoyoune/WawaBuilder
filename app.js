@@ -2733,6 +2733,21 @@ function effectHtml(effect) {
   if (effect.label === "(Retrait PA)") {
     return `<span class="eff weapon-pa">-${effectValueText(effect)} PA</span>`;
   }
+  // 2026-12-14 user request: the weapon's own PM removal (effect 127, label "- PM" without operator, unlike the -PM
+  // malus 169) reads like the AP one ("-1 PM"); an AP/MP steal reads "-1 PM (vol)"; pushback / pull read
+  // "Repousse de 2 cases" / "Attire de 1 case" instead of "2 Repousse de case".
+  if (effect.effectId === 127 && effect.operator !== "-") {
+    return `<span class="eff weapon-pa">-${effectValueText(effect)} PM</span>`;
+  }
+  if (effect.label === "(Vole PM)" || effect.label === "(Vole PA)") {
+    return `<span class="eff weapon-pa">-${effectValueText(effect)} ${effect.label === "(Vole PM)" ? "PM" : "PA"} (vol)</span>`;
+  }
+  if (effect.label === "(Repousse de case)" || effect.label === "(Attire de case)") {
+    const n = effectValueText(effect);
+    const plural = !(effect.min === 1 && effect.max === 1);
+    const verb = effect.label === "(Repousse de case)" ? "Repousse" : "Attire";
+    return `<span class="eff ${weaponEffectClass(effect.label)}">${verb} de ${n} case${plural ? "s" : ""}</span>`;
+  }
   const negative = effect.operator === "-";
   const isWeapon = isWeaponEffect(effect.label);
   const cls = isWeapon ? weaponEffectClass(effect.label) : (negative ? "neg" : "pos");
@@ -2778,10 +2793,10 @@ const ELEMENT_TO_CHARACTERISTIC = { "Terre": "Force", "Feu": "Intelligence", "Ea
 // use the Retrait PA / Retrait PM icons (as "(Retrait PA)" already did), pushback the Dommages Poussée icon,
 // best-element damage/steal the Puissance icon.
 const WEAPON_LINE_ICON = {
-  "(Vole PM)": "Retrait PM", "(Vole PA)": "Retrait PA", "(Retrait PM)": "Retrait PM", "(Repousse de case)": "Dommages Poussée",
+  "(Vole PM)": "Retrait PM", "(Vole PA)": "Retrait PA", "(Retrait PM)": "Retrait PM", "(Repousse de case)": "Dommages Poussée", "(Attire de case)": "Initiative",
   "(dommages Meilleur élément)": "Puissance", "(vol Meilleur élément)": "Puissance",
 };
-const WEAPON_EFFECT_ID_ICON = { 127: "Retrait PM", 77: "Retrait PM", 84: "Retrait PA", 101: "Retrait PA", 5: "Dommages Poussée", 2822: "Puissance", 2828: "Puissance" };
+const WEAPON_EFFECT_ID_ICON = { 127: "Retrait PM", 77: "Retrait PM", 84: "Retrait PA", 101: "Retrait PA", 5: "Dommages Poussée", 6: "Initiative", 2822: "Puissance", 2828: "Puissance" };
 
 function effectLineIcon(label, effectId) {
   if (effectId !== undefined && WEAPON_EFFECT_ID_ICON[effectId]) return statIcon(WEAPON_EFFECT_ID_ICON[effectId]);
