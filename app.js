@@ -1962,7 +1962,7 @@ function renderSlotEl(uiSlot) {
   el.appendChild(itemIconEl(item, uiSlot.icon, "icon"));
 
   if (item) {
-    el.addEventListener("mouseenter", () => showEquippedTooltip(el, item));
+    el.addEventListener("mouseenter", () => showEquippedTooltip(el, fmItemForDisplay(uiSlot.id, item)));
     el.addEventListener("mouseleave", hideEquippedTooltip);
   }
 
@@ -2072,6 +2072,13 @@ function showEquippedTooltip(anchorEl, item) {
   eff.className = "item-effects";
   eff.innerHTML = effectsGridHtml(item.effects || [], { specialSpellName: item.specialSpellName, specialSpellDescription: item.specialSpellDescription });
   tooltip.appendChild(eff);
+  if (item.fmRarete !== undefined) {
+    const rar = document.createElement("div");
+    rar.className = "item-effects fm-tooltip-rarete";
+    const r = FM_RARETES[item.fmRarete];
+    rar.innerHTML = `Rareté : <span style="color:${r.couleur}">${escapeHtml(r.nom)}</span> · Potentiel utilisé ${fmNum(item.fmSpent)} / ${item.fmMax}`;
+    tooltip.appendChild(rar);
+  }
 
   if (item.weaponRange !== undefined || item.apCost !== undefined) {
     const w = document.createElement("div");
@@ -2505,6 +2512,7 @@ function renderDetail(uiSlotId) {
 
   // A weapon shows its lines as worn (a forgemagie potion turns its Neutral damage into an element).
   const effects = fmItemAsWorn(uiSlotId, item).effects || [];
+  const { applied: fmApplied, extra: fmExtra } = fmRunePlacement(uiSlotId, effects);
   if (effects.length === 0) {
     const none = document.createElement("div");
     none.className = "stat-empty";
@@ -2552,8 +2560,24 @@ function renderDetail(uiSlotId) {
       const fixedIcon = effectLineIcon(effect.label, effect.effectId);
       row.innerHTML = (fixedIcon ? `<span class="stat-icon">${fixedIcon}</span>` : "") + escapeHtml(effectPlainText(effect));
     }
+    // Forgemagie on this line: "+20 (forgemagie)" (or the malus it reduces) next to the roll.
+    const fmPart = fmApplied.get(idx);
+    if (fmPart) {
+      const tag = document.createElement("span");
+      tag.className = "fm-line-bonus";
+      tag.textContent = `${fmPart > 0 ? "+" : "−"}${Math.abs(fmPart)} (forgemagie)`;
+      (row.querySelector(".roll-label") || row).appendChild(tag);
+    }
     effSection.appendChild(row);
   });
+  // Runes of a bonus the item does not have: new lines.
+  for (const extra of fmExtra) {
+    const row = document.createElement("div");
+    row.className = "fixed-effect-row fm-line-new";
+    const icon = effectLineIcon(extra.label, extra.effectId);
+    row.innerHTML = (icon ? `<span class="stat-icon">${icon}</span>` : "") + escapeHtml(`+${extra.value} ${extra.label}`) + ' <span class="fm-line-bonus">(forgemagie)</span>';
+    effSection.appendChild(row);
+  }
   body.appendChild(effSection);
 
   const fmSection = document.createElement("div");
@@ -2874,6 +2898,53 @@ function fmExoConflicts(uiSlotId) {
   return "";
 }
 
+/**
+ * Where each rune of a slot goes on the item's lines (same as the game): onto the line of the same effect, else it
+ * shrinks the matching malus ("- Fuite" for a Fui rune), else a new line. applied: line index -> signed amount on it
+ * (negative = malus reduced); extra: [{ effectId, label, value }] for the new lines.
+ */
+function fmRunePlacement(uiSlotId, effects) {
+  const applied = new Map();
+  const extra = [];
+  const st = fmState(uiSlotId);
+  for (const r of FM_RUNES) {
+    const n = st.runes[r.key] || 0;
+    if (!n) continue;
+    const v = n * r.points;
+    let i = effects.findIndex(e => e.effectId === r.effectId);
+    if (i >= 0) { applied.set(i, (applied.get(i) || 0) + v); continue; }
+    i = effects.findIndex(e => e.operator === "-" && stripSign(e.label) === stripSign(r.label));
+    if (i >= 0) { applied.set(i, (applied.get(i) || 0) - v); continue; }
+    extra.push({ effectId: r.effectId, label: r.label, value: v });
+  }
+  return { applied, extra };
+}
+
+/** The item as shown in its tooltip: potion, runes on their lines (highlighted), rarity and Potentiel. */
+function fmItemForDisplay(uiSlotId, item) {
+  const worn = fmItemAsWorn(uiSlotId, item);
+  if (!worn || !FM_TYPES.has(worn.typeId)) return worn;
+  const st = fmState(uiSlotId);
+  const base = worn.effects || [];
+  const { applied, extra } = fmRunePlacement(uiSlotId, base);
+  const effects = [];
+  base.forEach((e, idx) => {
+    if (!applied.has(idx)) { effects.push(e); return; }
+    const ov = rollOverrides[uiSlotId] && rollOverrides[uiSlotId][idx];
+    const roll = ov !== undefined ? ov : e.max;
+    const amount = applied.get(idx);
+    if (amount > 0) { const v = roll + amount; effects.push({ ...e, min: v, max: v, diceNum: v, diceSide: 0, fm: true }); return; }
+    const left = roll + amount;   // malus reduced by the rune
+    if (left > 0) effects.push({ ...e, min: left, max: left, diceNum: left, diceSide: 0, fm: true });
+    else if (left < 0) {
+      const r = FM_RUNES.find(x => stripSign(x.label) === stripSign(e.label));
+      effects.push({ effectId: r ? r.effectId : e.effectId, label: r ? r.label : stripSign(e.label), operator: "+", min: -left, max: -left, diceNum: -left, diceSide: 0, fm: true });
+    }
+  });
+  for (const x of extra) effects.push({ effectId: x.effectId, label: x.label, operator: "+", min: x.value, max: x.value, diceNum: x.value, diceSide: 0, fm: true });
+  return { ...worn, effects, fmRarete: st.rarete, fmSpent: fmSpent(st), fmMax: fmPotentielMax(worn.level, st.rarete) };
+}
+
 /** The item as worn: a weapon's Neutral damage lines turned into the potion's element (same rounding as the server). */
 function fmItemAsWorn(uiSlotId, item) {
   if (!item) return item;
@@ -3010,7 +3081,8 @@ function effectLineIcon(label, effectId) {
 function effectLineHtml(effect) {
   const icon = effectLineIcon(effect.label, effect.effectId);
   const iconHtml = icon ? `<span class="stat-icon">${icon}</span>` : "";
-  return `<span class="eff-line">${iconHtml}${effectHtml(effect)}</span>`;
+  // A line changed or added by forgemagie (fmItemForDisplay) is highlighted.
+  return `<span class="eff-line${effect.fm ? " eff-fm" : ""}">${iconHtml}${effectHtml(effect)}</span>`;
 }
 
 const SPECIAL_SPELL_STAR_ICON = svg(ICON_SHAPES.star(ICON_YELLOW));
