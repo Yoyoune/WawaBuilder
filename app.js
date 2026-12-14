@@ -395,7 +395,9 @@ function statIcon(label) {
 // of Jondo are not the 2.73 ones - so these keys must stay unique to WawaBuilder.
 const STORAGE_KEY = "wawabuilder-equipped-v1";
 const STORAGE_KEY_CUSTOM = "wawabuilder-customization-v1";
-const BUILD_CATEGORIES = ["20", "40", "60", "80", "100", "120", "140", "160", "180", "199", "200"];
+const BUILD_CATEGORIES = ["30", "60", "90", "120", "150", "180", "199", "200"];
+// Tiers before 2026-12-14 (20, 40, ... 180): a saved build's old tag goes up to the next current tier.
+const OLD_BUILD_CATEGORY = { "20": "30", "40": "60", "80": "90", "100": "120", "140": "150", "160": "180" };
 
 const STORAGE_KEY_BUILDS = "wawabuilder-saved-builds-v1";
 const STORAGE_KEY_HIDDEN = "wawabuilder-hidden-v1";
@@ -888,6 +890,7 @@ function loadSavedBuilds() {
     for (const b of savedBuilds) {
       if (!b.categories) b.categories = b.category ? [b.category] : [];
       delete b.category;
+      b.categories = [...new Set(b.categories.map(c => OLD_BUILD_CATEGORY[c] || c))];
     }
   } catch (e) {
     console.warn("Could not restore saved builds list", e);
