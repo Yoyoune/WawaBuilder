@@ -264,6 +264,20 @@ function itemMatchesCategory(item, category) {
 
 // Dragodinde shares the "familier" paperdoll slot in-game, but has its own item.slot
 // value so it can be filtered separately in the browser (see SLOT_CATEGORY_CHOICES).
+/** Pieces of a set that can be worn together: one per slot, except rings (2) and dofus (6). Two belts + a cape
+ * (Panoplie des Savanastraux) = 2. Bonus tiers above it can never be reached: they are not shown when empty. */
+function maxWearableSetPieces(set) {
+  const bySlot = new Map();
+  for (const id of set.itemIds || []) {
+    const it = ITEMS_BY_ID.get(id);
+    const slot = it ? it.slot : `?${id}`;
+    bySlot.set(slot, (bySlot.get(slot) || 0) + 1);
+  }
+  let n = 0;
+  for (const [slot, c] of bySlot) n += Math.min(c, slot === "anneau" ? 2 : slot === "dofus" ? 6 : 1);
+  return n;
+}
+
 function dataSlotForItem(item) {
   return item.slot === "dragodinde" ? "familier" : item.slot;
 }
@@ -3466,6 +3480,7 @@ function openSetPreview(setId) {
   (set.bonuses || []).forEach((tierEffects, idx) => {
     const count = idx + 1;
     if (count < 2) return; // 1 piece never grants a set bonus
+    if (count > maxWearableSetPieces(set) && !(tierEffects && tierEffects.length)) return; // unreachable (e.g. two belts)
     const tier = document.createElement("div");
     tier.className = "set-tier";
     const title = document.createElement("div");
@@ -4156,6 +4171,7 @@ function renderSetCard(set) {
   (set.bonuses || []).forEach((tierEffects, idx) => {
     const count = idx + 1;
     if (count < 2) return; // 1 piece never grants a set bonus
+    if (count > maxWearableSetPieces(set) && !(tierEffects && tierEffects.length)) return; // unreachable (e.g. two belts)
 
     const tier = document.createElement("div");
     tier.className = "set-tier";
