@@ -2492,7 +2492,7 @@ function renderDetail(uiSlotId) {
 
       const labelSpan = document.createElement("span");
       labelSpan.className = "roll-label";
-      const rollIcon = effectLineIcon(effect.label);
+      const rollIcon = effectLineIcon(effect.label, effect.effectId);
       labelSpan.innerHTML = (rollIcon ? `<span class="stat-icon">${rollIcon}</span>` : "") + escapeHtml(stripSign(effect.label)) + " ";
       const rangeSpan = document.createElement("span");
       rangeSpan.className = "roll-range";
@@ -2518,7 +2518,7 @@ function renderDetail(uiSlotId) {
       row.appendChild(input);
     } else {
       row.className = "fixed-effect-row";
-      const fixedIcon = effectLineIcon(effect.label);
+      const fixedIcon = effectLineIcon(effect.label, effect.effectId);
       row.innerHTML = (fixedIcon ? `<span class="stat-icon">${fixedIcon}</span>` : "") + escapeHtml(effectPlainText(effect));
     }
     effSection.appendChild(row);
@@ -2746,7 +2746,19 @@ function isWeaponBlockEffect(label) {
 // (which keeps its own damage-square icon, see statIcon()).
 const ELEMENT_TO_CHARACTERISTIC = { "Terre": "Force", "Feu": "Intelligence", "Eau": "Chance", "Air": "Agilité" };
 
-function effectLineIcon(label) {
+// Weapon on-hit lines that act like a characteristic get that characteristic's icon (2026-12-14 user requests) :
+// AP/MP steal and the weapon's own "-1 PM" (effect 127, label "- PM" like the -PM malus 169, so told apart by id)
+// use the Retrait PA / Retrait PM icons (as "(Retrait PA)" already did), pushback the Dommages Poussée icon,
+// best-element damage/steal the Puissance icon.
+const WEAPON_LINE_ICON = {
+  "(Vole PM)": "Retrait PM", "(Vole PA)": "Retrait PA", "(Retrait PM)": "Retrait PM", "(Repousse de case)": "Dommages Poussée",
+  "(dommages Meilleur élément)": "Puissance", "(vol Meilleur élément)": "Puissance",
+};
+const WEAPON_EFFECT_ID_ICON = { 127: "Retrait PM", 77: "Retrait PM", 84: "Retrait PA", 101: "Retrait PA", 5: "Dommages Poussée", 2822: "Puissance", 2828: "Puissance" };
+
+function effectLineIcon(label, effectId) {
+  if (effectId !== undefined && WEAPON_EFFECT_ID_ICON[effectId]) return statIcon(WEAPON_EFFECT_ID_ICON[effectId]);
+  if (WEAPON_LINE_ICON[(label || "").trim()]) return statIcon(WEAPON_LINE_ICON[(label || "").trim()]);
   // Raw effect labels carry their own sign ("- Initiative", "- Tacle") - strip it so
   // lookups match the unsigned keys in STAT_ICON_SVG/EMOJI_FALLBACK (e.g. "Initiative").
   label = stripSign(label || "");
@@ -2760,7 +2772,7 @@ function effectLineIcon(label) {
 }
 
 function effectLineHtml(effect) {
-  const icon = effectLineIcon(effect.label);
+  const icon = effectLineIcon(effect.label, effect.effectId);
   const iconHtml = icon ? `<span class="stat-icon">${icon}</span>` : "";
   return `<span class="eff-line">${iconHtml}${effectHtml(effect)}</span>`;
 }
@@ -3194,7 +3206,7 @@ function damageLineHtml(line, key) {
   const isCrit = key.includes("ritical");
   const kind = isCrit ? line.critKind : line.kind;
   const srcEffect = isCrit ? line.critEffect : line.effect;
-  const icon = effectLineIcon(srcEffect.label);
+  const icon = effectLineIcon(srcEffect.label, srcEffect.effectId);
   const v = line[key];
   // Always render the label span (even empty) so it reserves a fixed column width -
   // the icon/value must line up whether or not this particular line says "Vol".
