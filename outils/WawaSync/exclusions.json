@@ -1085,6 +1085,56 @@
       "id": 9035,
       "nom": "Panoplie Bufflamboyante",
       "raison": "retirée du builder seulement, à la demande (message du 2026-12-14 : « Retire Panoplie Bufflamboyante du builder ») : reste en jeu"
+    },
+    {
+      "id": 356,
+      "nom": "Panoplie de Vortex",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-14, 7e série : « Retire Panoplie de Vortex du builder ») : reste en jeu"
+    },
+    {
+      "id": 404,
+      "nom": "Panoplie du Chalœil",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-14, 7e série : « Retire Panoplie du Chalœil du builder ») : reste en jeu"
+    },
+    {
+      "id": 449,
+      "nom": "Panoplie de l'Œil Putride",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-14, 7e série : « Retire Panoplie de l'Œil Putride du builder ») : reste en jeu"
+    },
+    {
+      "id": 459,
+      "nom": "Panoplie Martegel",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-14, 7e série : « Retire Panoplie Martegel du builder ») : reste en jeu"
+    },
+    {
+      "id": 495,
+      "nom": "Panoplie Possédée",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-14, 7e série : « Retire Panoplie Possédée du builder ») : reste en jeu"
+    },
+    {
+      "id": 951,
+      "nom": "Panoplie Noyée",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-14, 7e série : « Retire Panoplie Noyée du builder ») : reste en jeu"
+    },
+    {
+      "id": 1015,
+      "nom": "Panoplie Rhoarim",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-14, 7e série : « Retire Panoplie Rhoarim du builder ») : reste en jeu"
+    },
+    {
+      "id": 9047,
+      "nom": "Panoplie des Férociraptors",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-14, 7e série : « retire aussi du builder les panoplies Panoplie des Férociraptors Panoplie des Primassifs ») : reste en jeu"
+    },
+    {
+      "id": 9046,
+      "nom": "Panoplie des Primassifs",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-14, 7e série : « retire aussi du builder les panoplies Panoplie des Férociraptors Panoplie des Primassifs ») : reste en jeu"
+    },
+    {
+      "id": 9041,
+      "nom": "Panoplie des Phytomorphes",
+      "raison": "retirée du builder seulement, à la demande (message du 2026-12-14, 7e série : « et aussi retire du builder Panoplie des Phytomorphes ») : reste en jeu"
     }
   ],
   "objets": [
