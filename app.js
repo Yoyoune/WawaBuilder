@@ -266,6 +266,11 @@ function itemMatchesCategory(item, category) {
 // value so it can be filtered separately in the browser (see SLOT_CATEGORY_CHOICES).
 /** Pieces of a set that can be worn together: one per slot, except rings (2) and dofus (6). Two belts + a cape
  * (Panoplie des Savanastraux) = 2. Bonus tiers above it can never be reached: they are not shown when empty. */
+/** Tie-break of the level sorts: same level -> alphabetical (French collation), not the id order. */
+function byName(a, b) {
+  return (a.name || "").localeCompare(b.name || "", "fr", { sensitivity: "base" });
+}
+
 function maxWearableSetPieces(set) {
   const bySlot = new Map();
   for (const id of set.itemIds || []) {
@@ -2260,8 +2265,8 @@ function renderItemList() {
   if (itemNoPanoFilterActive) list = list.filter(i => !i.itemSetId || i.itemSetId <= 0);
   if (itemWithPanoFilterActive) list = list.filter(i => i.itemSetId && i.itemSetId > 0);
 
-  if (sort === "level-asc") list.sort((a, b) => a.level - b.level);
-  else if (sort === "level-desc") list.sort((a, b) => b.level - a.level);
+  if (sort === "level-asc") list.sort((a, b) => a.level - b.level || byName(a, b));
+  else if (sort === "level-desc") list.sort((a, b) => b.level - a.level || byName(a, b));
   else list.sort((a, b) => a.name.localeCompare(b.name));
 
   listEl.innerHTML = "";
@@ -3963,8 +3968,8 @@ function buildSetFilterPanel(title, candidateSets) {
         })
       ));
     }
-    if (sort === "level-asc") sets.sort((a, b) => SET_MAX_LEVEL.get(a.id) - SET_MAX_LEVEL.get(b.id));
-    else if (sort === "level-desc") sets.sort((a, b) => SET_MAX_LEVEL.get(b.id) - SET_MAX_LEVEL.get(a.id));
+    if (sort === "level-asc") sets.sort((a, b) => SET_MAX_LEVEL.get(a.id) - SET_MAX_LEVEL.get(b.id) || byName(a, b));
+    else if (sort === "level-desc") sets.sort((a, b) => SET_MAX_LEVEL.get(b.id) - SET_MAX_LEVEL.get(a.id) || byName(a, b));
     else sets.sort((a, b) => a.name.localeCompare(b.name));
 
     listEl.innerHTML = "";
@@ -4018,8 +4023,8 @@ function renderSetsList() {
   }
   sets = sets.filter(setMatchesSlotTypeFilters);
   sets = sets.filter(setMatchesSlotTypeExcludeFilters);
-  if (sort === "level-asc") sets.sort((a, b) => SET_MAX_LEVEL.get(a.id) - SET_MAX_LEVEL.get(b.id));
-  else if (sort === "level-desc") sets.sort((a, b) => SET_MAX_LEVEL.get(b.id) - SET_MAX_LEVEL.get(a.id));
+  if (sort === "level-asc") sets.sort((a, b) => SET_MAX_LEVEL.get(a.id) - SET_MAX_LEVEL.get(b.id) || byName(a, b));
+  else if (sort === "level-desc") sets.sort((a, b) => SET_MAX_LEVEL.get(b.id) - SET_MAX_LEVEL.get(a.id) || byName(a, b));
   else sets.sort((a, b) => a.name.localeCompare(b.name));
 
   listEl.innerHTML = "";
@@ -5051,8 +5056,8 @@ function renderPaPmList() {
   if (paPmActiveSlotFilters.size > 0) items = items.filter(i => paPmActiveSlotFilters.has(i.slot));
   items = items.filter(itemMatchesPaPmStatFilters);
 
-  if (sort === "level-asc") items.sort((a, b) => a.level - b.level);
-  else if (sort === "level-desc") items.sort((a, b) => b.level - a.level);
+  if (sort === "level-asc") items.sort((a, b) => a.level - b.level || byName(a, b));
+  else if (sort === "level-desc") items.sort((a, b) => b.level - a.level || byName(a, b));
   else items.sort((a, b) => a.name.localeCompare(b.name));
 
   const body = document.getElementById("paPmListModalBody");
@@ -5210,8 +5215,8 @@ function renderAllEquipList() {
   if (allEquipActiveSlotFilters.size > 0) items = items.filter(i => allEquipActiveSlotFilters.has(i.slot));
   items = items.filter(itemMatchesAllEquipStatFilters);
 
-  if (sort === "level-asc") items.sort((a, b) => a.level - b.level);
-  else if (sort === "level-desc") items.sort((a, b) => b.level - a.level);
+  if (sort === "level-asc") items.sort((a, b) => a.level - b.level || byName(a, b));
+  else if (sort === "level-desc") items.sort((a, b) => b.level - a.level || byName(a, b));
   else items.sort((a, b) => a.name.localeCompare(b.name));
 
   const body = document.getElementById("allEquipModalBody");
