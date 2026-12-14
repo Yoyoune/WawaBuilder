@@ -194,7 +194,7 @@ refait que les pages déjà présentes et les `nouveaux`.
 
 ## Encore propre au 2.73 (à adapter plus tard si besoin)
 
-Formules de stats de base, coût des points de caractéristiques, runes Stasis et forgemagie, emplacements
+Formules de stats de base, coût des points de caractéristiques, emplacements
 « Rune légendaire » et « Artéfact » (vides avec Jondo), pages du wiki autres que les donjons (et les succès des
 donjons).
 
@@ -207,3 +207,12 @@ colonne des statistiques du builder (les builds et liens enregistrés avec leurs
 `prestige` se chargent toujours, ces champs sont ignorés) ; les onglets « Boss Ultime » (avec ses compagnons :
 `data\companions.json`, `icons\companions\`), « Relique de donjon » et « Prestige » du wiki ; la colonne Stasis
 des pages de donjons. L'onglet « Stasis » du wiki reste pour le moment.
+
+## Forgemagie (depuis le 2026-12-15)
+
+Le panneau d'un objet suit la refonte du jeu (Jondo, `Nos ajouts\donnees\forgemagie.json`) : Rareté (Potentiel max
+par niveau, le builder suppose l'objet rempli par sacrifices), runes à 100 % (coût = gain × poids, maximum par
+objet), Ga Pa / Ga Pme seules sur l'objet, pas d'exo PA / PM / PO / Invocation sur un objet qui a déjà ce bonus ou son
+malus ni deux exos du même type portés, orbe (retire les runes), potions d'élément sur les armes (lignes Neutre
+converties, aussi dans « Dégâts arme »). Tables `FM_*` d'`app.js` : les garder égales à `forgemagie.json`.
+La forgemagie enregistrée avant (effets 2.73, runes Stasis) reste listée pour être retirée, mais ne compte plus.

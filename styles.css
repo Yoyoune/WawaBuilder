@@ -1972,3 +1972,24 @@ body.mobile-mode .equipped-tooltip { max-width: 90vw; }
 .bellaura-side-title { font-size: 14px; font-weight: 700; margin-bottom: 6px; padding-bottom: 4px; border-bottom: 1px solid var(--border); }
 .bellaura-side-ally { color: var(--positive); }
 .bellaura-side-enemy { color: #e5484d; }
+
+/* Forgemagie (refonte du 2026-12-14) : rareté, Potentiel, runes */
+.fm-row-old span { color: var(--text-dim); font-style: italic; }
+.fm-potentiel { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 8px; font-size: 13px; margin: 4px 0 10px; }
+.fm-potentiel b { color: var(--accent); }
+.fm-potentiel .fm-bar { flex-basis: 100%; height: 6px; border-radius: 3px; background: var(--panel-alt); border: 1px solid var(--border); overflow: hidden; }
+.fm-potentiel .fm-bar > div { height: 100%; background: #3FD15A; }
+.fm-potentiel.fm-over .fm-bar > div { background: var(--negative); }
+.fm-warn { color: var(--negative); font-size: 12px; margin: 4px 0 8px; }
+.fm-runes { display: flex; flex-direction: column; gap: 2px; margin: 6px 0 10px; }
+.fm-rune-line { display: grid; grid-template-columns: 92px 1fr 44px 96px; align-items: center; gap: 6px; font-size: 12.5px; padding: 3px 6px; border-radius: 4px; }
+.fm-rune-line:nth-child(even) { background: rgba(255, 255, 255, 0.03); }
+.fm-rune-head { color: var(--accent); font-weight: 600; background: none !important; }
+.fm-rune-used { background: rgba(63, 209, 90, 0.10) !important; }
+.fm-rune-name { font-weight: 600; }
+.fm-count { display: flex; align-items: center; justify-content: flex-end; gap: 4px; }
+.fm-count span { min-width: 34px; text-align: center; }
+.fm-count button, .fm-orbe { background: var(--panel-alt); border: 1px solid var(--border); color: var(--text); border-radius: 4px; cursor: pointer; }
+.fm-count button { width: 22px; height: 22px; padding: 0; font-size: 14px; line-height: 1; }
+.fm-count button:disabled, .fm-orbe:disabled { opacity: 0.35; cursor: default; }
+.fm-orbe { padding: 6px 10px; font-size: 12.5px; margin-bottom: 6px; }

@@ -2503,7 +2503,8 @@ function renderDetail(uiSlotId) {
   effSection.className = "detail-section";
   effSection.innerHTML = "<h3>Effets de l'objet (jet)</h3>";
 
-  const effects = item.effects || [];
+  // A weapon shows its lines as worn (a forgemagie potion turns its Neutral damage into an element).
+  const effects = fmItemAsWorn(uiSlotId, item).effects || [];
   if (effects.length === 0) {
     const none = document.createElement("div");
     none.className = "stat-empty";
@@ -2559,16 +2560,16 @@ function renderDetail(uiSlotId) {
   fmSection.className = "detail-section";
   fmSection.innerHTML = "<h3>Forgemagie</h3>";
 
+  // Entries saved before the forgemagie redesign (2.73 manual effects, Stasis runes): shown so they can be removed,
+  // and no longer counted (computeItemStats) - they do not exist in game any more.
   const fmList = document.createElement("div");
   fmList.className = "fm-list";
   (forgemagie[uiSlotId] || []).forEach((fm, idx) => {
-    // Rune effects are shown/edited by their dropdown line below, not as a list row.
-    if (fm.rune) return;
+    if (isFmEntry(fm)) return;
     const row = document.createElement("div");
-    row.className = "fm-row";
+    row.className = "fm-row fm-row-old";
     const span = document.createElement("span");
-    const fmIcon = effectLineIcon(fm.label);
-    span.innerHTML = (fmIcon ? `<span class="stat-icon">${fmIcon}</span>` : "") + escapeHtml(`${fm.value >= 0 ? "+" : ""}${fm.value} ${fm.label}`);
+    span.textContent = `${fm.value >= 0 ? "+" : ""}${fm.value} ${fm.label} (ancienne forgemagie, non comptée)`;
     row.appendChild(span);
     const rm = document.createElement("button");
     rm.textContent = "×";
@@ -2585,117 +2586,307 @@ function renderDetail(uiSlotId) {
   });
   if (fmList.children.length) fmSection.appendChild(fmList);
 
-  const maxTier = maxStasisTierForItem(item);
-  const tierHint = document.createElement("div");
-  tierHint.className = "stat-empty";
-  const tierMin = STASIS_RUNE_LEVELS[maxTier];
-  const tierMax = STASIS_RUNE_LEVELS[maxTier + 1] ? STASIS_RUNE_LEVELS[maxTier + 1] - 1 : null;
-  tierHint.textContent = `Runes Stasis : palier maximal applicable = rune niveau ${tierMin} (paliers ${tierMin}${tierMax ? "-" + tierMax : "+"}, objet niveau ${item.level}).`;
-  fmSection.appendChild(tierHint);
+  if (!FM_TYPES.has(item.typeId)) {
+    const no = document.createElement("div");
+    no.className = "stat-empty";
+    no.textContent = "Cet objet ne se forgemage pas : seuls les coiffes, capes, amulettes, anneaux, ceintures, bottes, boucliers et armes ont une Rareté et un Potentiel.";
+    fmSection.appendChild(no);
+    body.appendChild(fmSection);
+    return;
+  }
 
-  // One line per rune family: an item can carry at most one Stasisun and one Stasisdeux
-  // effect (the server refuses a second one with the same marker).
-  for (const rune of STASIS_RUNES) {
-    const row = document.createElement("div");
-    row.className = "fm-rune-row";
-    const title = document.createElement("span");
-    title.className = "fm-rune-title";
-    title.textContent = rune.title;
-    row.appendChild(title);
+  const state = fmState(uiSlotId);
+  const commit = () => {
+    fmSave(uiSlotId, state);
+    saveCustomization();
+    renderDetail(uiSlotId);
+    renderPaperdoll();
+    renderStats();
+  };
 
-    const select = document.createElement("select");
+  // Rarity: sets the Potentiel maximum (the builder assumes the item was filled to it by sacrifices).
+  const rarRow = document.createElement("div");
+  rarRow.className = "fm-rune-row";
+  const rarTitle = document.createElement("span");
+  rarTitle.className = "fm-rune-title";
+  rarTitle.textContent = "Rareté";
+  rarRow.appendChild(rarTitle);
+  const rarSelect = document.createElement("select");
+  FM_RARETES.forEach((r, i) => {
+    const o = document.createElement("option");
+    o.value = String(i);
+    o.textContent = `${r.nom} (Potentiel max ${fmPotentielMax(item.level, i)})`;
+    rarSelect.appendChild(o);
+  });
+  rarSelect.value = String(state.rarete);
+  rarSelect.style.color = FM_RARETES[state.rarete].couleur;
+  rarSelect.addEventListener("change", () => { state.rarete = parseInt(rarSelect.value, 10) || 0; commit(); });
+  rarRow.appendChild(rarSelect);
+  fmSection.appendChild(rarRow);
+
+  const max = fmPotentielMax(item.level, state.rarete);
+  const spent = fmSpent(state);
+  const pot = document.createElement("div");
+  pot.className = "fm-potentiel" + (spent > max ? " fm-over" : "");
+  pot.innerHTML = `<span>Potentiel utilisé : <b>${fmNum(spent)}</b> / ${max}</span><span>reste ${fmNum(Math.max(0, max - spent))}</span>`;
+  const bar = document.createElement("div");
+  bar.className = "fm-bar";
+  const fill = document.createElement("div");
+  fill.style.width = `${Math.min(100, max ? (spent / max) * 100 : 0)}%`;
+  bar.appendChild(fill);
+  pot.appendChild(bar);
+  fmSection.appendChild(pot);
+  if (spent > max) {
+    const warn = document.createElement("div");
+    warn.className = "fm-warn";
+    warn.textContent = "Plus de Potentiel dépensé que le maximum de l'objet : impossible en jeu.";
+    fmSection.appendChild(warn);
+  }
+
+  // Weapons: element-change potion (no Potentiel cost, allowed with an exo PA / PM).
+  if (FM_WEAPON_TYPES.has(item.typeId)) {
+    const potRow = document.createElement("div");
+    potRow.className = "fm-rune-row";
+    const potTitle = document.createElement("span");
+    potTitle.className = "fm-rune-title";
+    potTitle.textContent = "Potion";
+    potRow.appendChild(potTitle);
+    const potSelect = document.createElement("select");
+    const hasNeutral = (item.effects || []).some(e => e.effectId === 100);
     const none = document.createElement("option");
     none.value = "";
-    none.textContent = "— Aucun effet —";
-    select.appendChild(none);
-    const current = (forgemagie[uiSlotId] || []).find(fm => fm.rune === rune.key);
-    let currentListed = false;
-    for (const [label, values] of rune.groups) {
-      const value = values[maxTier];
-      const group = document.createElement("optgroup");
-      group.label = label;
-      const opt = document.createElement("option");
-      opt.value = `${label}|${value}`;
-      opt.textContent = `+${value} ${label}`;
-      group.appendChild(opt);
-      select.appendChild(group);
-      if (current && current.label === label && current.value === value) currentListed = true;
+    none.textContent = hasNeutral ? "— Aucune (dommages Neutre) —" : "— Aucune (pas de dommages Neutre) —";
+    potSelect.appendChild(none);
+    if (hasNeutral) {
+      FM_POTIONS.forEach((p, i) => {
+        const o = document.createElement("option");
+        o.value = String(i);
+        o.textContent = `${p.nom} : Neutre → ${p.element} (${p.pourcent} %)`;
+        potSelect.appendChild(o);
+      });
     }
-    // A value saved earlier (another tier, or an item level that no longer allows it) stays visible
-    // so it can still be seen and removed.
-    if (current && !currentListed) {
-      const group = document.createElement("optgroup");
-      group.label = "Palier non applicable";
-      const opt = document.createElement("option");
-      opt.value = `${current.label}|${current.value}`;
-      opt.textContent = `+${current.value} ${current.label}`;
-      group.appendChild(opt);
-      select.appendChild(group);
-    }
-    if (current) select.value = `${current.label}|${current.value}`;
+    potSelect.value = state.potion == null ? "" : String(state.potion);
+    potSelect.disabled = !hasNeutral;
+    potSelect.addEventListener("change", () => { state.potion = potSelect.value === "" ? null : parseInt(potSelect.value, 10); commit(); });
+    potRow.appendChild(potSelect);
+    fmSection.appendChild(potRow);
+  }
 
-    select.addEventListener("change", () => {
-      const kept = (forgemagie[uiSlotId] || []).filter(fm => fm.rune !== rune.key);
-      if (select.value) {
-        const sep = select.value.lastIndexOf("|");
-        kept.push({ label: select.value.slice(0, sep), value: parseInt(select.value.slice(sep + 1), 10), rune: rune.key });
-      }
-      forgemagie[uiSlotId] = kept;
-      saveCustomization();
-      renderDetail(uiSlotId);
-      renderPaperdoll();
-      renderStats();
-    });
-    row.appendChild(select);
-    fmSection.appendChild(row);
+  // Runes: always succeed; cost = gain × weight; max per item; PA / PM / PO / Invocation rules.
+  const table = document.createElement("div");
+  table.className = "fm-runes";
+  const head = document.createElement("div");
+  head.className = "fm-rune-line fm-rune-head";
+  head.innerHTML = "<span>Rune</span><span>Gain</span><span>Coût</span><span>Nombre</span>";
+  table.appendChild(head);
+  for (const rune of FM_RUNES) {
+    const n = state.runes[rune.key] || 0;
+    const line = document.createElement("div");
+    line.className = "fm-rune-line" + (n > 0 ? " fm-rune-used" : "");
+    const why = fmRefus(uiSlotId, item, state, rune);
+    const icon = effectLineIcon(rune.label, rune.effectId);
+    line.innerHTML = `<span class="fm-rune-name">${escapeHtml(rune.nom)}</span>`
+      + `<span>${icon ? `<span class="stat-icon">${icon}</span>` : ""}+${rune.points} ${escapeHtml(rune.label)}</span>`
+      + `<span>${fmNum(rune.points * rune.poids)}</span>`;
+    const ctl = document.createElement("span");
+    ctl.className = "fm-count";
+    const minus = document.createElement("button");
+    minus.textContent = "−";
+    minus.disabled = n <= 0;
+    minus.addEventListener("click", () => { state.runes[rune.key] = n - 1; commit(); });
+    const val = document.createElement("span");
+    val.textContent = `${n} / ${rune.max}`;
+    const plus = document.createElement("button");
+    plus.textContent = "+";
+    plus.disabled = !!why;
+    if (why) plus.title = why;
+    plus.addEventListener("click", () => { state.runes[rune.key] = n + 1; commit(); });
+    ctl.append(minus, val, plus);
+    line.appendChild(ctl);
+    table.appendChild(line);
+  }
+  fmSection.appendChild(table);
+
+  const orbe = document.createElement("button");
+  orbe.className = "fm-orbe";
+  orbe.textContent = "Orbe régénérant magistral : retirer toutes les runes";
+  orbe.disabled = Object.values(state.runes).every(v => !v);
+  orbe.addEventListener("click", () => { state.runes = {}; commit(); });
+  fmSection.appendChild(orbe);
+
+  const exoWarn = fmExoConflicts(uiSlotId);
+  if (exoWarn) {
+    const w = document.createElement("div");
+    w.className = "fm-warn";
+    w.textContent = exoWarn;
+    fmSection.appendChild(w);
   }
   body.appendChild(fmSection);
 }
 
-// A Stasis rune of level N can only be applied to an item of level >= N. The 5 rune tiers start at
-// item levels 1/41/81/121/161 (value index = tier). The editor therefore offers, per stat, only the
-// highest tier whose rune level does not exceed the item's level (item 140 -> tier 121).
-const STASIS_RUNE_LEVELS = [1, 41, 81, 121, 161];
-const STASIS_COMMON_EFFECTS = [
-  ["Vitalité", [20, 40, 60, 80, 100]],
-  ["Force", [4, 8, 12, 16, 20]],
-  ["Chance", [4, 8, 12, 16, 20]],
-  ["Intelligence", [4, 8, 12, 16, 20]],
-  ["Agilité", [4, 8, 12, 16, 20]],
-  ["Puissance", [4, 6, 8, 10, 12]],
-  ["Dommages Neutre", [2, 3, 4, 5, 6]],
-  ["Dommages Terre", [2, 3, 4, 5, 6]],
-  ["Dommages Eau", [2, 3, 4, 5, 6]],
-  ["Dommages Feu", [2, 3, 4, 5, 6]],
-  ["Dommages Air", [2, 3, 4, 5, 6]],
-  ["Dommages Critiques", [4, 5, 6, 7, 8]],
-  ["Dommages Poussée", [4, 5, 6, 7, 8]],
+// ---------- Forgemagie (redesign of 2026-12-14, Jondo: Nos ajouts\donnees\forgemagie.json) ----------
+// Items drop at their perfect roll with a rarity; runes always succeed and spend the item's Potentiel
+// (gain × weight), each rune has a maximum per item. Keep these tables equal to the game's.
+const FM_TYPES = new Set([1, 9, 10, 11, 16, 17, 82, 2, 3, 4, 5, 6, 7, 8, 19, 21, 22, 114, 271]);
+const FM_WEAPON_TYPES = new Set([2, 3, 4, 5, 6, 7, 8, 19, 21, 22, 114, 271]);
+const FM_RARETES = [
+  { nom: "Classique", couleur: "#4DA3FF" },
+  { nom: "Mythique", couleur: "#3FD15A" },
+  { nom: "Légendaire", couleur: "#FF9A1F" },
 ];
-const STASISUN_ONLY_EFFECTS = [
-  ["Soins", [2, 4, 6, 8, 10]],
-  ["PA", [1, 1, 1, 1, 1]],
-  ["Portée", [1, 1, 1, 1, 1]],
-  ["Invocations", [1, 1, 1, 1, 1]],
-  ["% Critique", [2, 2, 2, 2, 2]],
-  ["Initiative", [40, 80, 120, 160, 200]],
-  ["% Résistance Neutre", [2, 2, 2, 3, 3]],
-  ["% Résistance Terre", [2, 2, 2, 3, 3]],
-  ["% Résistance Eau", [2, 2, 2, 3, 3]],
-  ["% Résistance Feu", [2, 2, 2, 3, 3]],
-  ["% Résistance Air", [2, 2, 2, 3, 3]],
+/** [highest item level of the band, [classique, mythique, légendaire]] */
+const FM_POTENTIEL = [[60, [5, 10, 15]], [150, [10, 15, 20]], [Infinity, [20, 25, 30]]];
+const FM_RUNES = [
+  ["vi", "Vi", 125, "Vitalité", 25, 0.2, 4],
+  ["fo", "Fo", 118, "Force", 5, 1, 4],
+  ["ine", "Ine", 126, "Intelligence", 5, 1, 4],
+  ["age", "Age", 119, "Agilité", 5, 1, 4],
+  ["cha", "Cha", 123, "Chance", 5, 1, 4],
+  ["sa", "Sa", 124, "Sagesse", 5, 1, 4],
+  ["pui", "Pui", 138, "Puissance", 4, 1.25, 4],
+  ["piper", "Pi Per", 226, "Puissance (pièges)", 5, 1, 3],
+  ["ini", "Ini", 174, "Initiative", 50, 0.1, 4],
+  ["prospe", "Prospe", 176, "Prospection", 2, 2.5, 4],
+  ["so", "So", 178, "Soin", 2, 5, 3],
+  ["do", "Do", 112, "Dommage", 1, 10, 3],
+  ["doneutre", "Do Neutre", 430, "Dommage Neutre", 1, 5, 4],
+  ["doterre", "Do Terre", 422, "Dommage Terre", 1, 5, 4],
+  ["dofeu", "Do Feu", 424, "Dommage Feu", 1, 5, 4],
+  ["doair", "Do Air", 428, "Dommage Air", 1, 5, 4],
+  ["doeau", "Do Eau", 426, "Dommage Eau", 1, 5, 4],
+  ["docri", "Do Cri", 418, "Dommage Critiques", 1, 5, 4],
+  ["dopou", "Do Pou", 414, "Dommage Poussée", 2, 2.5, 4],
+  ["pi", "Pi", 225, "Dommage Pièges", 2, 2.5, 4],
+  ["cri", "Cri", 115, "% Critique", 1, 10, 2],
+  ["reneutre", "Ré Neutre", 244, "Résistance Neutre", 5, 1, 4],
+  ["reterre", "Ré Terre", 240, "Résistance Terre", 5, 1, 4],
+  ["refeu", "Ré Feu", 243, "Résistance Feu", 5, 1, 4],
+  ["reair", "Ré Air", 242, "Résistance Air", 5, 1, 4],
+  ["reeau", "Ré Eau", 241, "Résistance Eau", 5, 1, 4],
+  ["repneutre", "Re Per Neutre", 214, "% Résistance Neutre", 1, 5, 3],
+  ["repterre", "Re Per Terre", 210, "% Résistance Terre", 1, 5, 3],
+  ["repfeu", "Re Per Feu", 213, "% Résistance Feu", 1, 5, 3],
+  ["repair", "Re Per Air", 212, "% Résistance Air", 1, 5, 3],
+  ["repeau", "Re Per Eau", 211, "% Résistance Eau", 1, 5, 3],
+  ["repou", "Ré Pou", 416, "Résistance Poussée", 5, 1, 4],
+  ["recri", "Ré Cri", 420, "Résistance Critiques", 5, 1, 4],
+  ["retpa", "Ret PA", 410, "Retrait PA", 1, 5, 3],
+  ["retpm", "Ret Pme", 412, "Retrait PM", 1, 5, 3],
+  ["repa", "Ré PA", 160, "Esquive PA", 1, 5, 3],
+  ["repm", "Ré Pme", 161, "Esquive PM", 1, 5, 3],
+  ["tac", "Tac", 753, "Tacle", 1, 5, 4],
+  ["fui", "Fui", 752, "Fuite", 1, 5, 4],
+  ["gapa", "Ga Pa", 111, "PA", 1, 10, 1],
+  ["gapm", "Ga Pme", 128, "PM", 1, 10, 1],
+  ["po", "PO", 117, "Portée", 1, 10, 1],
+  ["invo", "Invo", 182, "Invocation", 1, 10, 1],
+].map(([key, nom, effectId, label, points, poids, max]) => ({ key, nom, effectId, label, points, poids, max }));
+const FM_RUNES_BY_KEY = new Map(FM_RUNES.map(r => [r.key, r]));
+/** Exo runes: never on an item that already has the bonus or its malus; one exo of each kind worn. */
+const FM_EXO = { 111: { nom: "PA", ids: [111, 168] }, 128: { nom: "PM", ids: [128, 169] }, 117: { nom: "PO", ids: [117, 116] }, 182: { nom: "Invocation", ids: [182, 2990] } };
+/** Ga Pa / Ga Pme: the only rune of the item, none before or after. */
+const FM_ALONE = new Set(["gapa", "gapm"]);
+const FM_POTIONS = [
+  { nom: "Potion d'étincelle", element: "Feu", pourcent: 50 },
+  { nom: "Potion de bruine", element: "Eau", pourcent: 50 },
+  { nom: "Potion de courant d'air", element: "Air", pourcent: 50 },
+  { nom: "Potion de secousse", element: "Terre", pourcent: 50 },
+  { nom: "Potion d'incendie", element: "Feu", pourcent: 100 },
+  { nom: "Potion de tsunami", element: "Eau", pourcent: 100 },
+  { nom: "Potion d'ouragan", element: "Air", pourcent: 100 },
+  { nom: "Potion de séisme", element: "Terre", pourcent: 100 },
 ];
+const FM_ELEMENT_EFFECT = { Eau: 96, Terre: 97, Air: 98, Feu: 99 };
 
-/** Index of the highest rune tier applicable to an item of this level (always >= 0: tier 1 starts at level 1). */
-function maxStasisTierForItem(item) {
-  const level = item && Number.isFinite(item.level) ? item.level : 1;
-  let tier = 0;
-  STASIS_RUNE_LEVELS.forEach((minLevel, i) => { if (minLevel <= level) tier = i; });
-  return tier;
+/** An entry of the new forgemagie (rune count, rarity, potion), as opposed to a pre-redesign one. */
+function isFmEntry(fm) { return !!(fm && (fm.fmRune || fm.fmRarete !== undefined || fm.fmPotion !== undefined)); }
+
+function fmPotentielMax(level, rarete) {
+  const band = FM_POTENTIEL.find(([upTo]) => (level || 1) <= upTo);
+  return band[1][rarete] || 0;
 }
-const STASIS_RUNES = [
-  { key: "stasisun", title: "Rune Stasisun", groups: [...STASIS_COMMON_EFFECTS, ...STASISUN_ONLY_EFFECTS] },
-  { key: "stasisdeux", title: "Rune Stasisdeux", groups: STASIS_COMMON_EFFECTS },
-];
+
+/** { rarete, potion, runes: {key: count} } of a slot, read from forgemagie[uiSlotId]. */
+function fmState(uiSlotId) {
+  const state = { rarete: 0, potion: null, runes: {} };
+  for (const fm of forgemagie[uiSlotId] || []) {
+    if (fm.fmRarete !== undefined) state.rarete = fm.fmRarete;
+    else if (fm.fmPotion !== undefined) state.potion = fm.fmPotion;
+    else if (fm.fmRune && FM_RUNES_BY_KEY.has(fm.fmRune)) state.runes[fm.fmRune] = fm.count || 0;
+  }
+  return state;
+}
+
+/** Writes a slot's state back: rune entries carry label/value so computeItemStats adds them like any line. */
+function fmSave(uiSlotId, state) {
+  const kept = (forgemagie[uiSlotId] || []).filter(fm => !isFmEntry(fm));
+  if (state.rarete) kept.push({ fmRarete: state.rarete });
+  if (state.potion != null) kept.push({ fmPotion: state.potion });
+  for (const rune of FM_RUNES) {
+    const n = state.runes[rune.key] || 0;
+    if (n > 0) kept.push({ fmRune: rune.key, count: n, label: rune.label, value: n * rune.points });
+  }
+  if (kept.length) forgemagie[uiSlotId] = kept;
+  else delete forgemagie[uiSlotId];
+}
+
+function fmSpent(state) {
+  let s = 0;
+  for (const [key, n] of Object.entries(state.runes)) { const r = FM_RUNES_BY_KEY.get(key); if (r) s += r.points * r.poids * n; }
+  return Math.round(s * 100) / 100;
+}
+
+function fmNum(v) { return String(Math.round(v * 100) / 100).replace(".", ","); }
+
+/** Exo kinds (effect id 111/128/117/182) given by the runes of another worn slot. */
+function fmExoKindsOf(uiSlotId) {
+  const st = fmState(uiSlotId);
+  return FM_RUNES.filter(r => FM_EXO[r.effectId] && st.runes[r.key] > 0).map(r => r.effectId);
+}
+
+/** Why one more of this rune is refused (same rules as the game), or "" when it can be added. */
+function fmRefus(uiSlotId, item, state, rune) {
+  const n = state.runes[rune.key] || 0;
+  if (n >= rune.max) return `Maximum de ${rune.max} rune(s) ${rune.nom} sur un objet.`;
+  const used = Object.entries(state.runes).filter(([, v]) => v > 0).map(([k]) => k);
+  const alone = used.find(k => FM_ALONE.has(k));
+  if (alone) return `${FM_RUNES_BY_KEY.get(alone).nom} doit rester la seule rune de l'objet.`;
+  if (FM_ALONE.has(rune.key) && used.length) return `${rune.nom} doit être la seule rune de l'objet : retirez les autres (Orbe).`;
+  const exo = FM_EXO[rune.effectId];
+  if (exo && (item.effects || []).some(e => exo.ids.includes(e.effectId))) return `L'objet a déjà un bonus ou un malus ${exo.nom} : pas de rune ${rune.nom}.`;
+  if (exo) {
+    const other = Object.keys(equipped).find(s => s !== uiSlotId && equipped[s] && fmExoKindsOf(s).includes(rune.effectId));
+    if (other) return `Un autre objet porté a déjà un exo ${exo.nom} (${equipped[other].name}) : un seul à la fois.`;
+  }
+  const cost = rune.points * rune.poids;
+  const max = fmPotentielMax(item.level, state.rarete);
+  if (fmSpent(state) + cost > max + 1e-9) return `Potentiel insuffisant (coût ${fmNum(cost)}, reste ${fmNum(Math.max(0, max - fmSpent(state)))}).`;
+  return "";
+}
+
+/** Text when two worn items carry the same exo (possible with builds saved before the rules). */
+function fmExoConflicts(uiSlotId) {
+  const mine = fmExoKindsOf(uiSlotId);
+  for (const k of mine) {
+    const other = Object.keys(equipped).find(s => s !== uiSlotId && equipped[s] && fmExoKindsOf(s).includes(k));
+    if (other) return `Deux objets portés avec un exo ${FM_EXO[k].nom} (${equipped[other].name}) : le jeu refuse d'équiper le second.`;
+  }
+  return "";
+}
+
+/** The item as worn: a weapon's Neutral damage lines turned into the potion's element (same rounding as the server). */
+function fmItemAsWorn(uiSlotId, item) {
+  if (!item) return item;
+  const state = fmState(uiSlotId);
+  if (state.potion == null || !FM_WEAPON_TYPES.has(item.typeId)) return item;
+  const p = FM_POTIONS[state.potion];
+  const part = v => (v <= 0 ? 0 : Math.max(1, Math.round(v * p.pourcent / 100)));
+  const effects = (item.effects || []).map(e => e.effectId !== 100 ? e : {
+    ...e, effectId: FM_ELEMENT_EFFECT[p.element], label: `(dommages ${p.element})`, min: part(e.min), max: part(e.max),
+    diceNum: part(e.diceNum || 0), diceSide: e.diceSide ? part(e.diceSide) : 0,
+  });
+  return { ...item, effects };
+}
 
 // Familiers/Montiliers: no level scaling with Jondo (the 2.73 server's PetItem.cs scaled a pet's
 // stats with the character's level; Jondo doesn't, so that formula was removed on 2026-12-13 at the
@@ -4411,8 +4602,9 @@ function computeItemStats(equippedMap = equipped, rollOverridesObj = rollOverrid
       addEffectToTotals(totals, effect, override);
     });
     for (const fm of forgemagieObj[uiSlotId] || []) {
-      // The Stasisun "+1 PM" rune effect no longer exists - ignore it in builds saved before it was removed.
-      if (fm.rune === "stasisun" && fm.label === "PM") continue;
+      // Only the forgemagie of the 2026-12-14 redesign counts (rune lines carry label/value); entries saved
+      // before it (2.73 manual effects, Stasis runes) stay listed in the item panel but no longer exist in game.
+      if (!isFmEntry(fm) || !fm.label) continue;
       totals.set(fm.label, (totals.get(fm.label) || 0) + fm.value);
     }
   }
@@ -4845,7 +5037,7 @@ function closeHiddenModal() {
 let weaponMasteryEnabled = true;
 
 function openWeaponDamageModal() {
-  const weapon = equipped["arme"];
+  const weapon = fmItemAsWorn("arme", equipped["arme"]);
   const body = document.getElementById("weaponDamageModalBody");
   body.innerHTML = "";
 
