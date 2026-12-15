@@ -1573,8 +1573,8 @@ body.wiki-mode .layout { display: none; }
 /* "Points à répartir" grid (the "Reliques de boss" and "Prestige" sections were removed on 2026-12-09). */
 .parchotage-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px 10px;
+  grid-template-columns: 1fr;   /* one characteristic per line (2026-12-15) */
+  gap: 6px;
 }
 .parchotage-field {
   display: flex;
@@ -1595,7 +1595,7 @@ body.wiki-mode .layout { display: none; }
 }
 
 .parchotage-field-points {
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: flex-start;
 }
 .parchotage-field-points span:first-child { flex: 1; }
@@ -1611,7 +1611,7 @@ body.wiki-mode .layout { display: none; }
   cursor: help;
 }
 .parchotage-points-result {
-  flex-basis: 100%;
+  flex: 0 0 64px;
   text-align: right;
   font-size: 11px;
   color: var(--accent);
