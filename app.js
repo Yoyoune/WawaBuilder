@@ -517,6 +517,16 @@ async function main() {
   ITEMS = items;
   const labelSet = new Set();
   for (const item of items) {
+    // Every item is in its perfect roll in game (Jondo gives a new item the top of each die, DatabaseManager.FreshEffect;
+    // 2026-12-15 user request): a characteristic line shows only that value. A weapon's hit lines ("(dommages Eau)",
+    // "(vol Air)"...) keep their range, as in game.
+    for (const effect of item.effects || []) {
+      if (effect.min !== undefined && effect.max !== undefined && effect.min !== effect.max && !(effect.label || "").trim().startsWith("(")) {
+        effect.min = effect.max;
+        effect.diceNum = effect.max;
+        effect.diceSide = 0;
+      }
+    }
     ITEMS_BY_ID.set(item.id, item);
     if (!ITEMS_BY_SLOT.has(item.slot)) ITEMS_BY_SLOT.set(item.slot, []);
     ITEMS_BY_SLOT.get(item.slot).push(item);
@@ -2933,7 +2943,7 @@ function fmItemForDisplay(uiSlotId, item) {
   const effects = [];
   base.forEach((e, idx) => {
     if (!applied.has(idx)) { effects.push(e); return; }
-    const ov = rollOverrides[uiSlotId] && rollOverrides[uiSlotId][idx];
+    const ov = e.min !== e.max && rollOverrides[uiSlotId] ? rollOverrides[uiSlotId][idx] : undefined;
     const roll = ov !== undefined ? ov : e.max;
     const amount = applied.get(idx);
     if (amount > 0) { const v = roll + amount; effects.push({ ...e, min: v, max: v, diceNum: v, diceSide: 0, fm: true }); return; }
@@ -4678,7 +4688,8 @@ function computeItemStats(equippedMap = equipped, rollOverridesObj = rollOverrid
       // 2026-10-01; still shown in the item's own tooltip via isWeaponBlockEffect, just not
       // counted here).
       if (effect.effectId === 127) return;
-      const override = rollOverridesObj[uiSlotId] && rollOverridesObj[uiSlotId][idx];
+      // (a roll saved before the perfect rolls, 2026-12-15, no longer counts on a fixed line)
+      const override = effect.min !== effect.max && rollOverridesObj[uiSlotId] ? rollOverridesObj[uiSlotId][idx] : undefined;
       addEffectToTotals(totals, effect, override);
     });
     for (const fm of forgemagieObj[uiSlotId] || []) {

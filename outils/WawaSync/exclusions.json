@@ -5452,6 +5452,1311 @@
       "id": 11624,
       "nom": "Sabre Heutelle",
       "raison": "retiré du builder seulement, à la demande (message du 2026-12-13, 5e série : « retire aussi sabre heutelle ») : reste en jeu"
+    },
+    {
+      "id": 12622,
+      "nom": "Tacleur mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12623,
+      "nom": "Tacleur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12624,
+      "nom": "Tacleur majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12625,
+      "nom": "Fuyard mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12626,
+      "nom": "Fuyard",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12627,
+      "nom": "Fuyard majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12628,
+      "nom": "Ralentisseur mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12629,
+      "nom": "Ralentisseur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12630,
+      "nom": "Ralentisseur majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12631,
+      "nom": "Engourdisseur mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12632,
+      "nom": "Engourdisseur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12633,
+      "nom": "Engourdisseur majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12634,
+      "nom": "Fugitif mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12635,
+      "nom": "Fugitif",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12636,
+      "nom": "Fugitif majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12637,
+      "nom": "Insaisissable mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12638,
+      "nom": "Insaisissable",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12639,
+      "nom": "Insaisissable majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12640,
+      "nom": "Pousseur mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12641,
+      "nom": "Pousseur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12642,
+      "nom": "Pousseur majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12643,
+      "nom": "Adamantin mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12644,
+      "nom": "Adamantin",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12645,
+      "nom": "Adamantin majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12646,
+      "nom": "Rempart mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12647,
+      "nom": "Rempart",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12648,
+      "nom": "Rempart majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12649,
+      "nom": "Cuirassé Air mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12650,
+      "nom": "Cuirassé Air",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12651,
+      "nom": "Cuirassé Air majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12652,
+      "nom": "Cuirassé Eau mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12653,
+      "nom": "Cuirassé Eau",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12654,
+      "nom": "Cuirassé Eau majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12659,
+      "nom": "Cuirassé Feu mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12678,
+      "nom": "Cuirassé Feu",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12679,
+      "nom": "Cuirassé Feu majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12680,
+      "nom": "Cuirassé Terre mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12681,
+      "nom": "Cuirassé Terre",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12682,
+      "nom": "Cuirassé Terre majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12683,
+      "nom": "Cuirassé Neutre mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12684,
+      "nom": "Cuirassé Neutre",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12685,
+      "nom": "Cuirassé Neutre majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12686,
+      "nom": "Ravageur Air",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12687,
+      "nom": "Ravageur Air majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12688,
+      "nom": "Ravageur Air mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12689,
+      "nom": "Ravageur Eau",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12690,
+      "nom": "Ravageur Eau majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12691,
+      "nom": "Ravageur Eau mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12692,
+      "nom": "Ravageur Feu",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12693,
+      "nom": "Ravageur Feu majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12694,
+      "nom": "Ravageur Feu mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12695,
+      "nom": "Ravageur Neutre",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12696,
+      "nom": "Ravageur Neutre mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12697,
+      "nom": "Ravageur Neutre majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12698,
+      "nom": "Ravageur Terre",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12701,
+      "nom": "Initiateur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12702,
+      "nom": "Initiateur mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12703,
+      "nom": "Initiateur majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12704,
+      "nom": "Porteur mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12705,
+      "nom": "Porteur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12706,
+      "nom": "Porteur majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12707,
+      "nom": "Soigneur mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12708,
+      "nom": "Soigneur majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12709,
+      "nom": "Soigneur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12712,
+      "nom": "Acrobate mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12713,
+      "nom": "Acrobate",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12714,
+      "nom": "Acrobate majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12715,
+      "nom": "Joueur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12716,
+      "nom": "Joueur majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12717,
+      "nom": "Joueur mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12718,
+      "nom": "Savant mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12719,
+      "nom": "Savant majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12720,
+      "nom": "Savant",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12722,
+      "nom": "Furibond mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12723,
+      "nom": "Furibond",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12724,
+      "nom": "Furibond majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12725,
+      "nom": "Survivant",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12726,
+      "nom": "Survivant majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12727,
+      "nom": "Survivant mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12747,
+      "nom": "Ravageur Terre majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 12748,
+      "nom": "Ravageur Terre mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13748,
+      "nom": "Bloqueur mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13749,
+      "nom": "Bloqueur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13750,
+      "nom": "Bloqueur majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13751,
+      "nom": "Vagabond mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13752,
+      "nom": "Vagabond",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13753,
+      "nom": "Vagabond majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13754,
+      "nom": "Docteur mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13755,
+      "nom": "Docteur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13756,
+      "nom": "Docteur majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13757,
+      "nom": "Forcené mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13758,
+      "nom": "Forcené",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13759,
+      "nom": "Forcené majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13760,
+      "nom": "Astucieux mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13761,
+      "nom": "Astucieux",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13762,
+      "nom": "Astucieux majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13763,
+      "nom": "Equilibriste mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13764,
+      "nom": "Equilibriste",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13765,
+      "nom": "Equilibriste majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13766,
+      "nom": "Taquin mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13767,
+      "nom": "Taquin",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13768,
+      "nom": "Taquin majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13769,
+      "nom": "Bastion mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13770,
+      "nom": "Bastion",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13771,
+      "nom": "Bastion majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13772,
+      "nom": "Saccageur Terre mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13773,
+      "nom": "Saccageur Terre",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13774,
+      "nom": "Saccageur Terre majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13775,
+      "nom": "Saccageur Neutre mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13776,
+      "nom": "Saccageur Neutre",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13777,
+      "nom": "Saccageur Neutre majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13778,
+      "nom": "Saccageur Feu mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13779,
+      "nom": "Saccageur Feu",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13780,
+      "nom": "Saccageur Feu majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13781,
+      "nom": "Saccageur Eau mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13782,
+      "nom": "Saccageur Eau",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13783,
+      "nom": "Saccageur Eau majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13784,
+      "nom": "Saccageur Air mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13785,
+      "nom": "Saccageur Air",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13786,
+      "nom": "Saccageur Air majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13787,
+      "nom": "Entraveur mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13788,
+      "nom": "Entraveur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13789,
+      "nom": "Entraveur majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13790,
+      "nom": "Paralyseur mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13791,
+      "nom": "Paralyseur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13792,
+      "nom": "Paralyseur majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13793,
+      "nom": "Imprenable mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13794,
+      "nom": "Imprenable",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13795,
+      "nom": "Imprenable majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13796,
+      "nom": "Evanescent mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13797,
+      "nom": "Evanescent",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13798,
+      "nom": "Evanescent majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13799,
+      "nom": "Bousculeur mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13800,
+      "nom": "Bousculeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13801,
+      "nom": "Bousculeur majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13802,
+      "nom": "Inflexible mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13803,
+      "nom": "Inflexible",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13804,
+      "nom": "Inflexible majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13805,
+      "nom": "Précurseur mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13806,
+      "nom": "Précurseur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13807,
+      "nom": "Précurseur majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13808,
+      "nom": "Muraille Terre mineure",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13809,
+      "nom": "Muraille Terre",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13810,
+      "nom": "Muraille Terre majeure",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13811,
+      "nom": "Muraille Neutre mineure",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13812,
+      "nom": "Muraille Neutre",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13813,
+      "nom": "Muraille Neutre majeure",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13814,
+      "nom": "Muraille Feu mineure",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13815,
+      "nom": "Muraille Feu",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13816,
+      "nom": "Muraille Feu majeure",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13817,
+      "nom": "Muraille Eau mineure",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13818,
+      "nom": "Muraille Eau",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13819,
+      "nom": "Muraille Eau majeure",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13820,
+      "nom": "Muraille Air mineure",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13821,
+      "nom": "Muraille Air",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13822,
+      "nom": "Muraille Air majeure",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13823,
+      "nom": "Puissant mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13824,
+      "nom": "Puissant",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13825,
+      "nom": "Puissant majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13826,
+      "nom": "Robuste mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13827,
+      "nom": "Robuste",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13828,
+      "nom": "Robuste majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13829,
+      "nom": "Turbulent",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13830,
+      "nom": "Voyageur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13831,
+      "nom": "Examinateur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13832,
+      "nom": "Féroce mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13833,
+      "nom": "Féroce",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 13834,
+      "nom": "Féroce majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16182,
+      "nom": "Obstructeur mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16183,
+      "nom": "Obstructeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16184,
+      "nom": "Obstructeur majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16185,
+      "nom": "Déserteur mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16186,
+      "nom": "Déserteur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16187,
+      "nom": "Déserteur majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16188,
+      "nom": "Guérisseur mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16189,
+      "nom": "Guérisseur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16190,
+      "nom": "Guérisseur majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16191,
+      "nom": "Miraculé mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16192,
+      "nom": "Miraculé",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16193,
+      "nom": "Miraculé majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16194,
+      "nom": "Enragé mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16195,
+      "nom": "Enragé",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16196,
+      "nom": "Enragé majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16202,
+      "nom": "Érudit mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16203,
+      "nom": "Érudit",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16204,
+      "nom": "Érudit majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16243,
+      "nom": "Cascadeur mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16244,
+      "nom": "Cascadeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16245,
+      "nom": "Cascadeur majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16246,
+      "nom": "Chanceux mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16247,
+      "nom": "Chanceux",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16248,
+      "nom": "Chanceux majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16249,
+      "nom": "Fortification mineure",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16250,
+      "nom": "Fortification",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16251,
+      "nom": "Fortification majeure",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16252,
+      "nom": "Dévastateur Terre mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16253,
+      "nom": "Dévastateur Terre",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16254,
+      "nom": "Dévastateur Terre majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16255,
+      "nom": "Dévastateur Neutre mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16256,
+      "nom": "Dévastateur Neutre",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16257,
+      "nom": "Dévastateur Neutre majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16258,
+      "nom": "Dévastateur Feu mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16259,
+      "nom": "Dévastateur Feu",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16260,
+      "nom": "Dévastateur Feu majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16262,
+      "nom": "Dévastateur Eau mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16263,
+      "nom": "Dévastateur Eau",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16264,
+      "nom": "Dévastateur Eau majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16265,
+      "nom": "Dévastateur Air mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16266,
+      "nom": "Dévastateur Air",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16267,
+      "nom": "Dévastateur Air majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16274,
+      "nom": "Temporiseur mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16275,
+      "nom": "Temporiseur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16281,
+      "nom": "Temporiseur majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16282,
+      "nom": "Étourdisseur mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16283,
+      "nom": "Étourdisseur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16284,
+      "nom": "Étourdisseur majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16292,
+      "nom": "Évasif mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16293,
+      "nom": "Évasif",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16294,
+      "nom": "Évasif majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16300,
+      "nom": "Cavaleur mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16301,
+      "nom": "Cavaleur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16302,
+      "nom": "Cavaleur majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16303,
+      "nom": "Culbuteur mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16305,
+      "nom": "Culbuteur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16306,
+      "nom": "Culbuteur majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16308,
+      "nom": "Solide mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16309,
+      "nom": "Solide",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16310,
+      "nom": "Solide majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16311,
+      "nom": "Fonceur mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16312,
+      "nom": "Fonceur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16313,
+      "nom": "Fonceur majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16314,
+      "nom": "Carapace Terre mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16315,
+      "nom": "Carapace Terre",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16316,
+      "nom": "Carapace Terre majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16318,
+      "nom": "Carapace Neutre mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16319,
+      "nom": "Carapace Neutre",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16320,
+      "nom": "Carapace Neutre majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16321,
+      "nom": "Carapace Feu mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16322,
+      "nom": "Carapace Feu",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16323,
+      "nom": "Carapace Feu majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16324,
+      "nom": "Carapace Eau mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16325,
+      "nom": "Carapace Eau",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16326,
+      "nom": "Carapace Eau majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16327,
+      "nom": "Carapace Air mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16328,
+      "nom": "Carapace Air",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16329,
+      "nom": "Carapace Air majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16330,
+      "nom": "Vigoureux mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16331,
+      "nom": "Vigoureux",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16332,
+      "nom": "Vigoureux majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16333,
+      "nom": "Remueur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16335,
+      "nom": "Nomade",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16336,
+      "nom": "Observateur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16337,
+      "nom": "Sanguinaire mineur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16338,
+      "nom": "Sanguinaire",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 16339,
+      "nom": "Sanguinaire majeur",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 30451,
+      "nom": "Prudent",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 30452,
+      "nom": "Audacieux",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 30453,
+      "nom": "Impétueux",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 30454,
+      "nom": "Pugiliste",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 30455,
+      "nom": "Arcaniste",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 30456,
+      "nom": "Barbare",
+      "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
     }
   ]
 }
