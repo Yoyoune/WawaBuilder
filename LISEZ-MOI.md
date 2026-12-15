@@ -133,7 +133,11 @@ Ce qui est **calculé** à chaque passage :
     le builder (`Nos ajouts\donnees\donjons-officiels.json` : seulement les espèces d'origine de chaque donjon, une
     liste écrite par salle ; installée à 13:36, La Source à 13:41 ; serveur compilé à 10:00). Le fichier ne garde que
     les salles de Jondo : les lignes « hors salles de Jondo » (donjon -1), qu'ajoute la liste de cartes en plus du
-    script de galerie, en sont retirées. **À refaire, puis
+    script de galerie, en sont retirées. Refait le 2026-12-15 à 01:03 (après une installation finie à 01:02 ; ligne de
+    contrôle « 621 rooms composed at 8 (247 with their boss); 6 with nobody to put in. », celle du serveur) : seuls
+    changements, la salle de la Caverne de Cire Momore (donjon 9151) et le Pinacle du Temple, où Zuhul est maintenant
+    seul. Un relevé ou un `--wiki` lancé PENDANT une installation lit des fichiers à moitié réécrits (le 2026-12-15 :
+    famille des Échos Hiératiques lue « Monstres ») : attendre la fin de `Installer.ps1`. **À refaire, puis
     `--wiki`, chaque fois que les donjons de Jondo changent.** Le serveur n'applique de cette disposition que les
     salles gardées, les listes par salle (`rosters`), les salles à monstre seul et les boss en plus : la liste
     `especes` n'est qu'indicative, d'où Trooll Apprivoisé et Kreuvète absents des Bworks.
@@ -143,8 +147,9 @@ Ce qui est **calculé** à chaque passage :
     `dotnet <bac>\srv\salles-monstres.dll <bac> <sortie.tsv>`, et copier la sortie dans `wiki\salles-monstres.tsv` ;
   - donjons Wakfu : la fiche `Nos ajouts\donnees\donjons\<id> <nom>.json` (celle qu'installe `Installer.ps1`) :
     nom, niveau, boss et monstres des salles ;
-  - Grozilla et Grasmera (4 pages), Caverne de Cire Momore et Songe de Mériana n'ont pas de salle dans Jondo :
-    leurs boss sont repris des en-têtes de l'ancienne page ;
+  - Grozilla et Grasmera (4 pages) n'ont pas de salle dans Jondo : leurs boss sont repris des en-têtes de l'ancienne
+    page. La Caverne de Cire Momore en a une depuis le 2026-12-14 (notre donjon 9151 : la salle officielle
+    227280130, Cire Momore seul) ; la page « Songe de Mériana » a été retirée le 2026-12-09 ;
 - la famille (`race` du monstre, nom du client), la ligne de capacités de chaque monstre et la « Présentation »
   des boss (dégâts mêlée/distance, poison, soin, invocation, boosts, malus, retraits PA/PM/PO, placement…),
   d'après les effets de ses sorts. Le grade décrit est le plus haut de ceux que Jondo fait apparaître : 1 à 5
@@ -176,8 +181,10 @@ Ce qui est **écrit à la main** :
   - `monstres` et `pages` : corrections à la main, qui passent par-dessus `mecaniques.json`.
 Le rapport liste les monstres qui ont un comportement mais pas de texte (comportements de challenge, purement
 visuels ou illisibles : voir `remarques-redaction.md`). Le champ `succes` des pages officielles est gardé tel
-quel ; il est vide pour les nouvelles pages. Plus de colonne Stasis depuis le 2026-12-09 (il n'y aura pas de
-mécanique Stasis sur le serveur) : les pages n'ont plus de champ `stasis`, WawaSync n'en écrit plus. Le même jour,
+quel ; il est vide pour les nouvelles pages. Plus de colonne Stasis depuis le 2026-12-09 (pas de mécanique Stasis
+propre à chaque donjon) : les pages n'ont plus de champ `stasis`, WawaSync n'en écrit plus. La Stasis des donjons
+arrivée en jeu le 2026-12-14 (4 Stasis à la Wakfu, les mêmes pour tous les donjons) est décrite dans l'onglet
+« Stasis » (voir « Page Stasis du wiki »). Le 2026-12-09,
 la page « Songe de Mériana » (seule page de Songe) a été retirée de `wiki.json` : WawaSync ne la remet pas, il ne
 refait que les pages déjà présentes et les `nouveaux`.
 
@@ -195,8 +202,8 @@ refait que les pages déjà présentes et les `nouveaux`.
 ## Encore propre au 2.73 (à adapter plus tard si besoin)
 
 Formules de stats de base, coût des points de caractéristiques, emplacements
-« Rune légendaire » et « Artéfact » (vides avec Jondo), pages du wiki autres que les donjons (et les succès des
-donjons).
+« Rune légendaire » et « Artéfact » (vides avec Jondo), pages du wiki autres que les donjons, la Forgemagie et la
+Stasis (Présentation du serveur, Avis de recherche, Anomalie Temporelle, Songe), et les succès des donjons.
 
 Retiré le 2026-12-13 (demande de l'utilisateur) : la montée des effets des familiers et montiliers avec le
 niveau du personnage (formule du serveur 2.73, que Jondo n'a pas) ; un familier affiche et compte ses effets
@@ -206,7 +213,8 @@ Retiré le 2026-12-09 (demandes de l'utilisateur) : les sections « Reliques de 
 colonne des statistiques du builder (les builds et liens enregistrés avec leurs champs `parchotage` et
 `prestige` se chargent toujours, ces champs sont ignorés) ; les onglets « Boss Ultime » (avec ses compagnons :
 `data\companions.json`, `icons\companions\`), « Relique de donjon » et « Prestige » du wiki ; la colonne Stasis
-des pages de donjons. L'onglet « Stasis » du wiki reste pour le moment.
+des pages de donjons. L'onglet « Stasis » du wiki est resté ; il a été réécrit le 2026-12-15 d'après le jeu (voir
+« Page Stasis du wiki »).
 
 ## Forgemagie (depuis le 2026-12-15)
 
@@ -216,3 +224,17 @@ objet), Ga Pa / Ga Pme seules sur l'objet, pas d'exo PA / PM / PO / Invocation s
 malus ni deux exos du même type portés, orbe (retire les runes), potions d'élément sur les armes (lignes Neutre
 converties, aussi dans « Dégâts arme »). Tables `FM_*` d'`app.js` : les garder égales à `forgemagie.json`.
 La forgemagie enregistrée avant (effets 2.73, runes Stasis) reste listée pour être retirée, mais ne compte plus.
+
+## Page Stasis du wiki (depuis le 2026-12-15)
+
+Demande du 2026-12-15 : réécrire la partie Stasis du wiki pour qu'elle corresponde au jeu. Le texte
+(`data\wiki.json`, `pages.stasis.text`, écrit à la main : WawaSync n'y touche pas) décrit la Stasis des donjons et le
+niveau choisi de Jondo (Nos ajouts : `donnees\stasis.json`, accroches 30 et 31, mod WakfuImports 0.9.26) : fenêtre
+Stasis chez le gardien, 4 Stasis (PV et dommages des monstres, gains, gains en niveau modulé), niveau modulé, record et
+reprise, niveau choisi, XP compensée, ensembles à niveau, tranches des donjons. Le tableau des tranches donne chaque
+page de donjon du wiki avec la tranche que le serveur lui donne (`Stasis.TrancheDe` : tableau de `stasis.json`, sinon
+`tranchesParBoss`, sinon la tranche juste au-dessus du niveau du donjon dans la table `Dungeons`), avec les noms des
+pages (5 fautes corrigées : Scarafeuilles, Gelaxième Dimension, Épreuve, Épave, Chalœil). Les 4 pages Grozilla et
+Grasmera et le Temple de Gargandyas n'y sont pas : aucun donjon de Jondo. **À refaire quand `stasis.json` change**
+(valeurs, tranches, niveaux). Les icônes `icons\ui\stasis-1.png` et `stasis-2.png` (Stasis 1 et 2 du 2.73) ont été
+retirées ; `icons\ui\stasis.png` reste (badge « Drop sous condition Stasis » de l'atelier).
