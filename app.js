@@ -2833,9 +2833,9 @@ function fmPotentielMax(level, rarete) {
   return band[1][rarete] || 0;
 }
 
-/** { rarete, potion, runes: {key: count} } of a slot, read from forgemagie[uiSlotId]. */
+/** { rarete, potion, runes: {key: count} } of a slot, read from forgemagie[uiSlotId]; rarity Légendaire (2) unless chosen. */
 function fmState(uiSlotId) {
-  const state = { rarete: 0, potion: null, runes: {} };
+  const state = { rarete: 2, potion: null, runes: {} };
   for (const fm of forgemagie[uiSlotId] || []) {
     if (fm.fmRarete !== undefined) state.rarete = fm.fmRarete;
     else if (fm.fmPotion !== undefined) state.potion = fm.fmPotion;
@@ -2847,7 +2847,7 @@ function fmState(uiSlotId) {
 /** Writes a slot's state back: rune entries carry label/value so computeItemStats adds them like any line. */
 function fmSave(uiSlotId, state) {
   const kept = (forgemagie[uiSlotId] || []).filter(fm => !isFmEntry(fm));
-  if (state.rarete) kept.push({ fmRarete: state.rarete });
+  if (state.rarete !== 2) kept.push({ fmRarete: state.rarete });   // Légendaire by default (not stored)
   if (state.potion != null) kept.push({ fmPotion: state.potion });
   for (const rune of FM_RUNES) {
     const n = state.runes[rune.key] || 0;
