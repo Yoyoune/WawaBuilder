@@ -40,6 +40,9 @@
   "nouveaux": [
     { "name": "Cachette du Vent Voyageur", "level": 200, "jondo": 214 },
     { "name": "Échos Hiératiques", "level": 200, "jondo": 220 },
+    { "name": "Poste de contrôle du Supervizœuf", "level": 170, "jondo": 163 },
+    { "name": "Breuil du Vénérable", "level": 200, "jondo": 164 },
+    { "name": "Autel de la Déchireuse", "level": 200, "jondo": 165 },
 
     { "nosAjouts": 9102, "famille": "Piou" },
     { "nosAjouts": 9101, "famille": "Monstres du Repos" },
