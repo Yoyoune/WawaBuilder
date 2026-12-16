@@ -6847,6 +6847,26 @@
       "id": 8993,
       "nom": "Épée Maudite du Saigneur Guerrier",
       "raison": "retiré du builder à la demande (2026-12-16 : « retire du builder épée et faux maudite du saigneur guerrier ») : reste en jeu"
+    },
+    {
+      "id": 2681,
+      "nom": "Ceinture Tortue Jaune",
+      "raison": "retiré du builder à la demande (2026-12-16 : « retire aussi les 4 ceintures tortue du builder ») : reste en jeu"
+    },
+    {
+      "id": 2683,
+      "nom": "Ceinture Tortue Bleue",
+      "raison": "retiré du builder à la demande (2026-12-16 : « retire aussi les 4 ceintures tortue du builder ») : reste en jeu"
+    },
+    {
+      "id": 2685,
+      "nom": "Ceinture Tortue Verte",
+      "raison": "retiré du builder à la demande (2026-12-16 : « retire aussi les 4 ceintures tortue du builder ») : reste en jeu"
+    },
+    {
+      "id": 2687,
+      "nom": "Ceinture Tortue Rouge",
+      "raison": "retiré du builder à la demande (2026-12-16 : « retire aussi les 4 ceintures tortue du builder ») : reste en jeu"
     }
   ]
 }
