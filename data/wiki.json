@@ -529,6 +529,14 @@
       "succes": ""
     },
     {
+      "name": "Labowatoire de Womewo",
+      "level": 120,
+      "monsterId": 60230,
+      "nouveau": true,
+      "normal": "## I. Famille de monstre : {c:blue|Wabbits mutants}\n{icon:icons/monsters/3465.png|Cawotman|34}Cawotman : Dégâts distance / mêlée + Attirance + Téléportation + RET PA\n>> Mécanique : Ne pas cwoquew (au plus tous les 3 tours, sur lui-même) : pendant 2 tours, celui qui le frappe en mêlée subit 41 à 50 dommages Feu\n{icon:icons/monsters/3467.png|Wabbit Céphale|34}Wabbit Céphale : Dégâts mêlée + Érosion\n>> Mécanique : Lenteuw, tout le combat : à la fin de chacun de ses tours, il gagne 1 PM pendant 3 tours (jusqu’à 3 fois), et chaque fois qu’il subit des dommages de poussée, il perd 1 PM pendant 2 tours\n{icon:icons/monsters/3466.png|Wabbit Fluo|34}Wabbit Fluo : Dégâts distance + Invisible + RET PM + Malus Dégâts\n{icon:icons/monsters/3468.png|Wabbit Garou|34}Wabbit Garou : Dégâts distance / mêlée + Poussée + Attirance + Approche + Échange de position + Malus Fuite\n>> Mécanique : Magnétisation (au plus tous les 3 tours, sur lui-même) : pendant 2 tours, celui qui le pousse ou l’attire est attiré de 4 cases vers lui\n{icon:icons/monsters/3464.png|Wabbit Vampire|34}Wabbit Vampire : Dégâts mêlée + Soin + Érosion\n>> Mécanique : Appowt Nutwitionnel (au plus tous les 3 tours, sur lui-même) : pendant 2 tours, chaque fois qu’il est frappé en mêlée, tous ceux qui sont à 3 cases ou moins de lui, alliés comme ennemis, sont soignés de 10 % de leurs PV max\n## II. Boss : {c:green|Grand Wabbit GM} {icon:icons/monsters/60230.png|Grand Wabbit GM|40}\nPrésentation : Dégâts distance + Malus Soin\nMécanique : Au début de chacun de ses tours, dès le premier, lance Extewmination : 35 à 43 de vol de vie Feu aux ennemis situés dans la croix de 10 cases autour de lui, puis il les attire de 9 cases vers lui. Sa Bile Putwide divise par deux les soins reçus par sa cible pendant 2 tours.",
+      "succes": "{c:gold|Grand Wabbit GM (Premier)} : Le Grand Wabbit GM doit être achevé en premier.\n{c:gold|Grand Wabbit GM (Mystique)} : Les combattants alliés ne doivent utiliser que leurs sorts.\n{c:gold|Grand Wabbit GM (Duo)} : Vaincre tous les monstres\u00A0avec 2 personnages maximum et en moins de 20\u00A0tours.\n{c:gold|Grand Wabbit GM (Spécial)} : Aucun allié ne doit être touché par Extewmination (défi « Le Survivant » : ne jamais être dans sa croix au début des tours du Grand Wabbit GM)."
+    },
+    {
       "name": "Ring du Capitaine Ekarlatte",
       "level": 130,
       "monsterId": 3753,

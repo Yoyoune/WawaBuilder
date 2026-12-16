@@ -176,8 +176,10 @@ Ce qui est **écrit à la main** :
     comme « Blops Royaux », généralités, `bossEnPlus`, `monstresEnPlus`, `sansMonstres`) ;
   - `nouveaux` : pages ajoutées, refaites à chaque passage (marquées `"nouveau": true` dans `wiki.json`) : les 2
     donjons de La Source (`jondo` : donjon de Jondo), les 50 donjons Wakfu (`nosAjouts` : id de la fiche ;
-    `famille` : nom de famille affiché) et, depuis le 2026-12-09, les temples des 2 titans, Gargandyas et Zuhul
-    (`boss` : le titan seul ; `titre` : le mot du titre de sa partie, « Titan » au lieu de « Boss ») ;
+    `famille` : nom de famille affiché ; depuis le 2026-12-16, aussi le Labowatoire de Womewo, fiche 9152, boss
+    Grand Wabbit GM, famille officielle Wabbits mutants) et, depuis le 2026-12-09, les temples des 2 titans,
+    Gargandyas et Zuhul (`boss` : le titan seul ; `titre` : le mot du titre de sa partie, « Titan » au lieu de
+    « Boss ») ;
   - `monstres` et `pages` : corrections à la main, qui passent par-dessus `mecaniques.json`.
 Le rapport liste les monstres qui ont un comportement mais pas de texte (comportements de challenge, purement
 visuels ou illisibles : voir `remarques-redaction.md`). Le champ `succes` des pages officielles est gardé tel

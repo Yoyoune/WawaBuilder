@@ -61,6 +61,8 @@
     { "nosAjouts": 9115, "famille": "Shushus Empalés" },
     { "nosAjouts": 9116, "famille": "Gardiens solitaires" },
     { "nosAjouts": 9139, "famille": "Carapattes" },
+    { "nosAjouts": 9152, "famille": "Wabbits mutants",
+      "succes": "{c:gold|Grand Wabbit GM (Premier)} : Le Grand Wabbit GM doit être achevé en premier.\n{c:gold|Grand Wabbit GM (Mystique)} : Les combattants alliés ne doivent utiliser que leurs sorts.\n{c:gold|Grand Wabbit GM (Duo)} : Vaincre tous les monstres avec 2 personnages maximum et en moins de 20 tours.\n{c:gold|Grand Wabbit GM (Spécial)} : Aucun allié ne doit être touché par Extewmination (défi « Le Survivant » : ne jamais être dans sa croix au début des tours du Grand Wabbit GM)." },
     { "nosAjouts": 9113, "famille": "Faune des Pins Perdus" },
     { "nosAjouts": 9117, "famille": "Gliglis" },
     { "nosAjouts": 9119, "famille": "Viticultistes" },
