@@ -6837,6 +6837,16 @@
       "id": 21998,
       "nom": "Pryssion Iridescente",
       "raison": "prysmaradite, retiré du builder à la demande (2026-12-16 : « Exclut du builder : les 3 Prytek, les 3 Pryssion ») : reste en jeu"
+    },
+    {
+      "id": 8992,
+      "nom": "Faux Maudite du Saigneur Guerrier",
+      "raison": "retiré du builder à la demande (2026-12-16 : « retire du builder épée et faux maudite du saigneur guerrier ») : reste en jeu"
+    },
+    {
+      "id": 8993,
+      "nom": "Épée Maudite du Saigneur Guerrier",
+      "raison": "retiré du builder à la demande (2026-12-16 : « retire du builder épée et faux maudite du saigneur guerrier ») : reste en jeu"
     }
   ]
 }
