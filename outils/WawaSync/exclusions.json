@@ -6867,6 +6867,11 @@
       "id": 2687,
       "nom": "Ceinture Tortue Rouge",
       "raison": "retiré du builder à la demande (2026-12-16 : « retire aussi les 4 ceintures tortue du builder ») : reste en jeu"
+    },
+    {
+      "id": 14605,
+      "nom": "Geishanneau",
+      "raison": "retiré du builder à la demande (2026-12-16 : « retire geishanneau ») : reste en jeu"
     }
   ]
 }
