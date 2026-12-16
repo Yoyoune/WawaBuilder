@@ -183,7 +183,13 @@ Ce qui est **écrit à la main** :
   - `monstres` et `pages` : corrections à la main, qui passent par-dessus `mecaniques.json`.
 Le rapport liste les monstres qui ont un comportement mais pas de texte (comportements de challenge, purement
 visuels ou illisibles : voir `remarques-redaction.md`). Le champ `succes` des pages officielles est gardé tel
-quel ; il est vide pour les nouvelles pages. Plus de colonne Stasis depuis le 2026-12-09 (pas de mécanique Stasis
+quel. Celui d'une nouvelle page vient de son entrée `nouveaux` (champ `succes`, vide sinon) : depuis le 2026-12-16,
+les 51 donjons de Nos ajouts qui ont des défis (les 50 donjons Wakfu et le Labowatoire de Womewo) en ont un, écrit
+par `D:\Dofus 3\Nos ajouts\outils\Wiki-Succes-Donjons.ps1` (`-Essai` pour voir sans écrire) d'après les défis
+installés en jeu : une ligne par défi, « {c:gold|Nom du succès} : description du défi », le nom propre d'un défi
+Spécial entre guillemets après le nom du succès. À relancer, puis `--wiki`, quand ces défis changent. Les 7 pages
+de La Source, d'Osavora et des 2 titans n'en ont pas encore : leurs défis sont des défis officiels de Jondo
+(`datos\retos_3.6.10.10.json`), que cet outil ne lit pas. Plus de colonne Stasis depuis le 2026-12-09 (pas de mécanique Stasis
 propre à chaque donjon) : les pages n'ont plus de champ `stasis`, WawaSync n'en écrit plus. La Stasis des donjons
 arrivée en jeu le 2026-12-14 (4 Stasis à la Wakfu, les mêmes pour tous les donjons) est décrite dans l'onglet
 « Stasis » (voir « Page Stasis du wiki »). Le 2026-12-09,
