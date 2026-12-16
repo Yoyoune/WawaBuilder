@@ -38,11 +38,16 @@
     }
   },
   "nouveaux": [
-    { "name": "Cachette du Vent Voyageur", "level": 200, "jondo": 214 },
-    { "name": "Échos Hiératiques", "level": 200, "jondo": 220 },
-    { "name": "Poste de contrôle du Supervizœuf", "level": 170, "jondo": 163 },
-    { "name": "Breuil du Vénérable", "level": 200, "jondo": 164 },
-    { "name": "Autel de la Déchireuse", "level": 200, "jondo": 165 },
+    { "name": "Cachette du Vent Voyageur", "level": 200, "jondo": 214,
+      "succes": "{c:gold|Déni de la Juge (Hardi)} : Les combattants alliés doivent finir leur tour sur une cellule adjacente à celle d’un ennemi.\n{c:gold|Déni de la Juge (Dernier)} : Déni de la Juge doit être achevé en dernier.\n{c:gold|Déni de la Juge (Duo)} : Vaincre tous les monstres\u00A0avec 2 personnages maximum et en moins de 40\u00A0tours." },
+    { "name": "Échos Hiératiques", "level": 200, "jondo": 220,
+      "succes": "{c:gold|Tiama (Premier)} : Tiama doit être achevé en premier.\n{c:gold|Tiama (Statue)} : Les combattants alliés doivent finir leur tour sur la même case que celle où ils l’ont commencé, pendant toute la durée du combat.\n{c:gold|Tiama (Duo)} : Vaincre tous les monstres\u00A0avec 2 personnages maximum et en moins de 40\u00A0tours.\n{c:gold|Tiama (Spécial)} « Nomade » : Les combattants alliés doivent utiliser tous leurs points de mouvement à chaque tour pendant toute la durée du combat. La fuite partielle fait échouer le challenge." },
+    { "name": "Poste de contrôle du Supervizœuf", "level": 170, "jondo": 163,
+      "succes": "{c:gold|Supervizœuf (Conquérant)} : Lorsqu’un combattant allié tue un ou plusieurs ennemis, il doit finir son tour sur la case qu’occupait l’un de ce ou ces ennemis.\n{c:gold|Supervizœuf (Collant)} : Les combattants alliés doivent finir leur tour sur une cellule adjacente à celle d’un autre combattant allié.\n{c:gold|Supervizœuf (Duo)} : Vaincre tous les monstres\u00A0avec 2 personnages maximum et en moins de 60\u00A0tours.\n{c:gold|Supervizœuf (Spécial)} « Bombzerman » : Le Supervizœuf ne doit plus être invulnérable à l’arrivée de la deuxième vague." },
+    { "name": "Breuil du Vénérable", "level": 200, "jondo": 164,
+      "succes": "{c:gold|Le Vénérable Endormi (Premier)} : Vénérable Endormi doit être achevé en premier.\n{c:gold|Le Vénérable Endormi (Hardi)} : Les combattants alliés doivent finir leur tour sur une cellule adjacente à celle d’un ennemi.\n{c:gold|Le Vénérable Endormi (Trio)} : Vaincre tous les monstres\u00A0avec 3 personnages maximum et en moins de 80\u00A0tours.\n{c:gold|Le Vénérable Endormi (Spécial)} « Ça ronfle fort » : Tuer Vénérable Endormi en dernier." },
+    { "name": "Autel de la Déchireuse", "level": 200, "jondo": 165,
+      "succes": "{c:gold|La Déchireuse (Nomade)} : Les combattants alliés doivent utiliser tous leurs points de mouvement à chaque tour pendant toute la durée du combat. La fuite partielle fait échouer le challenge.\n{c:gold|La Déchireuse (En ligne de mire)} : Les combattants alliés doivent terminer leurs tours en ligne de vue d’au moins un ennemi.\n{c:gold|La Déchireuse (Trio)} : Vaincre tous les monstres\u00A0avec 3 personnages maximum et en moins de 80\u00A0tours.\n{c:gold|La Déchireuse (Spécial)} « Autelière » : Aucun ennemi autre que la Déchireuse ne doit subir les effets de l’Autel de la Chasse." },
 
     { "nosAjouts": 9102, "famille": "Piou",
       "succes": "{c:gold|Piou Royal (Zombie)} : Utiliser exactement un point de mouvement par tour de jeu.\n{c:gold|Piou Royal (Misanthrope)} : Les combattants alliés ne doivent jamais finir leur tour sur une cellule adjacente à celle d’un autre combattant allié.\n{c:gold|Piou Royal (Duo)} : Vaincre tous les monstres\u00A0avec 2 personnages maximum et en moins de 20\u00A0tours.\n{c:gold|Piou Royal (Spécial)} « Tais-toi ! » : Aucun ennemi ne doit être achevé pendant qu’il bénéficie d’Édredon." },
@@ -148,7 +153,8 @@
       "succes": "{c:gold|Rushu (Misanthrope)} : Les combattants alliés ne doivent jamais finir leur tour sur une cellule adjacente à celle d’un autre combattant allié.\n{c:gold|Rushu (Hardi)} : Les combattants alliés doivent finir leur tour sur une cellule adjacente à celle d’un ennemi.\n{c:gold|Rushu (Trio)} : Vaincre tous les monstres\u00A0avec 3 personnages maximum et en moins de 80\u00A0tours.\n{c:gold|Rushu (Spécial)} « Table rase » : Tous les Vestiges doivent être détruits avant que Rushu ne soit achevé." },
 
     { "name": "Temple de Gargandyas", "level": 200, "boss": [8062], "titre": "Titan" },
-    { "name": "Temple de Zuhul", "level": 200, "boss": [8427], "titre": "Titan" }
+    { "name": "Temple de Zuhul", "level": 200, "boss": [8427], "titre": "Titan",
+      "succes": "{c:gold|Zuhul, Gardien de la Source (1 amélioration)} « Survivant » : Aucun combattant allié ne doit mourir.\n{c:gold|Zuhul, Gardien de la Source (2 améliorations)} « Hardi » : Les combattants alliés doivent finir leur tour sur une cellule adjacente à celle d’un ennemi.\n{c:gold|Zuhul, Gardien de la Source (3 améliorations)} « Statue » : Les combattants alliés doivent finir leur tour sur la même case que celle où ils l’ont commencé, pendant toute la durée du combat.\n{c:gold|Zuhul, Gardien de la Source (4 améliorations)} « Trio » : Vaincre tous les monstres\u00A0avec 3 personnages maximum et en moins de 80\u00A0tours.\n{c:gold|Zuhul, Gardien de la Source (5 améliorations)} « Duo » : Vaincre tous les monstres\u00A0avec 2 personnages maximum et en moins de 40\u00A0tours.\n{c:gold|Zuhul, Gardien de la Source (forme ultime)} « Solo » : Vaincre tous les monstres\u00A0avec 1 personnage maximum." }
   ],
   "monstres": {}
 }
