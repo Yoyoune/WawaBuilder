@@ -6807,6 +6807,36 @@
       "id": 30456,
       "nom": "Barbare",
       "raison": "trophée, retiré du builder à la demande (2026-12-15 : « et pour le builder, retire tous les trophés ») : reste en jeu"
+    },
+    {
+      "id": 21451,
+      "nom": "Prytek Mate",
+      "raison": "prysmaradite, retiré du builder à la demande (2026-12-16 : « Exclut du builder : les 3 Prytek, les 3 Pryssion ») : reste en jeu"
+    },
+    {
+      "id": 21452,
+      "nom": "Prytek Brillante",
+      "raison": "prysmaradite, retiré du builder à la demande (2026-12-16 : « Exclut du builder : les 3 Prytek, les 3 Pryssion ») : reste en jeu"
+    },
+    {
+      "id": 21453,
+      "nom": "Prytek Iridescente",
+      "raison": "prysmaradite, retiré du builder à la demande (2026-12-16 : « Exclut du builder : les 3 Prytek, les 3 Pryssion ») : reste en jeu"
+    },
+    {
+      "id": 21996,
+      "nom": "Pryssion Mate",
+      "raison": "prysmaradite, retiré du builder à la demande (2026-12-16 : « Exclut du builder : les 3 Prytek, les 3 Pryssion ») : reste en jeu"
+    },
+    {
+      "id": 21997,
+      "nom": "Pryssion Brillante",
+      "raison": "prysmaradite, retiré du builder à la demande (2026-12-16 : « Exclut du builder : les 3 Prytek, les 3 Pryssion ») : reste en jeu"
+    },
+    {
+      "id": 21998,
+      "nom": "Pryssion Iridescente",
+      "raison": "prysmaradite, retiré du builder à la demande (2026-12-16 : « Exclut du builder : les 3 Prytek, les 3 Pryssion ») : reste en jeu"
     }
   ]
 }
