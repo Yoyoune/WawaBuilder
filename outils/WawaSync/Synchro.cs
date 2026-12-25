@@ -460,7 +460,7 @@ public sealed class Synchro
     /// </summary>
     internal static string DescriptionSort(string nom, string desc)
     {
-        desc = BaliseTmp.Replace(desc.Replace("\r", ""), "");
+        desc = BaliseTmp.Replace(Sorts.SansLiens(desc.Replace("\r", "")), "");
         desc = System.Text.RegularExpressions.Regex.Replace(desc, @"[ \t]{2,}", " ");
         if (!string.IsNullOrEmpty(nom))
         {

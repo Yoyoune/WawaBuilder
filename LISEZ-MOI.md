@@ -5,7 +5,7 @@ Builder d'équipements pour le serveur **Jondo** (Dofus 3, client 3.6.10.11).
 C'est une copie complète du *Askawawa 2.73 Builder* (même interface, mêmes fonctions), devenue un projet
 **indépendant** : rien n'est partagé avec le dépôt `Askawawa-2.73-Builder`, et les modifications de l'un ne
 touchent jamais l'autre. Les équipements, panoplies et icônes, les sorts des classes et les sorts communs (avec
-les Bellaura du Bellaphone) et les pages de donjons du wiki viennent de Jondo ; le reste (compagnons, autres pages
+les deux lignées de chaque classe) et les pages de donjons du wiki viennent de Jondo ; le reste (compagnons, autres pages
 du wiki, formules du 2.73) est pour l'instant la copie de ce qu'avait le Builder 2.73.
 
 ## Mettre à jour avec Jondo
@@ -14,8 +14,8 @@ Double-cliquer sur **`Synchroniser-Jondo.cmd`** (à la racine de ce dossier). Le
 
 1. compile l'outil `outils\WawaSync` la première fois (SDK .NET 10 nécessaire) ;
 2. relit Jondo et le client, puis réécrit `data\items.json`, `data\sets.json` et les icônes `icons\<iconId>.png`,
-   puis les sorts : `data\spells.json` (classes et « Sorts communs »), `data\bellaphone.json` (Bellaura) et
-   `icons\spells\<iconId>.png` ;
+   puis les sorts : `data\spells.json` (classes et « Sorts communs »), `data\lignees.json` (les deux lignées
+   de chaque classe : texte, sort ultime, sorts changés), `icons\spells\<iconId>.png` et `icons\lignees\<id>.png` ;
 3. affiche ce qui a changé et propose de publier sur GitHub (commit + push).
 
 Le wiki des donjons se met à jour à part (voir « Wiki des donjons » plus bas).

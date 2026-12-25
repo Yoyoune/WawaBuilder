@@ -1,7 +1,7 @@
 ﻿# Synchronise WawaBuilder avec les équipements et les sorts de Jondo (lecture seule sur Jondo et le client).
 #   - compile l'outil WawaSync s'il ne l'est pas encore (ou si son code a changé) ;
 #   - régénère data\items.json, data\sets.json et les icônes icons\<iconId>.png, puis les sorts des classes et
-#     les sorts communs : data\spells.json, data\bellaphone.json (Bellaura) et icons\spells\<iconId>.png ;
+#     les sorts communs : data\spells.json, data\lignees.json (les deux lignées de chaque classe), icons\spells et icons\lignees ;
 #   - montre ce qui a changé, puis propose de publier sur GitHub (commit + push).
 # Peut tourner pendant que le serveur Jondo ou le jeu sont lancés.
 param(

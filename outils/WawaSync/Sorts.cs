@@ -10,9 +10,8 @@ namespace WawaSync;
 
 /// <summary>
 /// Jondo -> WawaBuilder spells (asked by the user on 2026-12-08: « mets à jour les spells aussi des classes + sorts
-/// communs »). Writes data/spells.json (the classes, then "Sorts communs"), data/bellaphone.json (the Bellaphone's six
-/// Bellaura, our design) and icons/spells/&lt;iconId&gt;.png, in the JSON shapes of the Askawawa 2.73 exporter that app.js
-/// reads.
+/// communs »). Writes data/spells.json (the classes, then "Sorts communs"), data/lignees.json (the lineages, see Lignees.cs)
+/// and icons/spells/&lt;iconId&gt;.png, in the JSON shapes of the Askawawa 2.73 exporter that app.js reads.
 ///
 /// What a class has is what Jondo gives it: datos\spell_variants.json (one pair base/variant per spell slot, breedId 19 =
 /// common spells, a pair whose name starts with "[!]" is unreleased and skipped, like SpellTable.cs), SpellTemplates
@@ -45,17 +44,13 @@ public sealed partial class Sorts
     };
 
     /// <summary>
-    /// The Bellaphone's Bellauras (Nos ajouts\la-source\outils\lasource\Bellaphone.cs, « ça on touche pas »): the
-    /// Bellaura spell (sets its state), the halo entry spell (what allies and enemies get inside the halo), the switch
-    /// spell of the class (its icon and text in the builder) and the ultimate (grade 5) Sérénade casts while it is
-    /// active. Builder keys = app.js BELLAURA_ICON_ORDER.
+    /// The Bellaphone's Bellauras: the Bellaura spell (sets its state) and its halo entry spell (what allies and enemies
+    /// get inside the halo), shown in the card of the lineage that has it (Lignees.cs).
     /// </summary>
-    static readonly (string cle, int sort, int entree, int changement, int ultime)[] Bellauras =
+    static readonly (int sort, int entree)[] Bellauras =
     {
-        ("ebene", 33262, 33270, 50143, 33233), ("ivoire", 33263, 33271, 50144, 33227), ("pourpre", 33264, 33272, 50145, 33220),
-        ("ocre", 33265, 33273, 50146, 33208), ("turquoise", 33266, 33274, 50147, 33214), ("emeraude", 33267, 33275, 50148, 33202),
+        (33262, 33270), (33263, 33271), (33264, 33272), (33265, 33273), (33266, 33274), (33267, 33275),
     };
-    const int Serenade = 33310, GradeUltime = 5;
 
     /// <summary>The 2.73 builder's spell effect wording (label, operator), taken from its spells.json/bellaphone.json.</summary>
     static readonly Dictionary<int, (string label, string op)> Libelles273 = new()
@@ -248,7 +243,10 @@ public sealed partial class Sorts
                     if (ids.Count != 2) continue;
                     paires.Add((d.GetProperty("id").GetInt32(), d.GetProperty("breedId").GetInt32(), ids[0], ids[1]));
                 }
-            Ligne($"spell_variants.json : {paires.Count} paires");
+            // since the lineages (2026-12-18) the file also holds the pairs of their copies: they belong to data/lignees.json
+            var copies = CopiesDesLignees();
+            int paireDeCopies = paires.RemoveAll(p => copies.Contains(p.baseId) || copies.Contains(p.variante));
+            Ligne($"spell_variants.json : {paires.Count} paires, et {paireDeCopies} paires de sorts de lignée (voir les lignées)");
 
             // ---------- classes ----------
             var classes = new List<ClasseSortie>();
@@ -266,7 +264,6 @@ public sealed partial class Sorts
                     var sb = Sort(p.baseId);
                     if (sb == null) { Ligne($"  ATTENTION paire {p.id} ({nom}) : sort {p.baseId} sans grade, ignorée"); continue; }
                     var sv = SansVariante(p.variante) ? null : Sort(p.variante);
-                    if (race == 21 && sv?.Id == Serenade) sv = SerenadeBuilder(sv);
                     sb.Variant = sv;
                     liste.Add((ordre, sb.ObtainLevel, sb));
                 }
@@ -278,15 +275,16 @@ public sealed partial class Sorts
             }
             if (nonSortis > 0) Ligne($"  {nonSortis} paire(s) non sortie(s) ignorée(s)");
 
-            // ---------- Bellaphone ----------
-            var bellaphone = BellauraBuilder(icones);
+            // ---------- lineages (Lignees.cs) ----------
+            var lignees = LigneesBuilder(classes, icones);
 
             // ---------- write ----------
             var json = new JsonSerializerOptions { DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull, Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
             string dataSortie = Path.Combine(o.Sortie, "data");
             EcrireSiChange(Path.Combine(dataSortie, "spells.json"), Encoding.UTF8.GetBytes(JsonSerializer.Serialize(classes, json)));
-            if (bellaphone != null)
-                EcrireSiChange(Path.Combine(dataSortie, "bellaphone.json"), Encoding.UTF8.GetBytes(JsonSerializer.Serialize(bellaphone, json)));
+
+            if (lignees != null)
+                EcrireSiChange(Path.Combine(dataSortie, "lignees.json"), Encoding.UTF8.GetBytes(JsonSerializer.Serialize(lignees, json)));
 
             if (o.Icones) IconesSorts(icones, Path.Combine(o.Ajouts ?? "", "pictos"), bundleSorts);
 
@@ -377,13 +375,6 @@ public sealed partial class Sorts
             ObtainLevel = gs[0].Niveau,
         };
         foreach (var g in gs) s.Grades.Add(GradeBuilder(g, g.Effets, g.Critiques, false));
-        // a Bellaura switch spell: its card says which Bellaura it sets (not the 5 states it removes and 5 cooldowns it fixes)
-        if (Bellauras.Any(b => b.changement == sortId))
-            foreach (var g in s.Grades)
-            {
-                g.Effects = g.Effects.Where(e => e.EffectId == 950).ToList();
-                g.CriticalEffects = g.CriticalEffects.Where(e => e.EffectId == 950).ToList();
-            }
         return s;
     }
 
@@ -424,8 +415,9 @@ public sealed partial class Sorts
             bool piege = EffetsPiege.Contains(e.EffectId), lance = suivreSorts && EffetsLanceSort.Contains(e.EffectId);
             if ((piege && e.EstVisible) || lance)
             {
-                var cle = (e.DiceNum, e.DiceSide);
-                var cible = Grades(e.DiceNum);
+                int lanceId = sousSortsDeLaLignee.GetValueOrDefault(e.DiceNum, e.DiceNum);   // a lineage's own trap / glyph spell
+                var cle = (lanceId, e.DiceSide);
+                var cible = Grades(lanceId);
                 if (profondeur < 6 && !vus.Contains(cle) && e.DiceSide >= 1 && e.DiceSide <= cible.Count)
                 {
                     if (piege) pieges++;
@@ -450,6 +442,7 @@ public sealed partial class Sorts
     {
         effets.TryGetValue(e.EffectId, out var ef);
         if (ef != null && ef.Characteristic == 38) return null;   // cosmetic
+        if (e.EffectId == 666) return null;   // « Pas d'effet supplémentaire »: a filler row, the description says what the spell does
         bool texte = TexteToujours.Contains(e.EffectId);
         if (!texte && (Libelles273.ContainsKey(e.EffectId) || (ef != null && ef.Characteristic != 0) || (ef != null && ef.Category == 2 && Jet(e.EffectId, Libelle(e.EffectId).label))))
         {
@@ -516,7 +509,7 @@ public sealed partial class Sorts
         if (e.EffectId == 406) p2 = NomSort(e.Value != 0 ? e.Value : e.DiceSide);
         if (e.EffectId == 950 || e.EffectId == 951 || e.EffectId == 952)
         {
-            p3 = nomsEtats.TryGetValue(e.Value, out var n) ? textes.Get(n)?.Trim('{', '}', ' ') : null;
+            p3 = nomsEtats.TryGetValue(e.Value, out var n) ? SansLiens(textes.Get(n))?.Trim('{', '}', ' ') : null;
             if (string.IsNullOrEmpty(p3)) return null;   // a technical state without a name: the client shows nothing either
         }
         int quantite = Math.Max(e.DiceNum, e.DiceSide);
@@ -536,56 +529,20 @@ public sealed partial class Sorts
 
     // ---------- Bellaphone ----------
 
-    /// <summary>
-    /// Sérénade casts the ultimate (grade 5) of the active Bellaura: in the builder it gets one grade per Bellaura (its
-    /// own cost and range, the effects of that ultimate and of the spells it casts), the shape app.js's Sérénade card
-    /// expects (grade n = the Bellaura whose serenadeGrade is n).
-    /// </summary>
-    SortSortie SerenadeBuilder(SortSortie serenade)
+    /// <summary>What a Bellaura's halo entry spell gives the allies and the enemies: effects, then text lines.</summary>
+    (List<EffetSortie>, List<string>, List<EffetSortie>, List<string>) Halo(int entree)
     {
-        var propres = Grades(Serenade);
-        if (propres.Count == 0) return serenade;
-        var lances = propres[0].Effets.Where(e => e.EffectId == 1160).Select(e => e.DiceNum).ToHashSet();
-        var manquants = Bellauras.Where(b => !lances.Contains(b.ultime)).Select(b => b.cle).ToList();
-        if (manquants.Count > 0) Ligne($"  ATTENTION Sérénade {Serenade} ne lance plus l'ultime de : {string.Join(", ", manquants)} (voir lasource Bellaphone.cs)");
-        serenade.Grades.Clear();
-        foreach (var b in Bellauras)
+        var allies = new List<EffetSortie>(); var ennemis = new List<EffetSortie>();
+        var alliesTexte = new List<string>(); var ennemisTexte = new List<string>();
+        foreach (var e in Grades(entree)[0].Effets.Where(e => e.EstVisible))
         {
-            var u = Grades(b.ultime);
-            var g = u.Count >= GradeUltime ? u[GradeUltime - 1] : null;
-            var gs = GradeBuilder(propres[0], g?.Effets ?? new(), g?.Critiques ?? new(), true);
-            serenade.Grades.Add(gs);
+            bool ennemi = e.Masque.Split(',')[0].Trim() == "A";
+            var l = Ligne(e);
+            if (l == null) continue;
+            if (l.Operator == "/") (ennemi ? ennemisTexte : alliesTexte).Add(l.Label);
+            else (ennemi ? ennemis : allies).Add(l);
         }
-        Ligne($"  Sérénade ({Serenade}) : 6 grades = l'ultime de chaque Bellaura");
-        return serenade;
-    }
-
-    /// <summary>data/bellaphone.json: each Bellaura (its switch spell), what allies / enemies get inside its halo.</summary>
-    object BellauraBuilder(SortedSet<int> icones)
-    {
-        var liste = new List<object>();
-        int i = 0;
-        foreach (var b in Bellauras)
-        {
-            i++;
-            var sort = Sort(b.changement);
-            var entree = Grades(b.entree);
-            if (sort == null || entree.Count == 0) { Ligne($"  ATTENTION Bellaura {b.cle} : sort {b.changement} ou entrée {b.entree} introuvable, bellaphone.json non écrit"); return null; }
-            icones.Add(sort.IconId);
-            var allies = new List<EffetSortie>(); var ennemis = new List<EffetSortie>();
-            var alliesTexte = new List<string>(); var ennemisTexte = new List<string>();
-            foreach (var e in entree[0].Effets.Where(e => e.EstVisible))
-            {
-                bool ennemi = e.Masque.Split(',')[0].Trim() == "A";
-                var l = Ligne(e);
-                if (l == null) continue;
-                if (l.Operator == "/") (ennemi ? ennemisTexte : alliesTexte).Add(l.Label);
-                else (ennemi ? ennemis : allies).Add(l);
-            }
-            liste.Add(new BellauraSortie { Key = b.cle, SerenadeGrade = i, Spell = sort, Allies = allies, Enemies = ennemis, AlliesText = alliesTexte, EnemiesText = ennemisTexte });
-        }
-        Ligne($"  Bellaphone : {liste.Count} Bellaura (sorts de changement {Bellauras[0].changement}-{Bellauras[^1].changement})");
-        return new { bellauras = liste };
+        return (allies, alliesTexte, ennemis, ennemisTexte);
     }
 
     // ---------- zone (2.73 SpellZoneInfo: the visible effect with the biggest surface) ----------
@@ -782,7 +739,7 @@ public sealed partial class Sorts
     void Detail(string s) { if (!o.Court) Console.WriteLine(s); rap.AppendLine(s); }
 }
 
-// ---------- spells.json / bellaphone.json shapes (2.73 exporter) ----------
+// ---------- spells.json shapes (2.73 exporter) ----------
 
 public sealed class ZoneSortie
 {
@@ -825,15 +782,4 @@ public sealed class ClasseSortie
     [JsonPropertyName("id")] public int Id { get; set; }
     [JsonPropertyName("name")] public string Name { get; set; }
     [JsonPropertyName("spells")] public List<SortSortie> Spells { get; set; } = new();
-}
-
-public sealed class BellauraSortie
-{
-    [JsonPropertyName("key")] public string Key { get; set; }
-    [JsonPropertyName("serenadeGrade")] public int SerenadeGrade { get; set; }
-    [JsonPropertyName("spell")] public SortSortie Spell { get; set; }
-    [JsonPropertyName("allies")] public List<EffetSortie> Allies { get; set; }
-    [JsonPropertyName("enemies")] public List<EffetSortie> Enemies { get; set; }
-    [JsonPropertyName("alliesText")] public List<string> AlliesText { get; set; }
-    [JsonPropertyName("enemiesText")] public List<string> EnemiesText { get; set; }
 }

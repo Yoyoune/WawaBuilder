@@ -5553,6 +5553,7 @@ function openClassPicker() {
     btn.innerHTML = `<span>${escapeHtml(breed.name)}</span>`;
     btn.addEventListener("click", () => {
       closeClassPicker();
+      currentLineageId = null; // the first lineage of the class
       openClassSpells(breed.id);
     });
     body.appendChild(btn);
@@ -5596,8 +5597,6 @@ function zoneLineHtml(zone) {
 }
 
 function renderSpellVariantCard(spell, level, simOpts) {
-  // Serenade (Bellaphone) : effects hidden behind the 6 Bellaura icons (one grade per colour)
-  if (spell.id === SERENADE_SPELL_ID && spell.grades && spell.grades.length === 6) return renderSerenadeCard(spell, level);
   const grade = pickGradeForLevel(spell, level);
   const card = document.createElement("div");
   card.className = "spell-card";
@@ -5630,7 +5629,7 @@ function renderSpellVariantCard(spell, level, simOpts) {
   } else if (grade.maxCastPerTarget) {
     paramsItems.push(plainParamItem(`${grade.maxCastPerTarget} lancer${grade.maxCastPerTarget > 1 ? "s" : ""} par tour par cible`));
   }
-  if (grade.maxStack) paramsItems.push(plainParamItem(`Cumul : ${grade.maxStack}`));
+  if (grade.maxStack > 0) paramsItems.push(plainParamItem(`Cumul : ${grade.maxStack}`));
 
   card.innerHTML = `
     <div class="spell-card-header">
@@ -5654,148 +5653,105 @@ function renderSpellVariantCard(spell, level, simOpts) {
   return card;
 }
 
-// ---------- Bellaphone : Bellaura (6 colours) ----------
+// ---------- Lignées (two per class) ----------
 
-// The 6 Bellaura (data/bellaphone.json, written by outils/WawaSync from Jondo: the switch spells 50143-50148 and what their halo gives allies / enemies).
-const BELLAURA_ICON_ORDER = ["pourpre", "emeraude", "turquoise", "ebene", "ivoire", "ocre"];
-const SERENADE_SPELL_ID = 33310; // Jondo SÃ©rÃ©nade : WawaSync gives it 6 grades = the ultimate it casts for each Bellaura (grade n = serenadeGrade n)
-let bellaphoneData = null;
+// data/lignees.json, written by outils/WawaSync from Jondo : for each class its two lineages (name, text, ultimate spell, and "spells" = class spell id ->
+// the spell shown in its place while that lineage is chosen). "pending" = the lineages of the class are not defined yet.
+let lineagesData = null;
+let currentLineageId = null; // lineage shown in the class spells modal (null = the first one)
 
-async function loadBellaphoneData() {
-  // versioned URL : a browser/CDN cached copy of the older file (without allies/enemies) must never be reused
-  if (!bellaphoneData) bellaphoneData = await fetch("data/bellaphone.json?v=20261209a", { cache: "no-cache" }).then(r => r.json());
-  return bellaphoneData;
+async function loadLineagesData() {
+  if (!lineagesData) lineagesData = await fetch("data/lignees.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  return lineagesData;
 }
 
-/** The 6 Bellaura of data/bellaphone.json sorted in the Dofus icon order. */
-function bellauraSorted(data) {
-  return BELLAURA_ICON_ORDER.map(k => data.bellauras.find(b => b.key === k)).filter(Boolean);
-}
-
-/** One round icon button (a Stasis Dofus) for a Bellaura. */
-function bellauraButton(b, extraClass) {
-  const btn = document.createElement("button");
-  btn.type = "button";
-  btn.className = "bellaura-btn" + (extraClass ? " " + extraClass : "");
-  btn.title = b.spell.name;
-  btn.setAttribute("aria-label", b.spell.name);
+/** A picture of icons/lignees. */
+function lineageIconEl(lineage, className) {
   const img = document.createElement("img");
-  img.src = `icons/spells/${b.spell.iconId}.png`;
+  img.className = className;
+  img.src = `icons/lignees/${lineage.id}.png`;
   img.alt = "";
-  btn.appendChild(img);
-  return btn;
+  return img;
 }
 
-/** Serenade : the spell itself shows no effect line ; 6 Bellaura icons (right of the name) open the effects of the grade of the matching colour. */
-function renderSerenadeCard(spell, level) {
-  const base = spell.grades[0];
-  const head = renderSpellVariantCard({ ...spell, grades: [base] }, level);
-  // no damage / effect section on the closed spell : only the description, the zone and the parameters
-  head.querySelectorAll(".damage-toggle-row, .damage-content").forEach(e => e.remove());
-  const eff = head.querySelector(".spell-card-effects");
-  if (eff) { if (eff.previousElementSibling && eff.previousElementSibling.tagName === "HR") eff.previousElementSibling.remove(); eff.remove(); }
-
-  const bar = document.createElement("div");
-  bar.className = "bellaura-btn-row bellaura-btn-row-inline";
-  head.querySelector(".spell-card-header").appendChild(bar);
-
-  const detail = document.createElement("div");
-  detail.className = "bellaura-detail hidden";
-  head.appendChild(detail);
-
-  loadBellaphoneData().then(data => {
-    const buttons = [];
-    for (const b of bellauraSorted(data)) {
-      const btn = bellauraButton(b, "bellaura-btn-small");
-      btn.addEventListener("click", () => {
-        const open = !btn.classList.contains("active");
-        buttons.forEach(x => x.classList.remove("active"));
-        detail.innerHTML = "";
-        if (!open) { detail.classList.add("hidden"); return; }
-        btn.classList.add("active");
-        const g = spell.grades[b.serenadeGrade - 1] || base;
-        const title = document.createElement("div");
-        title.className = "bellaura-detail-title";
-        title.textContent = `${spell.name} — ${b.spell.name}`;
-        const card = renderSpellVariantCard({ ...spell, grades: [g] }, level);
-        // only the effects of that grade : drop the header, the description/zone and the parameters
-        card.querySelectorAll(".spell-card-header, .spell-card-top, .spell-card-params, hr").forEach(e => e.remove());
-        detail.append(title, card);
-        detail.classList.remove("hidden");
-      });
-      buttons.push(btn);
-      bar.appendChild(btn);
-    }
-  }).catch(e => console.error("bellaphone.json", e));
-  return head;
+/** The lineage itself, laid out like a spell : picture, name, what it does. The Bellaphone's ones also give what their Bellaura does to allies and enemies. */
+function renderLineageCard(lineage) {
+  const card = document.createElement("div");
+  card.className = "spell-card";
+  card.innerHTML = `
+    <div class="spell-card-header">
+      <span class="spell-card-icon-slot"></span>
+      <div class="spell-card-header-text"><div class="spell-card-title">${escapeHtml(lineage.name)}</div></div>
+    </div>
+    <div class="spell-card-top"><div class="spell-card-description">${escapeHtml(lineage.description)}</div></div>`;
+  card.querySelector(".spell-card-icon-slot").replaceWith(lineageIconEl(lineage, "spell-card-icon lineage-icon"));
+  if (lineage.allies || lineage.enemies) {
+    const side = (title, cls, effects, texts) => {
+      const lines = (effects || []).map(effectLineHtml).concat((texts || []).map(t => specialSpellLineHtml("", t)));
+      return lines.length ? `<div><div class="lineage-side-title ${cls}">${title}</div><div class="effects-col">${lines.join("")}</div></div>` : "";
+    };
+    const sides = side("Alliés", "lineage-side-ally", lineage.allies, lineage.alliesText) + side("Ennemis", "lineage-side-enemy", lineage.enemies, lineage.enemiesText);
+    if (sides) card.insertAdjacentHTML("beforeend", `<hr class="spell-card-hr"><div class="lineage-sides">${sides}</div>`);
+  }
+  return card;
 }
 
-/** Bellaphone class page : a row of 6 Bellaura icons ; a click shows that Bellaura's effects under the row. */
-function renderBellauraPanel() {
+/** The « Lignée » frame : the icons of the two lineages, then the chosen one (left) and its ultimate (right). onPick(id) when an icon is clicked. */
+function renderLineagePanel(classLineages, chosen, level, onPick) {
   const panel = document.createElement("div");
-  panel.className = "bellaura-panel";
+  panel.className = "lineage-panel";
   const top = document.createElement("div");
-  top.className = "bellaura-panel-top";
-  const label = document.createElement("span");
-  label.className = "bellaura-panel-label";
-  label.textContent = "Bellaura";
-  const bar = document.createElement("div");
-  bar.className = "bellaura-btn-row";
-  top.append(label, bar);
-  const detail = document.createElement("div");
-  detail.className = "bellaura-detail hidden";
-  panel.append(top, detail);
-
-  loadBellaphoneData().then(data => {
-    const buttons = [];
-    for (const b of bellauraSorted(data)) {
-      const btn = bellauraButton(b);
-      btn.addEventListener("click", () => {
-        const open = !btn.classList.contains("active");
-        buttons.forEach(x => x.classList.remove("active"));
-        detail.innerHTML = "";
-        if (!open) { detail.classList.add("hidden"); return; }
-        btn.classList.add("active");
-        const card = renderSpellVariantCard(b.spell, getCharLevel());
-        // a Bellaura is a glyph buff, not a cast : no level / PA / range / cumul parameters, just its effects
-        card.querySelectorAll(".spell-card-params, .spell-card-level, .spell-card-effects, hr").forEach(e => e.remove());
-        // all the effects, in 2 columns : left = allies of the Bellaphone, right = enemies
-        const sideHtml = (title, cls, effects, texts) => {
-          const lines = (effects || []).map(effectLineHtml).concat((texts || []).map(t => specialSpellLineHtml("", t)));
-          return `<div class="bellaura-side"><div class="bellaura-side-title ${cls}">${title}</div><div class="effects-col">${lines.join("") || '<span class="stat-empty">Aucun effet</span>'}</div></div>`;
-        };
-        const sides = document.createElement("div");
-        sides.className = "bellaura-sides";
-        sides.innerHTML = sideHtml("Alliés", "bellaura-side-ally", b.allies, b.alliesText) + sideHtml("Ennemis", "bellaura-side-enemy", b.enemies, b.enemiesText);
-        card.appendChild(sides);
-        detail.appendChild(card);
-        detail.classList.remove("hidden");
-      });
-      buttons.push(btn);
-      bar.appendChild(btn);
-    }
-  }).catch(e => console.error("bellaphone.json", e));
+  top.className = "lineage-panel-top";
+  top.innerHTML = `<span class="lineage-panel-label">Lignée</span>`;
+  panel.appendChild(top);
+  if (classLineages.pending) {
+    top.insertAdjacentHTML("beforeend", `<span class="lineage-pending">À venir</span>`);
+    return panel;
+  }
+  for (const lineage of classLineages.lineages) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "lineage-btn" + (lineage === chosen ? " active" : "");
+    btn.title = lineage.name;
+    btn.setAttribute("aria-label", lineage.name);
+    btn.setAttribute("aria-pressed", String(lineage === chosen));
+    btn.appendChild(lineageIconEl(lineage, ""));
+    btn.addEventListener("click", () => { if (lineage !== chosen) onPick(lineage.id); });
+    top.appendChild(btn);
+  }
+  const cards = document.createElement("div");
+  cards.className = "lineage-cards";
+  cards.appendChild(renderLineageCard(chosen));
+  if (chosen.ultimate) cards.appendChild(renderSpellVariantCard(chosen.ultimate, level));
+  panel.appendChild(cards);
   return panel;
 }
 
-function openClassSpells(breedId) {
+async function openClassSpells(breedId) {
   const breed = BREEDS.find(b => b.id === breedId);
   if (!breed) return;
   currentClassBreedId = breedId;
+  const data = await loadLineagesData().catch(e => { console.error("lignees.json", e); return null; });
+  if (currentClassBreedId !== breedId) return; // closed, or another class opened, while the file was loading
   document.getElementById("classSpellsModalTitle").textContent = breed.name;
   const body = document.getElementById("classSpellsModalBody");
   body.innerHTML = "";
   const level = getCharLevel();
 
-  // Bellaphone (breed 21) : the Bellaura icons come first, inside the frame
-  if (breed.id === 21) body.appendChild(renderBellauraPanel());
+  // the « Lignée » frame comes first ; the chosen lineage puts its own spells in place of the class's
+  const classLineages = data && data.classes[breed.id];
+  const lineage = classLineages && (classLineages.lineages.find(l => l.id === currentLineageId) || classLineages.lineages[0]);
+  if (classLineages) {
+    body.appendChild(renderLineagePanel(classLineages, lineage, level, id => { currentLineageId = id; openClassSpells(breed.id); }));
+  }
+  const shown = spell => (lineage && lineage.spells[spell.id]) || spell;
 
   for (const spell of breed.spells) {
     const row = document.createElement("div");
     row.className = "compatible-sets-body";
     row.style.marginBottom = "16px";
-    row.appendChild(renderSpellVariantCard(spell, level));
-    if (spell.variant) row.appendChild(renderSpellVariantCard(spell.variant, level));
+    row.appendChild(renderSpellVariantCard(shown(spell), level));
+    if (spell.variant) row.appendChild(renderSpellVariantCard(shown(spell.variant), level));
     body.appendChild(row);
   }
 

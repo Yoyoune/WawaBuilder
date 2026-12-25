@@ -62,6 +62,67 @@ public static class Png
         return png.ToArray();
     }
 
+    /// <summary>Reads an 8-bit RGB / RGBA PNG without interlacing (the lineage pictures); null for any other kind.</summary>
+    public static (byte[] rgba, int w, int h)? Decode(byte[] f)
+    {
+        static int BE(byte[] b, int o) => (b[o] << 24) | (b[o + 1] << 16) | (b[o + 2] << 8) | b[o + 3];
+        if (f.Length < 33 || f[1] != 'P' || f[2] != 'N' || f[3] != 'G') return null;
+        int w = BE(f, 16), h = BE(f, 20), couleur = f[25];
+        if (f[24] != 8 || (couleur != 2 && couleur != 6) || f[28] != 0) return null;
+        using var idat = new MemoryStream();
+        for (int p = 8; p + 12 <= f.Length;)
+        {
+            int n = BE(f, p);
+            if (f[p + 4] == 'I' && f[p + 5] == 'D') idat.Write(f, p + 8, n);
+            p += n + 12;
+        }
+        idat.Position = 0;
+        int bpp = couleur == 6 ? 4 : 3, pas = w * bpp;
+        var brut = new byte[(pas + 1) * h];
+        using (var z = new ZLibStream(idat, CompressionMode.Decompress)) z.ReadExactly(brut);
+        var px = new byte[pas * h]; var rgba = new byte[w * h * 4];
+        for (int y = 0; y < h; y++)
+        {
+            int type = brut[y * (pas + 1)];
+            for (int x = 0; x < pas; x++)
+            {
+                int a = x >= bpp ? px[y * pas + x - bpp] : 0, b = y > 0 ? px[(y - 1) * pas + x] : 0, c = x >= bpp && y > 0 ? px[(y - 1) * pas + x - bpp] : 0;
+                px[y * pas + x] = (byte)(brut[y * (pas + 1) + 1 + x] + type switch { 0 => 0, 1 => a, 2 => b, 3 => (a + b) >> 1, _ => Paeth(a, b, c) });
+            }
+            for (int x = 0; x < w; x++)
+            {
+                int s = y * pas + x * bpp, d = (y * w + x) * 4;
+                rgba[d] = px[s]; rgba[d + 1] = px[s + 1]; rgba[d + 2] = px[s + 2]; rgba[d + 3] = bpp == 4 ? px[s + 3] : (byte)255;
+            }
+        }
+        return (rgba, w, h);
+    }
+
+    /// <summary>Shrinks to <paramref name="max"/> pixels at most (average of the covered pixels, weighted by their opacity).</summary>
+    public static byte[] Shrink(byte[] png, int max)
+    {
+        if (Decode(png) is not var (px, w, h) || Math.Max(w, h) <= max) return png;
+        double k = (double)Math.Max(w, h) / max;
+        int l = Math.Max(1, (int)Math.Round(w / k)), m = Math.Max(1, (int)Math.Round(h / k));
+        var r = new byte[l * m * 4];
+        for (int y = 0; y < m; y++)
+            for (int x = 0; x < l; x++)
+            {
+                double x0 = (double)x * w / l, x1 = (double)(x + 1) * w / l, y0 = (double)y * h / m, y1 = (double)(y + 1) * h / m, sr = 0, sv = 0, sb = 0, sa = 0, st = 0;
+                for (int j = (int)y0; j < Math.Min(h, Math.Ceiling(y1)); j++)
+                    for (int i = (int)x0; i < Math.Min(w, Math.Ceiling(x1)); i++)
+                    {
+                        double part = (Math.Min(x1, i + 1) - Math.Max(x0, i)) * (Math.Min(y1, j + 1) - Math.Max(y0, j));
+                        int s = (j * w + i) * 4; double a = part * px[s + 3];
+                        sr += px[s] * a; sv += px[s + 1] * a; sb += px[s + 2] * a; sa += a; st += part;
+                    }
+                int d = (y * l + x) * 4;
+                if (sa > 0) { r[d] = (byte)Math.Round(sr / sa); r[d + 1] = (byte)Math.Round(sv / sa); r[d + 2] = (byte)Math.Round(sb / sa); }
+                r[d + 3] = (byte)Math.Round(sa / st);
+            }
+        return Encode(r, l, m);
+    }
+
     static int Paeth(int a, int b, int c)
     {
         int p = a + b - c, pa = Math.Abs(p - a), pb = Math.Abs(p - b), pc = Math.Abs(p - c);
