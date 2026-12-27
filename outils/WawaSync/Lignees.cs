@@ -20,6 +20,9 @@ public sealed partial class Sorts
     /// <summary>Spells cast by a trap or a glyph, replaced in the lineage being read (Afficher).</summary>
     Dictionary<int, int> sousSortsDeLaLignee = new();
 
+    /// <summary>The pairs (base, variant) that spell_variants.json gives to the copies of the lineages.</summary>
+    readonly List<(int baseId, int variante)> pairesDeCopies = new();
+
     object LigneesBuilder(List<ClasseSortie> classes, SortedSet<int> icones)
     {
         string fClasses = Path.Combine(o.Jondo, "datos", "nos_ajouts_lignees_classes.json"), fCopies = Path.Combine(o.Jondo, "datos", "nos_ajouts_lignees_copies.json");
@@ -63,6 +66,7 @@ public sealed partial class Sorts
                     if (r.IconId == 0 || r.IconId > 50000) r.IconId = p.IconId;
                     s.Spells[p.Id] = r; icones.Add(r.IconId); remplacements++;
                 }
+                RangerLesPairesRefaites(s, classes.First(x => x.Id == id).Spells, copies);
                 foreach (var k in copies.Keys.Where(k => propres.All(p => p.Id != k))) Detail($"  lignée {lid} : {k} remplacé par {copies[k]}, mais absent des sorts de la classe");
 
                 // Bellaphone: what the Bellaura of the lineage gives inside its halo
@@ -86,6 +90,26 @@ public sealed partial class Sorts
         }
         Ligne($"Lignées : {sortie.Values.Sum(x => x.Lineages.Count)} lignées, {remplacements} sorts changés");
         return new { classes = sortie };
+    }
+
+    /// <summary>
+    /// A lineage may pair its spells otherwise than the class (Ouginak, 2026-12-27: Molosse goes with Aboi and no longer with Mâchoire). The page
+    /// shows a row per official pair, so each remade pair takes one of the official rows it comes from, in the order of the levels.
+    /// </summary>
+    void RangerLesPairesRefaites(LigneeSortie s, List<SortSortie> rangees, Dictionary<int, int> copies)
+    {
+        var rang = new Dictionary<int, int>();
+        for (int i = 0; i < rangees.Count; i++) { rang[rangees[i].Id] = i; if (rangees[i].Variant != null) rang[rangees[i].Variant.Id] = i; }
+        var officiel = copies.GroupBy(x => x.Value).ToDictionary(g => g.Key, g => g.First().Key);
+        int Rang(int copie) => officiel.TryGetValue(copie, out int o) && rang.TryGetValue(o, out int r) && s.Spells.ContainsKey(o) ? r : -1;
+        var refaites = pairesDeCopies.Where(p => Rang(p.baseId) >= 0 && Rang(p.variante) >= 0 && Rang(p.baseId) != Rang(p.variante)).ToList();
+        if (refaites.Count == 0) return;
+        var places = refaites.SelectMany(p => new[] { Rang(p.baseId), Rang(p.variante) }).Distinct().OrderBy(x => x).ToList();
+        if (places.Count != refaites.Count || places.Any(i => rangees[i].Variant == null)) { Ligne($"  ATTENTION lignée {s.Id} : {refaites.Count} paires refaites pour {places.Count} rangées, laissées dans l'ordre officiel"); return; }
+        var cartes = refaites.SelectMany(p => new[] { p.baseId, p.variante }).ToDictionary(x => x, x => s.Spells[officiel[x]]);
+        var ordre = refaites.OrderBy(p => cartes[p.baseId].ObtainLevel).ThenBy(p => Rang(p.baseId)).ToList();
+        for (int i = 0; i < places.Count; i++) { s.Spells[rangees[places[i]].Id] = cartes[ordre[i].baseId]; s.Spells[rangees[places[i]].Variant.Id] = cartes[ordre[i].variante]; }
+        Ligne($"  lignée {s.Id} : paires refaites " + string.Join(", ", ordre.Select(p => $"{cartes[p.baseId].Name} / {cartes[p.variante].Name}")));
     }
 
     /// <summary>Every spell that stands for an official one in some lineage.</summary>

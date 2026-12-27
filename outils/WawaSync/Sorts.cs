@@ -245,6 +245,7 @@ public sealed partial class Sorts
                 }
             // since the lineages (2026-12-18) the file also holds the pairs of their copies: they belong to data/lignees.json
             var copies = CopiesDesLignees();
+            pairesDeCopies.AddRange(paires.Where(p => copies.Contains(p.baseId) && copies.Contains(p.variante)).Select(p => (p.baseId, p.variante)));
             int paireDeCopies = paires.RemoveAll(p => copies.Contains(p.baseId) || copies.Contains(p.variante));
             Ligne($"spell_variants.json : {paires.Count} paires, et {paireDeCopies} paires de sorts de lignée (voir les lignées)");
 
