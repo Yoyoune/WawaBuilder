@@ -420,7 +420,10 @@ public sealed partial class Sorts
         {
             int idFiche = na.GetValue<int>();
             string dossier = Path.Combine(o.NosAjouts, "donnees", "donjons");
-            string chemin = Directory.Exists(dossier) ? Directory.GetFiles(dossier, $"{idFiche} *.json").FirstOrDefault() : null;
+            // a dungeon that lost its place for a while keeps its sheet in donnees\en-attente\donjons (the five that stood in La
+            // Source until 2026-12-28): its page stays
+            string attente = Path.Combine(o.NosAjouts, "donnees", "en-attente", "donjons");
+            string chemin = new[] { dossier, attente }.Where(Directory.Exists).SelectMany(d => Directory.GetFiles(d, $"{idFiche} *.json")).FirstOrDefault();
             if (chemin == null) { Ligne($"  ATTENTION donjon de nos ajouts {idFiche} : fiche introuvable dans {dossier}, page non écrite"); return null; }
             fiche = JsonNode.Parse(File.ReadAllText(chemin))!.AsObject();
         }

@@ -136,7 +136,8 @@ Ce qui est **calculé** à chaque passage :
     script de galerie, en sont retirées. Refait le 2026-12-15 à 01:03 (après une installation finie à 01:02 ; ligne de
     contrôle « 621 rooms composed at 8 (247 with their boss); 6 with nobody to put in. », celle du serveur) : seuls
     changements, la salle de la Caverne de Cire Momore (donjon 9151) et le Pinacle du Temple, où Zuhul est maintenant
-    seul. Un relevé ou un `--wiki` lancé PENDANT une installation lit des fichiers à moitié réécrits (le 2026-12-15 :
+    seul. Refait le 2026-12-28 à 23:20 (623 salles ; les six donjons de La Source ont leurs vraies familles ; Jondo a remis
+    Émeraude et retiré les Koalaks du Repaire de Skeunk). Un relevé ou un `--wiki` lancé PENDANT une installation lit des fichiers à moitié réécrits (le 2026-12-15 :
     famille des Échos Hiératiques lue « Monstres ») : attendre la fin de `Installer.ps1`. **À refaire, puis
     `--wiki`, chaque fois que les donjons de Jondo changent.** Le serveur n'applique de cette disposition que les
     salles gardées, les listes par salle (`rosters`), les salles à monstre seul et les boss en plus : la liste
@@ -175,7 +176,9 @@ Ce qui est **écrit à la main** :
   - `officiels` : réglages d'une page existante (donjons Jondo, boss et leur ordre, boss regroupés sous un titre
     comme « Blops Royaux », généralités, `bossEnPlus`, `monstresEnPlus`, `sansMonstres`) ;
   - `nouveaux` : pages ajoutées, refaites à chaque passage (marquées `"nouveau": true` dans `wiki.json`) : les 2
-    donjons de La Source (`jondo` : donjon de Jondo), les 50 donjons Wakfu (`nosAjouts` : id de la fiche ;
+    donjons de La Source jusqu'au 2026-12-28, ses 6 depuis (212, 214, 216, 210, 218, 220, niveaux 30 à 180 ; `jondo` :
+    donjon de Jondo), les 50 donjons Wakfu (`nosAjouts` : id de la fiche, cherchée aussi dans
+    `Nos ajouts\donnees\en-attente\donjons` : 5 donjons y attendent leur nouvelle place et gardent leur page ;
     `famille` : nom de famille affiché ; depuis le 2026-12-16, aussi le Labowatoire de Womewo, fiche 9152, boss
     Grand Wabbit GM, famille officielle Wabbits mutants) et, depuis le 2026-12-09, les temples des 2 titans,
     Gargandyas et Zuhul (`boss` : le titan seul ; `titre` : le mot du titre de sa partie, « Titan » au lieu de
