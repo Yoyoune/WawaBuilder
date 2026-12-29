@@ -3719,11 +3719,6 @@
       "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
     },
     {
-      "id": 7113,
-      "nom": "Dofawa",
-      "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
-    },
-    {
       "id": 7116,
       "nom": "Anneau Merta",
       "raison": "marqué en rouge dans « WawaBuilder - Panoplies et objets.xlsx » (2026-12-02), onglet Items sans panoplie"
@@ -6867,6 +6862,101 @@
       "id": 14605,
       "nom": "Geishanneau",
       "raison": "retiré du builder à la demande (2026-12-16 : « retire geishanneau ») : reste en jeu"
+    },
+    {
+      "id": 21995,
+      "nom": "Sprynt",
+      "raison": "prysmaradite, retirée du builder à la demande (2026-12-29 : « retire du builder toutes les prymaradites ») : reste en jeu"
+    },
+    {
+      "id": 22001,
+      "nom": "Surpryz",
+      "raison": "prysmaradite, retirée du builder à la demande (2026-12-29 : « retire du builder toutes les prymaradites ») : reste en jeu"
+    },
+    {
+      "id": 22004,
+      "nom": "Prynyang",
+      "raison": "prysmaradite, retirée du builder à la demande (2026-12-29 : « retire du builder toutes les prymaradites ») : reste en jeu"
+    },
+    {
+      "id": 22007,
+      "nom": "Ratrapry",
+      "raison": "prysmaradite, retirée du builder à la demande (2026-12-29 : « retire du builder toutes les prymaradites ») : reste en jeu"
+    },
+    {
+      "id": 22010,
+      "nom": "Prygen",
+      "raison": "prysmaradite, retirée du builder à la demande (2026-12-29 : « retire du builder toutes les prymaradites ») : reste en jeu"
+    },
+    {
+      "id": 22011,
+      "nom": "Prycipithon Mate",
+      "raison": "prysmaradite, retirée du builder à la demande (2026-12-29 : « retire du builder toutes les prymaradites ») : reste en jeu"
+    },
+    {
+      "id": 22012,
+      "nom": "Prycipithon Brillante",
+      "raison": "prysmaradite, retirée du builder à la demande (2026-12-29 : « retire du builder toutes les prymaradites ») : reste en jeu"
+    },
+    {
+      "id": 22013,
+      "nom": "Prycipithon Iridescente",
+      "raison": "prysmaradite, retirée du builder à la demande (2026-12-29 : « retire du builder toutes les prymaradites ») : reste en jeu"
+    },
+    {
+      "id": 22014,
+      "nom": "Espryt",
+      "raison": "prysmaradite, retirée du builder à la demande (2026-12-29 : « retire du builder toutes les prymaradites ») : reste en jeu"
+    },
+    {
+      "id": 22015,
+      "nom": "Korprys",
+      "raison": "prysmaradite, retirée du builder à la demande (2026-12-29 : « retire du builder toutes les prymaradites ») : reste en jeu"
+    },
+    {
+      "id": 22018,
+      "nom": "Caraprys",
+      "raison": "prysmaradite, retirée du builder à la demande (2026-12-29 : « retire du builder toutes les prymaradites ») : reste en jeu"
+    },
+    {
+      "id": 22019,
+      "nom": "Prysmaru",
+      "raison": "prysmaradite, retirée du builder à la demande (2026-12-29 : « retire du builder toutes les prymaradites ») : reste en jeu"
+    },
+    {
+      "id": 22020,
+      "nom": "Prysmenvout",
+      "raison": "prysmaradite, retirée du builder à la demande (2026-12-29 : « retire du builder toutes les prymaradites ») : reste en jeu"
+    },
+    {
+      "id": 22021,
+      "nom": "Supprys",
+      "raison": "prysmaradite, retirée du builder à la demande (2026-12-29 : « retire du builder toutes les prymaradites ») : reste en jeu"
+    },
+    {
+      "id": 22022,
+      "nom": "Aprybou",
+      "raison": "prysmaradite, retirée du builder à la demande (2026-12-29 : « retire du builder toutes les prymaradites ») : reste en jeu"
+    },
+    {
+      "id": 22023,
+      "nom": "Pryximite",
+      "raison": "prysmaradite, retirée du builder à la demande (2026-12-29 : « retire du builder toutes les prymaradites ») : reste en jeu"
+    },
+    {
+      "id": 22024,
+      "nom": "Prymune",
+      "raison": "prysmaradite, retirée du builder à la demande (2026-12-29 : « retire du builder toutes les prymaradites ») : reste en jeu"
+    },
+    {
+      "id": 22025,
+      "nom": "Prysantor",
+      "raison": "prysmaradite, retirée du builder à la demande (2026-12-29 : « retire du builder toutes les prymaradites ») : reste en jeu"
+    },
+    {
+      "id": 32164,
+      "nom": "Indeprys",
+      "raison": "prysmaradite, retirée du builder à la demande (2026-12-29 : « retire du builder toutes les prymaradites ») : reste en jeu"
     }
   ]
 }

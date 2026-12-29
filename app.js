@@ -204,9 +204,8 @@ const FAMILIAR_EXCHANGES = {
 
 
 // WawaBuilder (Jondo / Dofus 3 data, synced by outils/WawaSync): every equipment Jondo has is
-// exported, so the dofus slot holds Dofus and Prysmaradites (trophées excluded 2026-12-15, their
-// choice removed from the picker 2026-12-16; the 2.73 builder had
-// dropped the last two) - the dofus slot opens a picker again, like the familier slot.
+// exported, minus the exclusions: trophées (2026-12-15) and Prysmaradites (2026-12-29) are out, so the dofus slot
+// holds only Dofus and opens their list directly, without a category picker.
 // Familier slot (2026-12-14 : three choices): "Familier" (type 18), "Montilier" (type 121) and "Monture" (Dofus 3 mounts are
 // items: Dragodinde 331, Muldo 332, Volkorne 333).
 const SLOT_CATEGORY_CHOICES = {
@@ -214,10 +213,6 @@ const SLOT_CATEGORY_CHOICES = {
     { key: "familier", label: "Familier", icon: "icons/slot-placeholders/familier.png" },
     { key: "montilier", label: "Montilier", icon: "icons/ui/montilier.png" },
     { key: "monture", label: "Monture", icon: "icons/ui/monture.png" },
-  ],
-  dofus: [
-    { key: "dofus", label: "Dofus", icon: "icons/slot-placeholders/dofus.png" },
-    { key: "prysmaradite", label: "Prysmaradite", icon: "icons/ui/prysmaradite.png" },
   ],
 };
 const CATEGORY_LABELS = {
