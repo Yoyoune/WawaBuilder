@@ -157,8 +157,12 @@
       "succes": "{c:gold|Imagori (Statue)} : Les combattants alliés doivent finir leur tour sur la même case que celle où ils l’ont commencé, pendant toute la durée du combat.\n{c:gold|Imagori (Survivant)} : Aucun combattant allié ne doit mourir.\n{c:gold|Imagori (Duo)} : Vaincre tous les monstres\u00A0avec 2 personnages maximum et en moins de 40\u00A0tours.\n{c:gold|Imagori (Spécial)} « Taper là où ça fait mal » : Les alliés ne doivent jamais frapper Imagori en mêlée quand il réduit la mêlée, ni à distance quand il réduit la distance." },
     { "nosAjouts": 9147, "famille": "Férociraptors",
       "succes": "{c:gold|Fulgurosaure (Prudent)} : Les combattants alliés ne doivent jamais finir leur tour sur une cellule adjacente à celle d’un ennemi.\n{c:gold|Fulgurosaure (Focus)} : Lorsqu’un ennemi est attaqué par un allié, il doit être achevé avant qu’un autre ennemi ne soit attaqué.\n{c:gold|Fulgurosaure (Duo)} : Vaincre tous les monstres\u00A0avec 2 personnages maximum et en moins de 40\u00A0tours.\n{c:gold|Fulgurosaure (Spécial)} « Ailes coupées » : Le Fulgurosaure ne doit absorber aucune Pierre d’Aile." },
+    { "nosAjouts": 9153, "famille": "Abyssaux du Gouffre du Gigalodon" },
+    { "nosAjouts": 9154, "famille": "Abyssaux du Gouffre du Gigalodon" },
+    { "nosAjouts": 9155, "famille": "Abyssaux du Gouffre du Gigalodon" },
     { "nosAjouts": 9150, "famille": "Gardiens solitaires",
       "succes": "{c:gold|Rushu (Misanthrope)} : Les combattants alliés ne doivent jamais finir leur tour sur une cellule adjacente à celle d’un autre combattant allié.\n{c:gold|Rushu (Hardi)} : Les combattants alliés doivent finir leur tour sur une cellule adjacente à celle d’un ennemi.\n{c:gold|Rushu (Trio)} : Vaincre tous les monstres\u00A0avec 3 personnages maximum et en moins de 80\u00A0tours.\n{c:gold|Rushu (Spécial)} « Table rase » : Tous les Vestiges doivent être détruits avant que Rushu ne soit achevé." },
+    { "nosAjouts": 9156, "famille": "Gardiens solitaires" },
 
     { "name": "Temple de Gargandyas", "level": 200, "boss": [8062], "titre": "Titan" },
     { "name": "Temple de Zuhul", "level": 200, "boss": [8427], "titre": "Titan",

@@ -5203,6 +5203,8 @@ function isPaFilterItem(item) {
   // Special case per user request: "Collier de Bavdur" (+2 PA) is the one amulette allowed
   // in the PA list even though it fails the "not amulette" rule below.
   if (item.id === 22214) return true;
+  // Same for "Le crochet" (+2 PA, notre objet 910183), demande du 2026-12-29.
+  if (item.id === 910183) return true;
   if (item.slot === "amulette" || PA_PM_EXCLUDED_SLOTS.has(item.slot)) return false;
   return (item.effects || []).some(e => stripSign(e.label) === "PA" && getEffectComparableValue(e) > 0);
 }
