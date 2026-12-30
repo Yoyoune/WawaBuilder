@@ -34,8 +34,12 @@ const UI_SLOTS = [
 // Not vanilla Dofus values - this server is rebalanced.
 const PARCHOTAGE_STATS = ["Force", "Intelligence", "Chance", "Agilité", "Vitalité", "Sagesse"];
 // Permanent statistics of the server, in each of the 6 characteristics (apart from the points spent): 10 to 100 for the whole account,
-// by the level achievements (presentation page). The builder always counts the highest step, in a fixed box before each input.
-const SCROLLED_STAT = 100;
+// by the level achievements (presentation page). One step for the whole build, picked by clicking the box before any of the 6 inputs.
+const PERMANENT_STAT_STEPS = [10, 20, 40, 60, 80, 100];
+const PERMANENT_STAT_NAMES = { 10: "Débutant", 20: "Novice", 40: "Initié", 60: "Poussin", 80: "Benjamin", 100: "Minime" };
+const PERMANENT_STAT_DEFAULT = 100;
+/** Level of a familier, montilier or mount when nothing is chosen (the maximum, the values of items.json). */
+const PET_LEVEL_DEFAULT = 100;
 
 // 2026-08-31: familiers/dragodindes have no crafting recipe (Recipes.d2o/`recipes` table) -
 // they're obtained via the Astrub exchange NPC's trade dialog instead (npcs_actions.Id=20002,
@@ -472,7 +476,13 @@ let forgemagie = {};
 // (user: the server has neither): builds and links saved with those fields still load, the fields are ignored.
 /** statLabel -> points allocated from the level-based characteristic point budget */
 let characteristicPoints = {};
-/** [{ name, charLevel, equipped: {uiSlotId:itemId}, rollOverrides, forgemagie, characteristicPoints, savedAt }] */
+/** Permanent statistics counted in each of the 6 characteristics (PERMANENT_STAT_STEPS) */
+let permanentStat = PERMANENT_STAT_DEFAULT;
+/** Level (20-100) of the familier, montilier or mount: as in game, one level whatever the pet worn */
+let petLevel = PET_LEVEL_DEFAULT;
+/** data/familiers.json: { niveaux: [20, 30 ... 100], valeurs: { itemId: { effectId: [value at each level] } } } (Nos ajouts\outils\niveaux-familiers) */
+let PET_LEVELS = { niveaux: [], valeurs: {} };
+/** [{ name, charLevel, equipped: {uiSlotId:itemId}, rollOverrides, forgemagie, characteristicPoints, permanentStat, petLevel, savedAt }] */
 let savedBuilds = [];
 /** ordered list of item ids sent to the atelier */
 let atelierOrder = [];
@@ -504,15 +514,18 @@ let BREEDS = [];
 async function main() {
   // items/sets are rewritten by every Jondo sync (Synchroniser-Jondo.cmd): "no-cache" makes the browser
   // revalidate them (cheap 304 when unchanged) instead of showing a stale copy for up to 10 min after a publish.
-  const [items, sets, breeds, drops] = await Promise.all([
+  const [items, sets, breeds, drops, petLevels] = await Promise.all([
     fetch("data/items.json", { cache: "no-cache" }).then(r => r.json()),
     fetch("data/sets.json", { cache: "no-cache" }).then(r => r.json()),
     fetch("data/spells.json", { cache: "no-cache" }).then(r => r.json()),
     // where each item is obtained (Atelier); the rest of the builder works without it
     fetch("data/drops.json", { cache: "no-cache" }).then(r => r.json()).catch(() => null),
+    // bonuses of the familiers, montiliers and mounts at each level; without it they stay at level 100
+    fetch("data/familiers.json", { cache: "no-cache" }).then(r => r.json()).catch(() => null),
   ]);
   BREEDS = breeds;
   if (drops) DROPS = drops;
+  if (petLevels) PET_LEVELS = petLevels;
 
   ITEMS = items;
   const labelSet = new Set();
@@ -543,8 +556,8 @@ async function main() {
     SET_MAX_LEVEL.set(set.id, computeSetMaxLevel(set));
   }
 
+  loadCustomization();   // first: the pet's level is applied when it is put on
   loadEquipped();
-  loadCustomization();
   loadSavedBuilds();
   loadHidden();
   loadAtelier();
@@ -750,6 +763,8 @@ async function main() {
     rollOverrides = {};
     forgemagie = {};
     characteristicPoints = {};
+    permanentStat = PERMANENT_STAT_DEFAULT;
+    petLevel = PET_LEVEL_DEFAULT;
     hiddenItemIds = new Set();
     hiddenSetIds = new Set();
     activeBuildName = null;
@@ -782,7 +797,7 @@ function loadEquipped() {
     const ids = JSON.parse(raw);
     for (const [uiSlotId, itemId] of Object.entries(ids)) {
       const item = ITEMS_BY_ID.get(itemId);
-      if (item) equipped[uiSlotId] = item;
+      if (item) equipped[uiSlotId] = petAtLevel(item, petLevel);
     }
   } catch (e) {
     console.warn("Could not restore saved build", e);
@@ -795,11 +810,11 @@ function equippedToIds() {
   return ids;
 }
 
-function equippedFromIds(ids) {
+function equippedFromIds(ids, level) {
   const map = {};
   for (const [uiSlotId, itemId] of Object.entries(ids || {})) {
     const item = ITEMS_BY_ID.get(itemId);
-    if (item) map[uiSlotId] = item;
+    if (item) map[uiSlotId] = petAtLevel(item, level);
   }
   return map;
 }
@@ -816,13 +831,116 @@ function loadCustomization() {
     rollOverrides = data.rollOverrides || {};
     forgemagie = data.forgemagie || {};
     characteristicPoints = data.characteristicPoints || {};
+    permanentStat = validPermanentStat(data.permanentStat);
+    petLevel = validPetLevel(data.petLevel);
   } catch (e) {
     console.warn("Could not restore saved customization", e);
   }
 }
 
 function saveCustomization() {
-  localStorage.setItem(STORAGE_KEY_CUSTOM, JSON.stringify({ rollOverrides, forgemagie, characteristicPoints }));
+  localStorage.setItem(STORAGE_KEY_CUSTOM, JSON.stringify({ rollOverrides, forgemagie, characteristicPoints, permanentStat, petLevel }));
+}
+
+// A build, a link or a browser that has none of these two choices (saved before 2026-12-31) counts the maximum.
+function validPermanentStat(value) {
+  return PERMANENT_STAT_STEPS.includes(value) ? value : PERMANENT_STAT_DEFAULT;
+}
+
+function validPetLevel(value) {
+  return PET_LEVELS.niveaux.includes(value) ? value : PET_LEVEL_DEFAULT;
+}
+
+/** A familier, montilier or mount with its bonuses at the given level (a bonus still at 0 is left out, as in game); any other item as is. */
+function petAtLevel(item, level) {
+  const values = item && PET_LEVELS.valeurs[item.id];
+  if (!values) return item;
+  const base = ITEMS_BY_ID.get(item.id);
+  const chosen = validPetLevel(level);
+  const rank = PET_LEVELS.niveaux.indexOf(chosen);
+  const effects = [];
+  for (const effect of base.effects || []) {
+    const v = values[effect.effectId] ? values[effect.effectId][rank] : effect.max;
+    if (v) effects.push({ ...effect, min: v, max: v, diceNum: v, diceSide: 0 });
+  }
+  return { ...base, effects, petLevel: chosen };
+}
+
+/** "Nv. 60", and the chosen level after it for a familier, montilier or mount. */
+function itemLevelText(item) {
+  return "Nv. " + item.level + (item.petLevel ? ` · ★ ${item.petLevel}` : "");
+}
+
+function setPetLevel(level) {
+  petLevel = validPetLevel(level);
+  if (equipped["familier"]) equipped["familier"] = petAtLevel(equipped["familier"], petLevel);
+  hideEquippedTooltip();   // the tile is drawn again: the bubble of the former one would stay
+  saveCustomization();
+  renderPaperdoll();
+  renderCurrentlyEquipped();
+  renderItemList();
+  renderStats();
+}
+
+function setPermanentStat(value) {
+  permanentStat = validPermanentStat(value);
+  saveCustomization();
+  renderCharacteristicPointsGrid();
+  renderStats();
+  renderPaperdoll();
+}
+
+let closeValueMenu = () => {};
+
+/** Small drop-down menu of values under a button: options = [{ value, title }]; closed by a choice, a click elsewhere, Escape or a scroll. */
+function openValueMenu(anchor, title, options, current, onPick) {
+  const wasOpenHere = anchor.getAttribute("aria-expanded") === "true";
+  closeValueMenu();
+  if (wasOpenHere) return;
+
+  const menu = document.createElement("div");
+  menu.className = "value-menu";
+  menu.setAttribute("role", "menu");
+  const head = document.createElement("div");
+  head.className = "value-menu-title";
+  head.textContent = title;
+  menu.appendChild(head);
+  for (const { value, title: hint } of options) {
+    const opt = document.createElement("button");
+    opt.type = "button";
+    opt.className = "value-menu-option" + (value === current ? " active" : "");
+    opt.setAttribute("role", "menuitemradio");
+    opt.setAttribute("aria-checked", String(value === current));
+    opt.textContent = value;
+    if (hint) opt.title = hint;
+    opt.addEventListener("click", () => { closeValueMenu(); onPick(value); });
+    menu.appendChild(opt);
+  }
+  document.body.appendChild(menu);
+  anchor.setAttribute("aria-expanded", "true");
+
+  // under the button, or above it when there is no room left below; always inside the window
+  const a = anchor.getBoundingClientRect(), m = menu.getBoundingClientRect();
+  const top = a.bottom + 4 + m.height > window.innerHeight ? Math.max(4, a.top - 4 - m.height) : a.bottom + 4;
+  menu.style.top = `${top}px`;
+  menu.style.left = `${Math.max(4, Math.min(a.left, window.innerWidth - m.width - 4))}px`;
+
+  const onDown = (ev) => { if (!menu.contains(ev.target) && !anchor.contains(ev.target)) closeValueMenu(); };
+  const onKey = (ev) => { if (ev.key === "Escape") closeValueMenu(); };
+  const onScroll = (ev) => { if (!menu.contains(ev.target)) closeValueMenu(); };
+  document.addEventListener("pointerdown", onDown, true);
+  document.addEventListener("keydown", onKey);
+  document.addEventListener("scroll", onScroll, true);
+  window.addEventListener("resize", onScroll);
+  closeValueMenu = () => {
+    closeValueMenu = () => {};
+    menu.remove();
+    anchor.setAttribute("aria-expanded", "false");
+    document.removeEventListener("pointerdown", onDown, true);
+    document.removeEventListener("keydown", onKey);
+    document.removeEventListener("scroll", onScroll, true);
+    window.removeEventListener("resize", onScroll);
+  };
 }
 
 function loadHidden() {
@@ -995,6 +1113,8 @@ function saveCurrentAsBuild(name) {
     rollOverrides: JSON.parse(JSON.stringify(rollOverrides)),
     forgemagie: JSON.parse(JSON.stringify(forgemagie)),
     characteristicPoints: JSON.parse(JSON.stringify(characteristicPoints)),
+    permanentStat,
+    petLevel,
     breedId: selectedBuildBreed,
     categories: existingIdx >= 0 ? savedBuilds[existingIdx].categories : [],
     savedAt: new Date().toISOString(),
@@ -1102,6 +1222,8 @@ function exportBuild(build) {
     rollOverrides: build.rollOverrides,
     forgemagie: build.forgemagie,
     characteristicPoints: build.characteristicPoints,
+    permanentStat: build.permanentStat,
+    petLevel: build.petLevel,
     breedId: build.breedId || 0,
   };
   const url =`${location.origin}${location.pathname}?import=${encodeBuildForUrl(snapshot)}`;
@@ -1146,7 +1268,9 @@ function loadBuildByName(name) {
   const build = savedBuilds.find(b => b.name === name);
   if (!build) return;
 
-  equipped = equippedFromIds(build.equipped);
+  permanentStat = validPermanentStat(build.permanentStat);
+  petLevel = validPetLevel(build.petLevel);
+  equipped = equippedFromIds(build.equipped, petLevel);
   rollOverrides = JSON.parse(JSON.stringify(build.rollOverrides || {}));
   forgemagie = JSON.parse(JSON.stringify(build.forgemagie || {}));
   characteristicPoints = JSON.parse(JSON.stringify(build.characteristicPoints || {}));
@@ -1348,11 +1472,12 @@ function closeCompareModal() {
 
 function statsForBuild(build) {
   return computeCombinedStats(
-    equippedFromIds(build.equipped),
+    equippedFromIds(build.equipped, build.petLevel),
     build.rollOverrides || {},
     build.forgemagie || {},
     build.charLevel || 200,
-    build.characteristicPoints || {}
+    build.characteristicPoints || {},
+    validPermanentStat(build.permanentStat)
   );
 }
 
@@ -2158,7 +2283,7 @@ function renderSlotEl(uiSlot) {
 
     const level = document.createElement("div");
     level.className = "item-level";
-    level.textContent = "Nv. " + item.level;
+    level.textContent = itemLevelText(item);
     el.appendChild(level);
 
     const actionRow = document.createElement("div");
@@ -2195,12 +2320,24 @@ function renderSlotEl(uiSlot) {
 
     const editBtn = document.createElement("button");
     editBtn.className = "edit-btn";
-    editBtn.textContent = "✎";
-    editBtn.title = "Régler le jet / la forgemagie";
-    editBtn.addEventListener("click", (ev) => {
-      ev.stopPropagation();
-      openItemDetail(uiSlot.id);
-    });
+    if (item.petLevel) {
+      // a familier, montilier or mount has no forgemagie: a star picks its level instead
+      editBtn.textContent = "★";
+      editBtn.title = `Choisir le niveau (actuel : ${item.petLevel})`;
+      editBtn.setAttribute("aria-haspopup", "menu");
+      editBtn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        hideEquippedTooltip();
+        openValueMenu(editBtn, "Niveau", PET_LEVELS.niveaux.map(value => ({ value })), item.petLevel, setPetLevel);
+      });
+    } else {
+      editBtn.textContent = "✎";
+      editBtn.title = "Régler le jet / la forgemagie";
+      editBtn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        openItemDetail(uiSlot.id);
+      });
+    }
     el.appendChild(editBtn);
 
     const removeBtn = document.createElement("button");
@@ -2241,7 +2378,7 @@ function showEquippedTooltip(anchorEl, item) {
 
   const level = document.createElement("div");
   level.className = "equipped-tooltip-level";
-  level.textContent = "Nv. " + item.level;
+  level.textContent = itemLevelText(item);
   tooltip.appendChild(level);
 
   const eff = document.createElement("div");
@@ -2379,7 +2516,7 @@ function renderCurrentlyEquipped() {
   head.className = "currently-equipped-head";
   const name = document.createElement("div");
   name.className = "currently-equipped-name";
-  name.textContent = `${item.name} (Nv. ${item.level})`;
+  name.textContent = `${item.name} (${itemLevelText(item)})`;
   head.appendChild(name);
 
   body.appendChild(head);
@@ -2431,6 +2568,7 @@ function renderItemList() {
   else if (activeCategory === "montilier") list = (ITEMS_BY_SLOT.get("familier") || []).filter(isMontilier);
   else if (activeCategory === "familier") list = (ITEMS_BY_SLOT.get("familier") || []).filter(i => !isMonture(i) && !isMontilier(i));
   else list = (ITEMS_BY_SLOT.get(activeCategory) || []).slice();
+  list = list.map(i => petAtLevel(i, petLevel));   // compared at the level chosen for the pet worn
   list = list.filter(i => !hiddenItemIds.has(i.id));
   if (search) list = list.filter(i => i.name.toLowerCase().includes(search));
   if (!isNaN(levelMin)) list = list.filter(i => i.level >= levelMin);
@@ -2470,7 +2608,7 @@ function renderItemCard(item, isEquipped, charLevel) {
 
   const head = document.createElement("div");
   head.className = "item-card-head";
-  head.innerHTML = `<span class="name"></span><span class="item-card-head-right"><span class="level">Nv. ${item.level}</span></span>`;
+  head.innerHTML = `<span class="name"></span><span class="item-card-head-right"><span class="level">${itemLevelText(item)}</span></span>`;
   head.querySelector(".name").textContent = item.name + idSuffix(item.id);
   const hideBtn = document.createElement("button");
   hideBtn.type = "button";
@@ -2589,7 +2727,7 @@ function renderItemCard(item, isEquipped, charLevel) {
       : findUiSlotForItem(item);
     if (!targetSlot) return;
     unequipSlot(targetSlot);
-    equipped[targetSlot] = item;
+    equipped[targetSlot] = petAtLevel(item, petLevel);
     saveEquipped();
     renderPaperdoll();
     renderItemList();
@@ -3103,9 +3241,9 @@ function fmItemAsWorn(uiSlotId, item) {
   return { ...item, effects };
 }
 
-// Familiers/Montiliers: no level scaling with Jondo (the 2.73 server's PetItem.cs scaled a pet's
-// stats with the character's level; Jondo doesn't, so that formula was removed on 2026-12-13 at the
-// user's request): their effects are shown and totaled like any other item's, roll overrides included.
+// Familiers, montiliers and mounts: their bonuses follow their own level (20-100), picked with the star of their slot
+// (petAtLevel, data/familiers.json); the item worn already carries the values of that level, so it is shown and totaled
+// like any other item.
 
 function effectPlainText(effect) {
   if (effect.operator === "/") return effect.label; // spell text line (state, summon, shield...): the sentence is complete
@@ -3832,7 +3970,7 @@ function equipEntireSet(setId) {
     usedThisPass.add(target);
 
     unequipSlot(target);
-    equipped[target] = item;
+    equipped[target] = petAtLevel(item, petLevel);
   }
 
   saveEquipped();
@@ -4625,7 +4763,7 @@ function equipSingleItem(item) {
 
   const target = candidates.find(id => !equipped[id]) || candidates[0];
   unequipSlot(target);
-  equipped[target] = item;
+  equipped[target] = petAtLevel(item, petLevel);
 
   saveEquipped();
   renderPaperdoll();
@@ -4762,10 +4900,16 @@ function renderCharacteristicPointsGrid() {
       renderStats();
       renderPaperdoll();
     });
-    const scrolled = document.createElement("span");
+    const scrolled = document.createElement("button");
+    scrolled.type = "button";
     scrolled.className = "parchotage-scrolled";
-    scrolled.textContent = SCROLLED_STAT;
-    scrolled.title = `Statistiques permanentes : +${SCROLLED_STAT} ${stat}, palier Minime (un personnage du compte au niveau 100). Compté dans les statistiques.`;
+    scrolled.textContent = permanentStat;
+    scrolled.title = `Statistiques permanentes : +${permanentStat} dans les 6 caractéristiques, palier ${PERMANENT_STAT_NAMES[permanentStat]} (un personnage du compte au niveau ${permanentStat}). Cliquer pour changer de palier.`;
+    scrolled.setAttribute("aria-haspopup", "menu");
+    scrolled.addEventListener("click", (ev) => {
+      ev.preventDefault();
+      openValueMenu(scrolled, "Bonus", PERMANENT_STAT_STEPS.map(value => ({ value, title: PERMANENT_STAT_NAMES[value] })), permanentStat, setPermanentStat);
+    });
     field.appendChild(span);
     field.appendChild(scrolled);
     field.appendChild(input);
@@ -4835,7 +4979,7 @@ function computeActiveSets(equippedMap = equipped) {
   return result;
 }
 
-function computeCombinedStats(equippedMap, rollOverridesObj, forgemagieObj, charLevel, characteristicPointsObj) {
+function computeCombinedStats(equippedMap, rollOverridesObj, forgemagieObj, charLevel, characteristicPointsObj, permanentStatValue = permanentStat) {
   const base = computeBaseStats(charLevel);
   const itemTotals = computeItemStats(equippedMap, rollOverridesObj, forgemagieObj);
   const activeSets = computeActiveSets(equippedMap);
@@ -4849,7 +4993,7 @@ function computeCombinedStats(equippedMap, rollOverridesObj, forgemagieObj, char
   for (const [stat, value] of Object.entries(characteristicPointsObj || {})) {
     if (value) combined.set(stat, (combined.get(stat) || 0) + value);
   }
-  for (const stat of PARCHOTAGE_STATS) combined.set(stat, (combined.get(stat) || 0) + SCROLLED_STAT);
+  for (const stat of PARCHOTAGE_STATS) combined.set(stat, (combined.get(stat) || 0) + permanentStatValue);
   // Characteristic-derived stats (server StatsFields formulas), then the artifact conversions on those totals, then the formulas
   // again on the post-artifact characteristics (an artifact can change Agilité/Sagesse/Chance, which feed those formulas).
   const before = characteristicFormulaBonuses(combined);

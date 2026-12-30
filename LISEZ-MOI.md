@@ -116,6 +116,15 @@ Textes : `data\wiki.json`, partie `pages` (`drop`, `familiers`, `montures`), éc
   `Nos ajouts\donnees\drops-regles.json` ou `elevage.json`.
 - Niveau des familiers, montiliers et montures (refait en jeu le 2026-12-30) : la partie « III. Niveau » de la page Familiers vient de
   `Nos ajouts\donnees\familiers.json` (paliers par avis de recherche vaincus) ; à recopier à la main si les paliers changent.
+- Niveau choisi dans le builder (2026-12-31) : sur l'emplacement Familier, une étoile remplace le crayon de la forgemagie et ouvre le
+  menu 20, 30 ... 100 (100 par défaut). Un seul niveau pour tout le build, comme en jeu (le niveau suit le compte, pas l'objet) : il reste
+  quand on change de familier, et la liste des familiers montre les bonus à ce niveau. Gardé dans les builds enregistrés et les liens
+  (`petLevel`) ; un ancien build compte 100. Les bonus de chaque niveau sont dans `data\familiers.json`, calculés par le serveur compilé :
+  `Nos ajouts\outils\niveaux-familiers` (à relancer quand un familier, un montilier ou une monture change dans `items.json`, ou quand
+  `Nos ajouts\donnees\familiers.json` change ; il s'arrête en erreur si le niveau 100 n'est pas celui d'`items.json`).
+- Statistiques permanentes (2026-12-31) : cliquer sur une des six cases « 100 » ouvre le menu 10, 20, 40, 60, 80, 100 ; le choix vaut pour
+  les six caractéristiques (`permanentStat`, gardé dans les builds et les liens, 100 par défaut). Paliers : `PERMANENT_STAT_STEPS` dans
+  `app.js`, à garder comme `Nos ajouts\donnees\stats-permanentes.json`.
 
 ## Page Avis de recherche (2026-12-30)
 
@@ -241,7 +250,7 @@ Stasis (Présentation du serveur, Avis de recherche, Anomalie Temporelle, Songe)
 
 Retiré le 2026-12-13 (demande de l'utilisateur) : la montée des effets des familiers et montiliers avec le
 niveau du personnage (formule du serveur 2.73, que Jondo n'a pas) ; un familier affiche et compte ses effets
-comme les autres objets, jet réglable compris.
+comme les autres objets. (Depuis le 2026-12-31, l'étoile de l'emplacement choisit le niveau du familier lui-même, voir plus haut.)
 
 Retiré le 2026-12-09 (demandes de l'utilisateur) : les sections « Reliques de boss » et « Prestige » de la
 colonne des statistiques du builder (les builds et liens enregistrés avec leurs champs `parchotage` et
