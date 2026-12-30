@@ -1668,7 +1668,12 @@
     {
       "name": "Aermyne 'Braco' Scalptaras",
       "monsterId": 446,
-      "text": "## I. Zone d’apparition\n### {c:blue|Forêt de Kaliptus}\nAermyne 'Braco' Scalptaras apparaît toujours seule\n## II. Principe du combat\nPrésentation : Dégâts distance + Mêlée\nMécanique : Gagne 4 PA à chaque tentative de RET PA et 4 PM à chaque tentative de RET PM"
+      "text": "## I. Zone d’apparition\n### {c:blue|Forêt de Kaliptus}\nAermyne 'Braco' Scalptaras perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts distance + Mêlée + Boost + Poussée\nMécanique : Gagne 4 PA pour son tour suivant à chaque RET PA, et 3 PM à chaque RET PM"
+    },
+    {
+      "name": "Aigripoil",
+      "monsterId": 3669,
+      "text": "## I. Zone d’apparition\n### {c:blue|Carrière Aurifère}\nAigripoil perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts distance + Attirance + RET PM + OS mêlée\nMécanique : Gagne 1 PM à la fin de chacun de ses tours, pour tout le combat\nEmpalladium OS une cible au corps-à-corps, tous les 3 tours"
     },
     {
       "name": "Ali Grothor",
@@ -1678,7 +1683,12 @@
     {
       "name": "Ambi Guman",
       "monsterId": 3525,
-      "text": "## I. Zone d’apparition\n### {c:blue|Champ des Ingalsse}\nAmbi Guman perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts distance + RET PM\nMécanique : Invocation d’Exi Guman en début de combat\nAmbi Guman donne un Boost en Puissance / PO à ses alliés sur dommages subis"
+      "text": "## I. Zone d’apparition\n### {c:blue|Champ des Ingalsse}\nAmbi Guman perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts distance + RET PM + Invocation\nMécanique : Invocation d’Exi Guman en début de combat\nÀ chaque coup reçu, Ambi Guman donne 50 Puissance et 1 PO à Exi Guman pendant 4 tours\nTuer Exi Guman soigne entièrement Ambi Guman et lui donne 100 Puissance pour tout le combat"
+    },
+    {
+      "name": "Amy l'empoisonneuse",
+      "monsterId": 3528,
+      "text": "## I. Zone d’apparition\n### {c:blue|Jungle obscure}\nAmy l'empoisonneuse perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts distance + Poison + Soin + Invocation + Érosion\nMécanique : Les poisons soignent Amy. Elle gagne un Bouclier de 5 % de ses PV max sur RET PA/PM\n- Un joueur dans l’état Empathique subit les mêmes dommages que ceux infligés à Amy. Il détruit aussi les Ronces en diagonale de lui à la fin de son tour\n- Forêt épineuse couvre de Ronces les cases autour des joueurs. Amy peut les animer : une Ronce animée la soigne en mourant\n- Stranguronces pose un parasite, qui explose au début du tour d’Amy et contamine les joueurs voisins. La zone grandit avec le temps (de 1 à 2 cases)\n- À sa mort, un Abrakleur Sombre apparaît"
     },
     {
       "name": "Anatak Diskedor",
@@ -1686,24 +1696,54 @@
       "text": "## I. Zone d’apparition\n### {c:blue|Dents de Pierre}\nAnatak Diskedor perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts distance + Dégâts mêlée (État Foudroyé)\nMécanique : Anatak gagne des bonus selon un cycle :\n- Charge 1 : 500 Puissance\n- Charge 2 : 1000 Puissance + 10 % Critique\n- Charge 3 : État Bretteur céleste\n- Charge 4 : Retire l’état Foudroyé des joueurs\nEn état Bretteur céleste, Anatak OS en mêlée les joueurs dans l’état Foudroyé et gagne un effet -100 PM sur un sort"
     },
     {
+      "name": "Armada l'Invincible",
+      "monsterId": 4274,
+      "text": "## I. Zone d’apparition\n### {c:blue|Arche d'Otomaï}\nArmada l'Invincible perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts distance + Boost + Protection + Poussée\nMécanique : Tous les monstres du combat sont Invulnérables\n- Armada perd son Invulnérabilité pour 2 tours s’il est au corps-à-corps d’un joueur quand il frappe en mêlée ou fait un coup critique : il faut donc rester à son contact\n- Sa mort retire l’Invulnérabilité des autres monstres"
+    },
+    {
       "name": "Atcham",
       "monsterId": 4329,
-      "text": "## I. Zone d’apparition\n### {c:blue|Temple de Kerubim}\nAtcham perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts mêlée\nMécanique : Fou invoque en début de combat Chi et Mi. Le principe du combat est un pierre-feuille-ciseaux. À chaque début de tour de Fou, les joueurs récupèrent aléatoirement un état Pierre – Feuille – Ciseau.\nOn ne peut donc frapper que celui des 3 sur lequel on l’emporte au Chi-Fou-Mi, sous peine de subir un renvoi de dégâts + Pacifiste.\nOS tout le monde au T10"
+      "text": "## I. Zone d’apparition\n### {c:blue|Temple de Kerubim}\nAtcham perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts mêlée\nMécanique : Atcham est un trio : Fou invoque en début de combat Chi et Mi. Le principe du combat est un pierre-feuille-ciseaux. À chaque début de tour de Fou, les joueurs récupèrent aléatoirement un état Pierre – Feuille – Ciseau.\nOn ne peut donc frapper que celui des 3 sur lequel on l’emporte au Chi-Fou-Mi, sous peine de subir un renvoi de dégâts + Pacifiste.\nOS tout le monde au T10"
     },
     {
       "name": "Bouflouth",
       "monsterId": 2901,
-      "text": "## I. Zone d’apparition\n### {c:blue|Champs de glace}\nBouflouth perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts mêlée + Boost + Invocation\nMécanique : Gagne 1 PM sur poussée + OS en mêlée à partir du T6"
+      "text": "## I. Zone d’apparition\n### {c:blue|Champs de glace}\nBouflouth perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts mêlée + Boost + Invocation\nMécanique : Gagne 1 PM sur Poussée\nÀ partir du T6, OS une cible en mêlée et la remplace par un Bouftonmouth, tous les 5 tours"
+    },
+    {
+      "name": "Bouss Baybe",
+      "monsterId": 4272,
+      "text": "## I. Zone d’apparition\n### {c:blue|Plaine des Porkass}\nBouss Baybe perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts distance + Invocation + Poussée + Attirance + Malus Puissance\nMécanique : Attire tous les ennemis de 4 cases au début de ses tours\nSes alliés ont 2 PA, 4 PM et 100 Puissance de plus, mais subissent 20 % de dommages supplémentaires\nPorkasserie tue une invocation ennemie et la remplace par un Porkass"
     },
     {
       "name": "Brumen Tinctorias",
       "monsterId": 464,
-      "text": "## I. Zone d’apparition\n### {c:blue|Désolation de Sidimote}\nBrumen Tinctorias perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts distance + Boost + Soin\nMécanique : aucune"
+      "text": "## I. Zone d’apparition\n### {c:blue|Désolation de Sidimote}\nBrumen Tinctorias perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts distance + Boost + Soin\nMécanique : Poison PA sur tous les ennemis pendant tout le combat"
+    },
+    {
+      "name": "Buldalazred",
+      "monsterId": 4506,
+      "text": "## I. Zone d’apparition\n### {c:blue|Tréfonds des Trithons}\nBuldalazred perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts distance + Piège + Glyphe + Attirance + RET PM\nMécanique : Au début de ses tours, il attire tous les ennemis de 3 cases, puis pose un glyphe autour de lui (cercle 2) : tout joueur qui commence ou finit son tour dedans est OS\nMarcher sur un Piège dimensionnel déclenche le même effet, et lui donne 100 Puissance pour tout le combat"
+    },
+    {
+      "name": "Carlita de l'Aguerfelde",
+      "monsterId": 4815,
+      "text": "## I. Zone d’apparition\n### {c:blue|Hauts des Hurlements}\nCarlita de l'Aguerfelde perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts distance + Piège + RET PM + Poussée\nMécanique : Ses alliés gagnent 2000 Vitalité\nUn personnage pris dans un Piège à Mulou subit RET 15 PM + Pesanteur pendant 2 tours. Dépeçage, son plus gros sort de dégâts, ne touche que les personnages piégés"
+    },
+    {
+      "name": "Carter le Pillard",
+      "monsterId": 5084,
+      "text": "## I. Zone d’apparition\n### {c:blue|Caverne des Fungus}\nCarter le Pillard perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts mêlée + Glyphe + Vol de PA + Passe-tour\nMécanique : Invulnérable à Distance\n- Un brouillard l’entoure et grandit d’une case par tour : dégâts, RET 300 Puissance, RET 30 % Rés et RET 6 PO à l’intérieur\n- Un Champignon de Carter apparaît à la fin de chacun de ses tours : le tuer donne 300 Puissance pendant 2 tours aux joueurs à son corps-à-corps\n- À partir du T2, Dans les vapes pose un glyphe qui annule le tour des joueurs (cercle 3)"
     },
     {
       "name": "Chevalier de Glace",
       "monsterId": 3403,
-      "text": "## I. Zone d’apparition\n### {c:blue|Bastion des froides légions}\nChevalier de Glace perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts distance + Téléportation + Boost\nMécanique : Devient Invulnérable 2 tours sur RET PA/PM ou Poussée. Les DoPou OS."
+      "text": "## I. Zone d’apparition\n### {c:blue|Bastion des froides légions}\nChevalier de Glace perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts distance + Téléportation + Boost\nMécanique : Devient Invulnérable 2 tours sur RET PA/PM ou Poussée. S’il subit des dommages de Poussée, il OS tous les joueurs"
+    },
+    {
+      "name": "Crasper",
+      "monsterId": 5083,
+      "text": "## I. Zone d’apparition\n### {c:blue|Mont des Tombeaux}\nCrasper perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts mêlée + Poison PA/PM + RET PO + Érosion + Pacifiste\nMécanique : Insensible aux dégâts mêlée\nÀ la fin de ses tours, il échange sa place avec les joueurs situés à ≥ 4 PO de lui\nLieu Hanté pose un poison PA et PM pendant 2 tours en zone cercle 5"
     },
     {
       "name": "Culbutœuf",
@@ -1711,19 +1751,29 @@
       "text": "## I. Zone d’apparition\n### {c:blue|Tour de la Clepsydre}\nCulbutœuf perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts distance + Poison + Boost + RET PM\nMécanique : Réduit les dégâts mêlée. Malus 50 % Rés à chaque Téléportation / Échange de position. Début du combat : -2 PM infini"
     },
     {
+      "name": "Darma",
+      "monsterId": 5076,
+      "text": "## I. Zone d’apparition\n### {c:blue|Village de la Canopée}\nDarma perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts distance + Boost + Invisible + Protection\nMécanique : Réduit les dégâts des glyphes et des pièges\nElle alterne deux effets au début de ses tours :\n- Un glyphe autour de chaque monstre (cercle 3) : dégâts + RET 6 PO\n- RET 4 PA + dégâts à tous les joueurs situés à ≥ 4 PO d’elle"
+    },
+    {
+      "name": "Degolas",
+      "monsterId": 4276,
+      "text": "## I. Zone d’apparition\n### {c:blue|Chemin du Crâne}\nDegolas perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts distance + Dégâts mêlée + RET PO + Poussée\nMécanique : Tous les 3 tours, gagne 50 % Critique pour 1 tour"
+    },
+    {
       "name": "Docteur Eggob",
       "monsterId": 3400,
-      "text": "## I. Zone d’apparition\n### {c:blue|Forêt enneigée}\nDocteur Eggob perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts distance + Boost + Poison\nMécanique : aucune"
+      "text": "## I. Zone d’apparition\n### {c:blue|Forêt enneigée}\nDocteur Eggob perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts distance + Boost + Poison + Invocation\nMécanique : Au début de ses tours, donne 50 Puissance à ses alliés\n- Un Gobus instable explose en zone cercle 2 à sa mort ou au bout de 4 tours : dégâts dans tous les éléments, Debuff, RET 4 PM et RET 8 PO\n- L’Œuf de la Mort, Invulnérable, attire les joueurs, puis OS tous ceux qui sont dans une zone cercle 4 autour de lui"
     },
     {
       "name": "Dragodingo",
       "monsterId": 4275,
-      "text": "## I. Zone d’apparition\n### {c:blue|Territoire des Dragodindes Sauvages}\nDragodingo perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts mêlée + plusieurs effets différents selon l’humeur\nMécanique : À chaque début de tour, gagne un état aléatoire parmi 3 qui lui confère un Boost différent et modifie ses sorts"
+      "text": "## I. Zone d’apparition\n### {c:blue|Territoire des dragodindes sauvages}\nDragodingo perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts mêlée + plusieurs effets différents selon l’humeur\nMécanique : À chaque début de tour, gagne un état aléatoire parmi 3 qui lui confère un Boost différent et modifie ses sorts"
     },
     {
       "name": "Dremoan",
       "monsterId": 2908,
-      "text": "## I. Zone d’apparition\n### {c:blue|Forêt pétrifiée}\nDremoan perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Poison + Résurrection + RET PM\nMécanique : Tous les 3 tours, se soigne et gagne 100 dommages (3 procs maximum). Tue les personnages dans une zone cercle 3 à sa mort"
+      "text": "## I. Zone d’apparition\n### {c:blue|Forêt pétrifiée}\nDremoan perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Poison + Vol de vie + Résurrection + RET PM\nMécanique : Invulnérable. Il perd son Invulnérabilité quand il lance Graine de Dremoan, qui remplace un de ses alliés ou une invocation Zombi par un Germe\n- Tous les 5 tours, se soigne et gagne 100 dommages (3 fois au maximum)\n- Tue les personnages dans une zone cercle 3 à sa mort"
     },
     {
       "name": "Fantômayte",
@@ -1733,32 +1783,57 @@
     {
       "name": "Flasho",
       "monsterId": 2909,
-      "text": "## I. Zone d’apparition\n### {c:blue|Crocs de verre}\nFlasho perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts distance + Dégâts mêlée\nMécanique : Gagne des bonus sur effets subis :\n- 2 PM si RET PM / Poussée\n- 300 dommages si RET PA\n- Esquive les dégâts mêlée en reculant"
+      "text": "## I. Zone d’apparition\n### {c:blue|Crocs de verre}\nFlasho perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts distance + Dégâts mêlée\nMécanique : Gagne des bonus sur effets subis :\n- 2 PM si RET PM / Poussée\n- 300 dommages si RET PA\n- Esquive les dégâts mêlée en reculant\nAu bout de 6 tours, il tue toutes les invocations, remet tout le monde à sa position de départ avec un Debuff et 5000 PV de soin, et RET 4 PA aux joueurs pendant 2 tours"
+    },
+    {
+      "name": "Fojumo",
+      "monsterId": 4015,
+      "text": "## I. Zone d’apparition\n### {c:blue|Cirque de Cania}\nFojumo perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts mêlée + Invisible + Téléportation + Échange de position\nMécanique : Au début du combat, un double de Fojumo apparaît près de chaque joueur\n- Les doubles posent la Marque Ninja : Fojumo fait 70 dommages de plus sur une cible marquée\n- Fojumo peut échanger sa place avec un double, ce qui leur donne 100 Puissance et 2 PM\n- Dissimulation nocive rend Invisibles et Intaclables pendant 2 tours tous les Fojumos dans une zone cercle 7"
     },
     {
       "name": "Fouduglen l'Écureuil",
       "monsterId": 463,
-      "text": "## I. Zone d’apparition\n### {c:blue|Cité d'Astrub}\nFouduglen l'Écureuil perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts distance + Invisible\nMécanique : aucune"
+      "text": "## I. Zone d’apparition\n### {c:blue|Cité d'Astrub}\nFouduglen l'Écureuil perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts distance + Invisible\nMécanique : Gagne 50 Puissance pour 2 tours à chaque dégât de poison subi"
     },
     {
       "name": "Frakacia Leukocytine",
       "monsterId": 460,
-      "text": "## I. Zone d’apparition\n### {c:blue|Forêt d'Astrub}\nFrakacia Leukocytine perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts distance + Debuff + Pacifiste\nMécanique : RET 2 PA et réduction des dommages distance pour tout le combat"
+      "text": "## I. Zone d’apparition\n### {c:blue|Forêt d'Astrub}\nFrakacia Leukocytine perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts distance + Debuff + Pacifiste\nMécanique : RET 2 PA à tous les ennemis pour tout le combat. Réduit faiblement les dégâts distance"
+    },
+    {
+      "name": "Fuji Givrefoux",
+      "monsterId": 2970,
+      "text": "## I. Zone d’apparition\n### {c:blue|Cavernes des Givrefoux}\nFuji Givrefoux perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts distance + Soin + Boost + Invocation + Érosion + OS mêlée\nMécanique : Progéniture OS une cible au corps-à-corps une fois par tour, et la remplace par un Givrefoux\nÀ sa mort, ses alliés gagnent 1 PM pour 1 tour"
+    },
+    {
+      "name": "Gadoo",
+      "monsterId": 3527,
+      "text": "## I. Zone d’apparition\n### {c:blue|Marécages sans fond}\nGadoo perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts distance + Attirance + RET PA/PM + RET PO + Invocation + Passe-tour\nMécanique : Insensible aux dégâts mêlée\n- Les dommages Eau le soignent\n- Les dommages Terre lui font perdre 5 % de Rés Terre et Eau, mais lui donnent 20 Puissance et 5 % de Rés Feu et Air (1 tour)\n- Croûte agit tour après tour sur la cible et ses voisins : RET 4 PO, puis RET 4 PA + Affaibli, puis RET 4 PM, puis tour annulé\n- À partir du T2, Bain de Boo tue les invocations ennemies devant lui et les remplace par des Boo"
+    },
+    {
+      "name": "Ganos",
+      "monsterId": 8063,
+      "text": "## I. Zone d’apparition\n### {c:blue|Osavane}\nGanos perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts distance + Dégâts mêlée + Soin + Boost + Protection + Attirance + Vol de PM\nMécanique : Il change de forme (Naissance, Chasse, Repos) à 70 % puis à 40 % de ses PV\n- Au début de chacun de ses tours, il repousse de 20 cases le joueur le plus proche dans sa ligne de vue\n- Sa Ganorage monte d’un niveau par tour, de 5 % à 150 % de dommages finaux au 10e niveau, avec des PM, du Tacle et de la Fuite\n=> Le combat doit être rapide"
     },
     {
       "name": "Gein",
       "monsterId": 3761,
-      "text": "## I. Zone d’apparition\n### {c:blue|Hauts Ténébreux}\nGein apparaît toujours seul\n## II. Principe du combat\nPrésentation : Dégâts distance\nMécanique : Gein est Invulnérable et Invisible. En fin de tour, il se téléporte et redevient Invisible.\nChaque invocation posée par un joueur est automatiquement remplacée par un Feu Funèbre :\n- Frapper un Feu Funèbre révèle Gein et lui retire son Invulnérabilité pour 1 tour s’il est dans une zone cercle 2 autour du Feu\n- Si Gein est à côté d’un Feu Funèbre, celui-ci change d’apparence\nOS tout le monde au T10"
+      "text": "## I. Zone d’apparition\n### {c:blue|Hauts Ténébreux}\nGein ne perd rien pour les monstres qui l’accompagnent\n## II. Principe du combat\nPrésentation : Dégâts distance\nMécanique : Gein est Invulnérable et Invisible. En fin de tour, il se téléporte et redevient Invisible.\nChaque invocation posée par un joueur est automatiquement remplacée par un Feu Funèbre :\n- Frapper un Feu Funèbre révèle Gein et lui retire son Invulnérabilité pour 1 tour s’il est dans une zone cercle 2 autour du Feu\n- Si Gein est à côté d’un Feu Funèbre, celui-ci change d’apparence\nOS tout le monde au T10"
     },
     {
       "name": "Glandaf l'Aigri",
       "monsterId": 5081,
-      "text": "## I. Zone d’apparition\n### {c:blue|Tronc de l'arbre Hakam}\nGlandaf l'Aigri perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts distance + Poussée + RET PA\nMécanique : Donne un Boost de 2 PM à ses alliés et RET 2 PM aux ennemis en début de tour en zone cercle 2"
+      "text": "## I. Zone d’apparition\n### {c:blue|Tronc de l'arbre Hakam}\nGlandaf l'Aigri perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts distance + Poussée + RET PA\nMécanique : Donne un Boost de 2 PM à ses alliés et RET 2 PM aux ennemis en début de tour en zone cercle 3"
     },
     {
       "name": "Glourdorak",
       "monsterId": 3373,
       "text": "## I. Zone d’apparition\n### {c:blue|Jardins d'Hiver}\nGlourdorak perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts distance + Debuff + RET PM\nMécanique : Invulnérable. Tous les tours, Glourdorak pose un état Fonso Cacnoob sur un joueur aléatoire. Si le joueur termine son tour au CAC de Glourdorak, alors Glourdorak perd son Invulnérabilité pour 1 tour.\nGlourdorak tue toutes les invocations et applique un Debuff au T5\nOS tout le monde au T10"
+    },
+    {
+      "name": "Gobrechaun",
+      "monsterId": 5073,
+      "text": "## I. Zone d’apparition\n### {c:blue|Plaines herbeuses}\nGobrechaun perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts distance + Dégâts mêlée + Poison PM + RET PA + Malus Rés\nMécanique : À chaque coup, RET PA/PM/PO, déplacement ou Debuff qu’il subit :\n- Gobrechaun et ses alliés gagnent un bonus aléatoire pour 1 tour (Invulnérabilité, 4 PA, 4 PM, Bouclier…)\n- Les joueurs prennent un malus aléatoire pour 1 tour (Pesanteur, Insoignable, RET 4 PA, RET 4 PM…)\nIl alterne un tour où il esquive les coups et un tour où il est Invulnérable à Distance"
     },
     {
       "name": "Grand Kongoku",
@@ -1776,9 +1851,19 @@
       "text": "## I. Zone d’apparition\n### {c:blue|Jour présent}\nHin perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts mêlée + RET PM + Poussée\nMécanique : OS à partir du T2, en début de tour, tous les personnages situés à ≥ 10 PO de lui + Poison PM"
     },
     {
+      "name": "Homard Medali",
+      "monsterId": 4532,
+      "text": "## I. Zone d’apparition\n### {c:blue|Vestiges engloutis}\nHomard Medali perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts mêlée + Dégâts distance + Téléportation + Poussée + RET PM\nMécanique : Au début de ses tours, gagne 15 Puissance pour tout le combat par joueur situé à ≥ 3 PO de lui\nDrachetaulque pose l’état Draché : le coup suivant sur la même cible fait en plus 20 % de ses PV"
+    },
+    {
       "name": "Hyperscampe",
       "monsterId": 3533,
-      "text": "## I. Zone d’apparition\n### {c:blue|Salles des Embruns}\nHyperscampe perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts mêlée + Attirance + Téléportation\nMécanique : aucune\nOS tout le monde au T10"
+      "text": "## I. Zone d’apparition\n### {c:blue|Salles des Abîmes}\nHyperscampe perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts mêlée + Attirance + Téléportation\nMécanique : Invulnérable. Riveteuse pose des glyphes Rivet, qui permettent de lui retirer son Invulnérabilité pour 1 tour :\n- Le 1er joueur touché par un Rivet donne à l’équipe l’état Grand Frère, le 2e l’état Petite Sœur\n- Le 3e joueur touché lui retire son Invulnérabilité, sauf s’il est en Pesanteur\n- Chaque joueur mort donne aussi un de ces états, pour tout le combat (Grand Frère, puis Petite Sœur)\nOS tout le monde au T10"
+    },
+    {
+      "name": "Jérart Dupaindur",
+      "monsterId": 4949,
+      "text": "## I. Zone d’apparition\n### {c:blue|Terrdala}\nJérart Dupaindur perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts distance + Invocation + Attirance + RET PM\nMécanique : Attire tout le monde de 4 cases au début du combat\nInvoque une Bouteille de Pandabsynthe. Au début de chaque tour de la Bouteille, si Jérart est à 10 cases ou moins d’elle, il gagne au moins 80 % de Rés pour 1 tour (mais perd 4 PM et 100 Puissance) : il faut détruire la Bouteille\nTournée générale soigne entièrement les Bouteilles au contact de la cible"
     },
     {
       "name": "Katigrou",
@@ -1786,14 +1871,59 @@
       "text": "## I. Zone d’apparition\n### {c:blue|Forêt des pins perdus}\nKatigrou perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts mêlée + Téléportation\nMécanique : Vole 1 PA à tous les ennemis à son corps-à-corps en début de tour"
     },
     {
+      "name": "Ka'Youloud",
+      "monsterId": 4737,
+      "text": "## I. Zone d’apparition\n### {c:blue|Gorge des Vents Hurlants}\nKa'Youloud perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts mêlée + Dégâts distance + Attirance + Téléportation + RET PA/PM/PO + Boost\nMécanique : Ses sorts changent selon ses PV :\n- Au-dessus de 70 % (Triple œil) : Liquide gastrique retire 30 % des PV, 10 PO et 10 PM en zone cercle 5\n- De 70 % à 40 % (Double œil) : Liquide gastrique retire 20 % des PV et donne à ses alliés 50 % Critique, 50 Puissance, 5 PO et 3 PM\n- À 40 % et moins (Cyclope) : Liquide gastrique pose l’état Déjection acide en zone cercle 3, puis Mâche Ouille OS les cibles dans cet état"
+    },
+    {
+      "name": "Khepricorne",
+      "monsterId": 4734,
+      "text": "## I. Zone d’apparition\n### {c:blue|Pyramide Maudite}\nKhepricorne perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts distance + Dégâts mêlée + Vol de PA et de caractéristiques + Invocation + RET PA/PM + Attirance\nMécanique : Invulnérable. Le frapper lui donne l’état Bousier : au début de son tour suivant, il perd son Invulnérabilité pour 3 tours et invoque une Boule Puante\nPendant ces 3 tours :\n- Les joueurs à ≥ 6 PO de lui subissent RET 6 PO et RET 3 PA\n- Si la Boule Puante est à ≥ 10 PO de lui au début de son tour, tous les joueurs subissent de gros dégâts Feu\n- À la fin, la Boule Puante explose (cercle 2)\nLes Boulettes Puantes explosent à leur mort sur les cases voisines"
+    },
+    {
+      "name": "Le Fantôme Braïdeur",
+      "monsterId": 4953,
+      "text": "## I. Zone d’apparition\n### {c:blue|Caserne du Jour sans fin}\nLe Fantôme Braïdeur perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts distance + Debuff + Poussée + RET PM\nMécanique : Réduit de 75 % les dégâts distance\nAu début de ses tours, met tout le monde en Pesanteur et repousse de 1 case ceux qui sont à son corps-à-corps\nEn dessous de 50 % de ses PV, il invoque à chaque tour une Image Miroir qui a les mêmes sorts que lui. Elle disparaît si elle est à son corps-à-corps au début de son tour"
+    },
+    {
+      "name": "Maître Boulet",
+      "monsterId": 4268,
+      "text": "## I. Zone d’apparition\n### {c:blue|Bord de la forêt maléfique}\nMaître Boulet perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts mêlée + Invocation + Poussée + RET PM\nMécanique : RET 2 PM à tous les ennemis pour tout le combat\nÀ chaque RET PM réussi, Maître Boulet gagne 2 PM, 100 Puissance et 20 Dommages Poussée pour 1 tour"
+    },
+    {
+      "name": "Marzwel le Gobelin",
+      "monsterId": 554,
+      "text": "## I. Zone d’apparition\n### {c:blue|Massif de Cania}\nMarzwel le Gobelin perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts distance + Poussée + Vol de PM + Malus Puissance\nMécanique : RET 10 Tacle à tous les ennemis pour tout le combat"
+    },
+    {
+      "name": "Maxi-Malle",
+      "monsterId": 3670,
+      "text": "## I. Zone d’apparition\n### {c:blue|Creuset des Fortunés}\nMaxi-Malle perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts mêlée + Dégâts distance + Vol de PM + Poussée + Malus Puissance\nMécanique : Gagne 1 PM pour tout le combat à chaque Poussée subie\nChaque coup reçu augmente les dégâts de Décoffrage Brut pour tout le combat"
+    },
+    {
       "name": "Mekamouth",
       "monsterId": 3401,
       "text": "## I. Zone d’apparition\n### {c:blue|Remparts à vent}\nMekamouth perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Glyphe Soin / Boost / Rés / Poison\nMécanique : Invulnérable. Il devient Vulnérable s’il finit son tour dans le glyphe Surtension. Retire 2 PA pour toute la durée du combat + Poison PM."
     },
     {
+      "name": "Mogligli",
+      "monsterId": 5077,
+      "text": "## I. Zone d’apparition\n### {c:blue|Landes de Cania}\nMogligli perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts mêlée + Dégâts distance + Poussée + Boost\nMécanique : Invoque en début de combat 3 alliés Invulnérables :\n- Bagarra : dégâts et échange de position au corps-à-corps\n- Balours : RET 2 PM, RET 20 Fuite et Pesanteur en zone cercle 3\n- Mulibre : donne un Bouclier de 10 % des PV max"
+    },
+    {
       "name": "Monsieur Pingouin",
       "monsterId": 2902,
       "text": "## I. Zone d’apparition\n### {c:blue|Lac gelé}\nMonsieur Pingouin perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts mêlée + Soin + Protection + Interception de dégâts\nMécanique : Met un malus de 100 PM au T1"
+    },
+    {
+      "name": "Morblok",
+      "monsterId": 3845,
+      "text": "## I. Zone d’apparition\n### {c:blue|Chemins d'hier}\nMorblok perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts distance + Dégâts mêlée + Soin + Boost + Téléportation + Attirance\nMécanique : Réduit de 30 % les dommages subis et riposte sur l’attaquant, en zone cercle 2, selon l’élément reçu :\n- Terre ou Neutre : renvoie 50 % des dommages\n- Feu : réduit de 4 tours la durée des effets\n- Air : RET 50 Puissance\n- Eau : RET 1 PA\nIl répercute aussi 50 % des dommages subis sur tous ceux qui sont à 2 cases ou moins de lui, ses alliés compris"
+    },
+    {
+      "name": "Mouchâme",
+      "monsterId": 3760,
+      "text": "## I. Zone d’apparition\n### {c:blue|Catacombres}\nMouchâme ne perd rien pour les monstres qui l’accompagnent\n## II. Principe du combat\nPrésentation : Dégâts mêlée + Vol de vie + OS\nMécanique : 7 autres Mouchâmes apparaissent en début de combat\n- Ils se partagent les dommages subis, et chaque coup donne 50 Puissance à ceux qui ont plus de 50 % de leurs PV\n- Un joueur touché par Herd meurt 3 tours plus tard s’il a 50 % de ses PV ou moins\n=> Il vaut mieux des dégâts de zone et remonter les joueurs au-dessus de la moitié de leurs PV"
     },
     {
       "name": "Musha L'Oni",
@@ -1806,6 +1936,16 @@
       "text": "## I. Zone d’apparition\n### {c:blue|Île de Kartonpath}\nNaganita perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts mêlée + Soin\nMécanique : En début de tour, tous les personnages à ≥ 3 PO d’elle sont Pacifiste."
     },
     {
+      "name": "Nenufor Tilotus",
+      "monsterId": 4041,
+      "text": "## I. Zone d’apparition\n### {c:blue|Tourbière sans fond}\nNenufor Tilotus perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts distance + Invocation + RET PM\nMécanique : Invoque des Nufors, qui se multiplient à chaque tour s’ils ne sont pas éliminés\nRhizome agressif fait des dégâts et RET 2 PM autour de sa cible, mais aussi autour de chaque Nufor (cercle 3)"
+    },
+    {
+      "name": "Nono le Wobot",
+      "monsterId": 4273,
+      "text": "## I. Zone d’apparition\n### {c:blue|Îlot de la Couronne}\nNono le Wobot perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts distance + Dégâts mêlée + RET PM + Glyphe + Malus Rés\nMécanique : Réduit faiblement les dégâts mêlée\nIl pose l’état Vewwouillé sur un joueur pour 2 tours. Sur cette cible, Wavelot explosif fait plus de dégâts, RET 4 PM au lieu de 2 et laisse un glyphe de dégâts"
+    },
+    {
       "name": "Ogivol Scalarcin",
       "monsterId": 462,
       "text": "## I. Zone d’apparition\n### {c:blue|Bordure de Brâkmar}\nOgivol Scalarcin perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts mêlée + Invisible + Double\nMécanique : Esquive les coups en mêlée"
@@ -1813,17 +1953,22 @@
     {
       "name": "Padgref Demoël",
       "monsterId": 459,
-      "text": "## I. Zone d’apparition\n### {c:blue|Bois de Litneg}\nPadgref Demoël apparaît toujours seul\n## II. Principe du combat\nPrésentation : Dégâts mêlée + Échange de position + Attirance\nMécanique : Se donne un Boost sur dommages subis"
+      "text": "## I. Zone d’apparition\n### {c:blue|Bois de Litneg}\nPadgref Demoël perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts mêlée + Échange de position + Attirance\nMécanique : Se donne un Boost sur dommages subis"
     },
     {
       "name": "Pantèroz",
       "monsterId": 3762,
-      "text": "## I. Zone d’apparition\n### {c:blue|Ruelles des Eaux-Suaires}\nPantèroz apparaît toujours seul\n## II. Principe du combat\nPrésentation : Dégâts mêlée + Dégâts distance\nMécanique : Réduit les dommages distance. En début de tour, met Silencieux en zone cercle 2 et OS les invocations dans la même zone"
+      "text": "## I. Zone d’apparition\n### {c:blue|Ruelles des Eaux-Suaires}\nPantèroz ne perd rien pour les monstres qui l’accompagnent\n## II. Principe du combat\nPrésentation : Dégâts mêlée + Dégâts distance\nMécanique : Réduit fortement les dommages distance. En début de tour, repousse de 2 cases, met Silencieux et OS les invocations en zone cercle 2"
     },
     {
       "name": "Predagob",
       "monsterId": 4834,
-      "text": "## I. Zone d’apparition\n### {c:blue|Nimotopia}\nPredagob perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts distance + RET PA\nMécanique : Se met Invisible à chaque début de tour. Perd des dommages finaux pour chaque ennemi à son corps-à-corps au début de ses tours"
+      "text": "## I. Zone d’apparition\n### {c:blue|Nimotopia}\nPredagob perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts distance + RET PA\nMécanique : Se met Invisible à chaque début de tour, jusqu’à ce qu’il soit frappé\nAu début de ses tours, perd 10 % de dommages finaux par joueur à son corps-à-corps et 15 % par invocation, tue ces invocations, puis repousse de 4 cases"
+    },
+    {
+      "name": "Prince Marchand",
+      "monsterId": 4277,
+      "text": "## I. Zone d’apparition\n### {c:blue|Territoire des Porcos}\nPrince Marchand perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts mêlée + Soin + Vol de PA/PM/PO et de caractéristiques + Malus Rés\nMécanique : Les joueurs proches de lui subissent toujours les dégâts maximums. La zone s’agrandit du T2 au T4, jusqu’à 2 cases"
     },
     {
       "name": "Psikopompe",
@@ -1831,14 +1976,54 @@
       "text": "## I. Zone d’apparition\n### {c:blue|Tannerie Écarlate}\nPsikopompe perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts distance + RET PA + Renvoi de dommages + Boost\nMécanique : Invulnérable. Retrait de son Invulnérabilité sur RET PM. L’état Sentence OS si la cible se fait soigner"
     },
     {
+      "name": "Qil Bil",
+      "monsterId": 481,
+      "text": "## I. Zone d’apparition\n### {c:blue|Cimetière des Torturés}\nQil Bil perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts mêlée + RET PA + Poussée + Boost\nMécanique : Gagne un Bouclier de 10 % de ses PV max à chaque Poussée et à chaque RET PM subis"
+    },
+    {
+      "name": "Roi Camole",
+      "monsterId": 4622,
+      "text": "## I. Zone d’apparition\n### {c:blue|Territoire Cacterre}\nRoi Camole perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts distance + Dégâts mêlée + Invisible + Invocation + Échange de position + Poussée\nMécanique : Plus il a d’alliés en jeu, Cactrucs compris, plus il gagne de Puissance au début de ses tours\nForêt de Cactus entoure un joueur de Cactrucs et double les dommages qu’il subit pendant 1 tour\nUn Cactruc frappé fait des dégâts à tous les joueurs à son corps-à-corps"
+    },
+    {
+      "name": "Rok Gnorok",
+      "monsterId": 550,
+      "text": "## I. Zone d’apparition\n### {c:blue|Lacs enchantés}\nRok Gnorok perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts mêlée + RET PA + Protection + Malus Puissance\nMécanique : Gagne 20 Puissance au début de chacun de ses tours, pour tout le combat"
+    },
+    {
+      "name": "Roub' Ignolles",
+      "monsterId": 4270,
+      "text": "## I. Zone d’apparition\n### {c:blue|Cimetière}\nRoub' Ignolles perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Invocation de bombes + Poussée + Échange de position + Malus Rés\nMécanique : Au début du combat puis à la fin de chacun de ses tours, il pose 4 Bomb'Ignolles autour de lui\n- Une bombe explose quand elle meurt, ou au bout de 4 tours\n- Plus elle est ancienne, plus l’explosion est forte et large (de 1 à 3 cases)\n- Les bombes réduisent les dégâts distance\n- Téléportabombe échange sa place avec une bombe, qui explose à la fin de son tour"
+    },
+    {
       "name": "Sam Sagaz",
       "monsterId": 4266,
       "text": "## I. Zone d’apparition\n### {c:blue|Prairies d'Astrub}\nSam Sagaz perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts distance + Invocation\nMécanique : Invulnérable. Il faut éliminer Bolesh sur une case adjacente à Sam Sagaz"
     },
     {
+      "name": "Sans Visage",
+      "monsterId": 5086,
+      "text": "## I. Zone d’apparition\n### {c:blue|Dimension Obscure}\nSans Visage perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts distance + Invocation + RET PM + Malus Fuite + Invisible\nMécanique : Au début de ses tours, attire tous les ennemis de 1 case\n- Un Bak au corps-à-corps de Sans Visage au début de son tour se sacrifie : Sans Visage récupère 2000 PV, gagne 4 PA et 40 % Critique, et tous les joueurs subissent 500 dommages. Les Baks sont Invulnérables à Distance\n- Chaque joueur qui finit son tour sans l’avoir frappé lui donne 10 % de Vitalité, de l’Esquive PA/PM et des dégâts pour tout le combat\n- S’il n’a pas été frappé, il devient Invisible au début de son tour"
+    },
+    {
+      "name": "Shushu Debruk'Sayl",
+      "monsterId": 4816,
+      "text": "## I. Zone d’apparition\n### {c:blue|Gisgoul}\nShushu Debruk'Sayl perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts distance + Vol de caractéristiques + Vol de PA + Érosion + Téléportation\nMécanique : Invulnérable. Au début de ses tours, il vole 3 PA à chaque ennemi en zone cercle 3 et gagne des dommages finaux pour chaque joueur en vie\n- S’il atteint 16 PA, il peut lancer Assimilation d’énergies : il perd son Invulnérabilité pour 2 tours et 300 Puissance\n- S’il atteint 20 PA, il peut lancer Mue démoniaque : il se soigne entièrement\n=> Il faut donc lui laisser voler assez de PA pour en avoir 16, sans aller jusqu’à 20"
+    },
+    {
+      "name": "Sicogne",
+      "monsterId": 3851,
+      "text": "## I. Zone d’apparition\n### {c:blue|Lendemains incertains}\nSicogne perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts distance + Vol de vie + Téléportation + Boost + RET PM + Malus Puissance\nMécanique : Sicogne punit les déplacements :\n- Un joueur qui la déplace voit son tour se terminer immédiatement\n- Quitter son corps-à-corps OS les joueurs qui sont encore à son contact\n- Agression tue toutes les invocations des joueurs\n- Au début de ses tours, elle pose un glyphe téléporteur : un joueur qui l’active est téléporté et lui donne 400 Puissance pour 1 tour"
+    },
+    {
       "name": "Simbadas",
       "monsterId": 4814,
       "text": "## I. Zone d’apparition\n### {c:blue|Route des Roulottes}\nSimbadas perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts mêlée + Téléportation + Poison\nMécanique : Simbadas retire 10 PO à tout le monde. À chaque joueur qui meurt, Simbadas gagne 4 PM et 400 Puissance"
+    },
+    {
+      "name": "Takomako",
+      "monsterId": 4507,
+      "text": "## I. Zone d’apparition\n### {c:blue|Abîme de R'lyugluglu}\nTakomako perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts distance + Pacifiste + Insoignable\nMécanique : Invulnérable si aucun joueur n’est à 5 cases ou moins de lui au début de son tour\nGagne 1 PM à chaque tour, pour tout le combat\nChaque Takotak ajoute un niveau de Folie à sa cible (8 au maximum) : ses dégâts augmentent et, à partir du niveau 4, les soins reçus sont divisés par 2"
     },
     {
       "name": "Tournade",
@@ -1851,6 +2036,11 @@
       "text": "## I. Zone d’apparition\n### {c:blue|Jungle Interdite}\nTrukipik perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts mêlée\nMécanique : Tous les joueurs à ≥ 3 PO en début de tour de Trukipik sont Pacifiste"
     },
     {
+      "name": "Tyranne la Terrible",
+      "monsterId": 4014,
+      "text": "## I. Zone d’apparition\n### {c:blue|Forêt Sombre}\nTyranne la Terrible perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts distance + Dégâts mêlée + Poussée + Attirance + Téléportation + RET PM\nMécanique : Quand elle subit des dommages, Tyranne échange sa place avec l’attaquant\nQuand un joueur est poussé contre un autre combattant, les personnages à son contact sont repoussés de 6 cases"
+    },
+    {
       "name": "Vashkiwi",
       "monsterId": 5074,
       "text": "## I. Zone d’apparition\n### {c:blue|Île du Minotoror}\nVashkiwi perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Boost + Protection + RET PA\nMécanique : Poison de zone en début de tour + Invoque des Fontaines Laiteuses qui durent 2 tours et posent un glyphe de dégâts"
@@ -1858,12 +2048,12 @@
     {
       "name": "Vengeuse Masquée",
       "monsterId": 2905,
-      "text": "## I. Zone d’apparition\n### {c:blue|Larmes d'Ouronigride}\nVengeuse Masquée perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts distance + Dégâts mêlée + Boost\nMécanique : Gagne 50 % sur RET PO"
+      "text": "## I. Zone d’apparition\n### {c:blue|Larmes d'Ouronigride}\nVengeuse Masquée perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts distance + Dégâts mêlée + Boost\nMécanique : Gagne 50 % de Rés pendant 2 tours sur RET PO"
     },
     {
       "name": "Viti Glourson",
       "monsterId": 2910,
-      "text": "## I. Zone d’apparition\n### {c:blue|Ruche des Gloursons}\nViti Glourson perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts distance + Soin + RET PA/PM + Boost\nMécanique : À chaque dommage élémentaire subi, Viti Glourson gagne 30 % de Rés dans l’élément pour 2 tours. À chaque Debuff subi, il perd 30 % de Rés dans tous les éléments"
+      "text": "## I. Zone d’apparition\n### {c:blue|Ruche des Gloursons}\nViti Glourson perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts distance + Soin + RET PA/PM + Boost\nMécanique : À chaque dommage élémentaire subi, Viti Glourson gagne 30 % de Rés dans l’élément pour 2 tours. À chaque Debuff subi, il perd 30 % de Rés dans tous les éléments\nÀ sa mort, ses alliés gagnent 3 PA et 2 PM et récupèrent 5000 PV"
     },
     {
       "name": "Voldelor",
@@ -1873,7 +2063,7 @@
     {
       "name": "YeCh'Ti",
       "monsterId": 2906,
-      "text": "## I. Zone d’apparition\n### {c:blue|Crevasse Perge}\nYeCh'Ti perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts mêlée + Téléportation + OS mêlée + Invocation\nMécanique : Invulnérable. Il perd son Invulnérabilité pour 1 tour à chaque fois qu’il OS une entité ennemie en mêlée\nOS tout le monde au T10"
+      "text": "## I. Zone d’apparition\n### {c:blue|Crevasse Perge}\nYeCh'Ti perd de la Vitalité et de la Puissance pour chaque monstre qui l’accompagne\n## II. Principe du combat\nPrésentation : Dégâts mêlée + Téléportation + OS mêlée + Invocation\nMécanique : Invulnérable. À partir du T2, il OS une entité ennemie en mêlée, ce qui lui fait perdre son Invulnérabilité pour 1 tour"
     },
     {
       "name": "Zatoïshwan",
@@ -1892,13 +2082,13 @@
       "text": "## I. Généralités\nLa forgemagie a été entièrement refondue : plus d'échec, plus de perte de caractéristiques et plus aucun métier à monter. Chaque équipement possède une Rareté et un Potentiel de forgemagie, que l'on dépense avec des runes achetées auprès d'Hel Munster.\nÉquipements concernés : coiffes, capes, amulettes, anneaux, ceintures, bottes, boucliers et armes.\nChaque table de forgemagie garde ses types d'objets (Joaillomage : anneaux et amulettes, Cordomage : bottes et ceintures, Costumage : coiffes et capes, Façomage : boucliers, Forgemagie et Sculptemagie : armes), mais aucun niveau de métier n'est demandé.\n## II. Obtention des équipements\nLes équipements s'obtiennent uniquement en drop. Ils arrivent toujours au jet parfait : toutes leurs caractéristiques sont au maximum.\nÀ l'obtention, l'équipement reçoit une Rareté, affichée en bas de l'objet :\n| Rareté | Chance d'obtention\n| {c:blue|Classique} | 65 %\n| {c:green|Mythique} | 25 %\n| {c:gold|Légendaire} | 10 %\nLa Prospection du personnage qui reçoit l'objet améliore un peu ces chances : entre 100 et 500 de Prospection, la chance Mythique passe progressivement de 25 à 30 % et la chance Légendaire de 10 à 15 % (maximum atteint à 500 de Prospection).\n## III. Le Potentiel\nLe Potentiel est la ressource que consomment les runes. Il s'affiche en bas de l'objet, sous la Rareté :\n=> Potentiel : X / Y (max Z) : X = Potentiel encore utilisable, Y = Potentiel reçu, Z = maximum de l'objet\nUn équipement neuf a 0 de Potentiel. Pour en gagner, il faut sacrifier un exemplaire du même objet (sa Rareté peut être différente) : l'objet à améliorer étant posé sur la table de forgemagie, on glisse l'objet à sacrifier sur l'objet posé. L'objet sacrifié est détruit et apporte du Potentiel selon sa Rareté :\n| Objet sacrifié | Potentiel apporté\n| {c:blue|Classique} | 25 % du Potentiel maximum de l'objet amélioré\n| {c:green|Mythique} | 50 % du Potentiel maximum de l'objet amélioré\n| {c:gold|Légendaire} | 100 % du Potentiel maximum de l'objet amélioré\nLe Potentiel maximum de l'objet amélioré dépend de sa propre Rareté et de son niveau :\n| Niveau de l'objet | {c:blue|Classique} | {c:green|Mythique} | {c:gold|Légendaire}\n| 1 à 60 | 5 | 10 | 15\n| 61 à 150 | 10 | 15 | 20\n| 151 à 200 | 20 | 25 | 30\nLe gain est arrondi à l'unité la plus proche.\nExemple : une coiffe niveau 155 {c:green|Mythique} peut cumuler au maximum 25 de Potentiel. Sacrifier un exemplaire {c:blue|Classique} lui apporte 6 (25 % de 25), un exemplaire {c:green|Mythique} 13 (50 %) et un exemplaire {c:gold|Légendaire} 25 (100 %).\n- Le Potentiel au-delà du maximum est perdu.\n- Si le Potentiel de l'objet est déjà au maximum, le sacrifice est refusé et l'exemplaire n'est pas détruit.\n- Les runes et le Potentiel de l'objet sacrifié sont perdus avec lui.\n## IV. Les runes\nLes runes passent à 100 % : aucun échec et aucune perte sur les autres caractéristiques. Chaque rune consomme du Potentiel et chaque rune est limitée en nombre sur un même objet (colonne Max).\nUne rune refusée (Potentiel insuffisant, maximum atteint, règle des PA – PM – PO – Invocation) n'est pas consommée et l'objet ne change pas.\n| Rune | Gain | Coût en Potentiel | Max par objet | Prix (pépites)\n| Vi | +25 Vitalité | 5 | 4 | 10\n| Fo – Ine – Age – Cha | +5 Force / Intelligence / Agilité / Chance | 5 | 4 | 10\n| Sa | +5 Sagesse | 5 | 4 | 10\n| Pui | +4 Puissance | 5 | 4 | 20\n| Pi Per | +5 Puissance (pièges) | 5 | 3 | 10\n| Ini | +50 Initiative | 5 | 4 | 10\n| Prospe | +2 Prospection | 5 | 4 | 10\n| So | +2 Soins | 10 | 3 | 10\n| Do | +1 Dommage | 10 | 3 | 15\n| Do Neutre – Terre – Feu – Air – Eau | +1 Dommage de l'élément | 5 | 4 | 15\n| Do Cri | +1 Dommage critique | 5 | 4 | 15\n| Do Pou | +2 Dommage de poussée | 5 | 4 | 15\n| Pi | +2 Dommage (pièges) | 5 | 4 | 15\n| Cri | +1 % Critique | 10 | 2 | 15\n| Ré Neutre – Terre – Feu – Air – Eau | +5 Résistance fixe de l'élément | 5 | 4 | 10\n| Re Per Neutre – Terre – Feu – Air – Eau | +1 % Résistance de l'élément | 5 | 3 | 10\n| Ré Pou | +5 Résistance poussée | 5 | 4 | 10\n| Ré Cri | +5 Résistance critique | 5 | 4 | 10\n| Ret PA – Ret Pme | +1 Retrait PA / PM | 5 | 3 | 15\n| Ré PA – Ré Pme | +1 Esquive PA / PM | 5 | 3 | 15\n| Tac – Fui | +1 Tacle / Fuite | 5 | 4 | 15\n| Ga Pa – Ga Pme | +1 PA / PM | 10 | 1 | 20\n| PO | +1 Portée | 10 | 1 | 20\n| Invo | +1 Invocation | 10 | 1 | 20\nLes runes peuvent aussi être posées sur une caractéristique négative de l'objet (pour réduire un malus) : seule la limite Max s'applique.\nSeules les runes de ce tableau existent.\n## V. PA, PM, PO et Invocation\n- Une rune PA, PM, PO ou Invocation ne peut pas être posée sur un objet qui possède déjà ce bonus, même en négatif (un objet à -1 PA ne peut pas recevoir de Ga Pa).\n- Ga Pa et Ga Pme doivent être les seules runes de l'objet : impossible sur un objet qui a déjà reçu une rune, et plus aucune autre rune ensuite (l'Orbe régénérant reste utilisable).\n- Un objet qui a un bonus PA, PM, PO ou Invocation qu'il ne possède pas de base est un objet « exo ». Un personnage ne peut porter qu'un seul objet exo PA, un seul exo PM, un seul exo PO et un seul exo Invocation à la fois : équiper un deuxième objet exo du même type est refusé.\n=> Exemple : un anneau exo PA et des bottes exo PM se portent ensemble, mais pas deux anneaux exo PA.\n## VI. L'Orbe régénérant magistral\nL'Orbe régénérant magistral se pose sur la table à la place d'une rune. Il :\n- remet l'objet à son jet parfait et retire toutes ses runes ;\n- garde sa Rareté ;\n- rend utilisable tout le Potentiel reçu (Potentiel : Y / Y) ;\n- remet à zéro le compteur de chaque rune (colonne Max).\nIl est vendu 5 pépites par Hel Munster.\n## VII. Les potions de forgemagie\nLes potions de forgemagie changent l'élément d'une arme : chaque ligne de dommages Neutre devient l'élément de la potion : la moitié de ses dommages avec une petite potion, tous ses dommages avec une grande. Elles se posent sur la table à la place d'une rune et ne coûtent pas de Potentiel. Elles sont aussi autorisées sur une arme exo PA ou exo PM.\n| Élément | Petite potion (50 % des dommages) | Grande potion (100 % des dommages)\n| Feu | Potion d'étincelle | Potion d'incendie\n| Eau | Potion de bruine | Potion de tsunami\n| Air | Potion de courant d'air | Potion d'ouragan\n| Terre | Potion de secousse | Potion de séisme\nUne arme sans dommages Neutre (déjà changée, par exemple) ne peut pas recevoir de potion : il faut d'abord la remettre à son jet parfait avec un Orbe régénérant. Chaque potion est vendue 8 pépites par Hel Munster.\n## VIII. Le Concasseur et les pépites\nBriser un équipement au Concasseur de l'Atelier des Forgemages ne donne plus de runes mais des pépites, selon le niveau et la Rareté de l'objet :\n| Niveau de l'objet | {c:blue|Classique} | {c:green|Mythique} | {c:gold|Légendaire}\n| 1 à 20 | 0 | 1 | 2\n| 21 à 30 | 0 | 2 | 8\n| 31 à 60 | 1 | 4 | 10\n| 61 à 90 | 2 | 5 | 20\n| 91 à 120 | 5 | 20 | 50\n| 121 à 150 | 6 | 25 | 60\n| 151 à 180 | 7 | 30 | 70\n| 181 à 199 | 8 | 35 | 80\n| 200 | 10 | 40 | 100\nLes équipements obtenus en double qui ne vous servent pas sont donc à sacrifier (Potentiel) ou à briser (pépites).\n## IX. Hel Munster\nHel Munster se trouve à côté du Concasseur, dans les Ateliers des Forgemages de Bonta, Brâkmar, Port de Givre et de la Dimension éphémère. Il vend, contre des pépites :\n- toutes les runes du tableau de la partie IV (à leur prix) ;\n- l'Orbe régénérant magistral (5 pépites) ;\n- les potions de forgemagie (8 pépites)."
     },
     "drop": {
-      "text": "## I. Généralités\nLes équipements et les Dofus s'obtiennent en battant des monstres. Il n'y a plus de recettes de métier, les vendeurs ne proposent plus d'équipement, et les succès ne donnent plus d'objets (ils donnent toujours expérience, kamas, titres et ornements).\nUn équipement tombe toujours au jet parfait, avec une Rareté tirée au sort (voir la page Forgemagie).\nTrois choses ne suivent pas les règles de cette page :\n- les ressources des familiers et montiliers, qui tombent à 100 % (page Familiers / Montiliers) ;\n- les montures sauvages, gagnées à coup sûr (page Montures) ;\n- le Dofus Cawotte, échangé par le Vieux Cawottier, dans la salle qui suit le boss du Château du Wa Wabbit.\n## II. Qui donne quoi\n{table:left}\n| Source | Ce qu'elle donne | Condition\n| Monstres d'une famille | Les objets de leur famille | Avoir vaincu le boss de la famille au moins une fois\n| Boss | Ses propres objets, et ceux de sa famille | Aucune pour ses propres objets\n| Avis de recherche | Ses propres objets, au double du taux d'un boss | Aucune\n| Quelques monstres précis | Leurs propres objets | Aucune\n| Boss à Dofus et dragons des Stèles | Leur Dofus | Un ou plusieurs boss vaincus, parfois tous les succès du donjon (aucune pour le Dofawa)\n- « Boss vaincu » veut dire : le succès du donjon est rempli. Il compte pour tout le compte : un seul personnage suffit pour débloquer les autres.\n- Quelques familles n'ont pas de condition, comme la Panoplie du Jeune Aventurier.\n- Un avis de recherche revient dès qu'il est battu.\n## III. Les taux de base\nLe taux dépend du niveau de l'objet ou du donjon : c'est le plus haut des deux qui compte. Entre deux lignes, le taux descend régulièrement.\n| Niveau | Objet de famille | Objet de boss | Avis de recherche | Monstre précis\n| 30 et moins | 2,1 % | 25 % | 50 % | 8,4 %\n| 60 | 1,6 % | 19,5 % | 39 % | 6,4 %\n| 90 | 1,05 % | 12,5 % | 25 % | 4,2 %\n| 120 | 0,8 % | 9,8 % | 19,6 % | 3,2 %\n| 150 | 0,6 % | 7 % | 14 % | 2,4 %\n| 180 | 0,45 % | 5,3 % | 10,6 % | 1,8 %\n| 200 | 0,4 % | 4,9 % | 9,8 % | 1,6 %\nLes Dofus ont leurs propres taux :\n| Dofus | Taux de base\n| Jusqu'au niveau 60 | 2 %\n| Niveaux 61 à 130 | 0,9 %\n| Niveaux 131 à 190 | 0,54 %\n| Au-dessus du niveau 190 | 0,4 %\n| Dragon d'une Stèle | 0,8 %\n## IV. Les tirages\n- Chaque monstre battu est tiré séparément : battre 8 monstres d'une famille donne 8 chances pour chacun de ses objets.\n- Chaque personnage a ses propres tirages, avec sa propre prospection. À 4 personnages, il y a donc 4 fois plus de chances, et rien n'est réduit à 8 personnages.\n- Chaque objet a son propre tirage : un combat peut en donner plusieurs.\n- En mode Héros, tout le butin va au personnage qui le reçoit.\n## V. Ce qui augmente les chances\nLes bonus se multiplient entre eux, Dofus compris. Une chance ne dépasse jamais 100 %.\n| Bonus | Effet sur le taux\n| Prospection | De × 1 à × 2,5 (tableau suivant)\n| Challenges réussis | + le pourcentage de butin affiché en combat\n| Stasis, en donjon | De × 0,6 (Stasis 1) à × 1,6 (Stasis 4), et jusqu'à × 2,4 en niveau modulé\n| Zone d'une anomalie temporelle | + 120 %\n| Almanax | Certains jours seulement\nLa prospection rapporte beaucoup jusqu'à 400, puis de moins en moins :\n| Prospection | 100 | 200 | 300 | 400 | 500 | 600\n| Multiplicateur | × 1 | × 1,37 | × 1,87 | × 2,24 | × 2,41 | × 2,47\n=> Exemple : un objet de famille de niveau 200 a un taux de base de 0,4 %. Avec 300 de prospection (× 1,87), des challenges à + 50 % (× 1,5) et la Stasis 4 en niveau modulé (× 2,4), il passe à 2,7 % par monstre et par personnage. À 4 personnages contre 8 monstres de la famille, cela fait 32 tirages : environ 58 % de chances de l'obtenir au moins une fois.\n## VI. Où voir les drops d'un objet\n- Sur le builder : envoyez l'objet dans l'Atelier. Il affiche les monstres, le taux de base et la condition.\n- En jeu : la fiche de l'objet et celle du monstre, dans l'encyclopédie."
+      "text": "## I. Généralités\nLes équipements et les Dofus s'obtiennent en battant des monstres. Il n'y a plus de recettes de métier, les vendeurs ne proposent plus d'équipement, et les succès ne donnent plus d'objets (ils donnent toujours expérience, kamas, titres et ornements).\nUn équipement tombe toujours au jet parfait, avec une Rareté tirée au sort (voir la page Forgemagie).\nTrois choses ne suivent pas les règles de cette page :\n- les ressources des familiers et montiliers, qui tombent à 100 % (page Familiers / Montiliers) ;\n- les montures sauvages, gagnées à coup sûr (page Montures) ;\n- le Dofus Cawotte, échangé par le Vieux Cawottier, dans la salle qui suit le boss du Château du Wa Wabbit.\n## II. Qui donne quoi\n{table:left}\n| Source | Ce qu'elle donne | Condition\n| Monstres d'une famille | Les objets de leur famille | Avoir vaincu le boss de la famille au moins une fois\n| Boss | Ses propres objets, et ceux de sa famille | Aucune pour ses propres objets\n| Avis de recherche | Ses propres objets, au même taux qu'un boss | Aucune\n| Quelques monstres précis | Leurs propres objets | Aucune\n| Boss à Dofus et dragons des Stèles | Leur Dofus | Un ou plusieurs boss vaincus, parfois tous les succès du donjon (aucune pour le Dofawa)\n- « Boss vaincu » veut dire : le succès du donjon est rempli. Il compte pour tout le compte : un seul personnage suffit pour débloquer les autres.\n- Quelques familles n'ont pas de condition, comme la Panoplie du Jeune Aventurier.\n- Un avis de recherche revient dès qu'il est battu.\n## III. Les taux de base\nLe taux dépend du niveau de l'objet ou du donjon : c'est le plus haut des deux qui compte. Entre deux lignes, le taux descend régulièrement.\n| Niveau | Objet de famille | Objet de boss ou d'avis de recherche | Monstre précis\n| 30 et moins | 2,1 % | 25 % | 8,4 %\n| 60 | 1,6 % | 19,5 % | 6,4 %\n| 90 | 1,05 % | 12,5 % | 4,2 %\n| 120 | 0,8 % | 9,8 % | 3,2 %\n| 150 | 0,6 % | 7 % | 2,4 %\n| 180 | 0,45 % | 5,3 % | 1,8 %\n| 200 | 0,4 % | 4,9 % | 1,6 %\nLes Dofus ont leurs propres taux :\n| Dofus | Taux de base\n| Jusqu'au niveau 60 | 2 %\n| Niveaux 61 à 130 | 0,9 %\n| Niveaux 131 à 190 | 0,54 %\n| Au-dessus du niveau 190 | 0,4 %\n| Dragon d'une Stèle | 0,8 %\n## IV. Les tirages\n- Chaque monstre battu est tiré séparément : battre 8 monstres d'une famille donne 8 chances pour chacun de ses objets.\n- Chaque personnage a ses propres tirages, avec sa propre prospection. À 4 personnages, il y a donc 4 fois plus de chances, et rien n'est réduit à 8 personnages.\n- Chaque objet a son propre tirage : un combat peut en donner plusieurs.\n- En mode Héros, tout le butin va au personnage qui le reçoit.\n## V. Ce qui augmente les chances\nLes bonus se multiplient entre eux, Dofus compris. Une chance ne dépasse jamais 100 %.\n| Bonus | Effet sur le taux\n| Prospection | De × 1 à × 2,5 (tableau suivant)\n| Challenges réussis | + le pourcentage de butin affiché en combat\n| Stasis, en donjon | De × 0,6 (Stasis 1) à × 1,6 (Stasis 4), et jusqu'à × 2,4 en niveau modulé\n| Zone d'une anomalie temporelle | + 120 %\nL'Almanax ne donne aucun bonus.\nLa prospection rapporte beaucoup jusqu'à 400, puis de moins en moins :\n| Prospection | 100 | 200 | 300 | 400 | 500 | 600\n| Multiplicateur | × 1 | × 1,37 | × 1,87 | × 2,24 | × 2,41 | × 2,47\n=> Exemple : un objet de famille de niveau 200 a un taux de base de 0,4 %. Avec 300 de prospection (× 1,87), des challenges à + 50 % (× 1,5) et la Stasis 4 en niveau modulé (× 2,4), il passe à 2,7 % par monstre et par personnage. À 4 personnages contre 8 monstres de la famille, cela fait 32 tirages : environ 58 % de chances de l'obtenir au moins une fois.\n## VI. Où voir les drops d'un objet\n- Sur le builder : envoyez l'objet dans l'Atelier. Il affiche les monstres, le taux de base et la condition.\n- En jeu : la fiche de l'objet et celle du monstre, dans l'encyclopédie."
     },
     "familiers": {
-      "text": "## I. Généralités\nLes familiers et les montiliers s'obtiennent uniquement par échange. Chacun a son propre PNJ, qui a l'apparence du familier : il y en a 110, soit 86 familiers et 24 montiliers.\nUn familier, un montilier et une monture occupent le même emplacement : un personnage n'en porte qu'un à la fois.\n## II. L'échange\n- Chaque familier demande une seule sorte de ressource, en 10 à 50 exemplaires.\n- Cette ressource tombe toujours : une par monstre vaincu et par personnage. La prospection, les challenges et la Stasis n'y changent rien.\n- À 4 personnages contre 8 monstres, un seul combat donne donc 32 ressources. En mode Héros, elles vont toutes au personnage qui reçoit le butin.\n- Avec le compte dans son inventaire, il suffit de parler au PNJ : la réponse d'échange apparaît. Sans le compte, il rappelle ce qu'il demande et sur quels monstres le trouver.\n## III. Niveau\nLe builder affiche les caractéristiques d'un familier au maximum. Le système de niveau des familiers et des montiliers va être entièrement refondu : il sera expliqué ici une fois en place.\n## IV. Les familiers\n{echanges:familier}\n## V. Les montiliers\n{echanges:montilier}"
+      "text": "## I. Généralités\nLes familiers et les montiliers s'obtiennent uniquement par échange. Chacun a son propre PNJ, qui a l'apparence du familier : il y en a 110, soit 86 familiers et 24 montiliers.\nUn familier, un montilier et une monture occupent le même emplacement : un personnage n'en porte qu'un à la fois.\n## II. L'échange\n- Chaque familier demande une seule sorte de ressource, en 10 à 50 exemplaires.\n- Cette ressource tombe toujours : une par monstre vaincu et par personnage. La prospection, les challenges et la Stasis n'y changent rien.\n- À 4 personnages contre 8 monstres, un seul combat donne donc 32 ressources. En mode Héros, elles vont toutes au personnage qui reçoit le butin.\n- Avec le compte dans son inventaire, il suffit de parler au PNJ : la réponse d'échange apparaît. Sans le compte, il rappelle ce qu'il demande et sur quels monstres le trouver.\n## III. Niveau\nLes familiers, les montiliers et les montures partagent le même niveau. Il dépend du nombre d'avis de recherche différents vaincus par le compte :\n| Avis de recherche différents vaincus | Niveau\n| 0 | 20\n| 2 | 30\n| 5 | 40\n| 10 | 50\n| 15 | 60\n| 20 | 70\n| 30 | 80\n| 40 | 90\n| 50 | 100\n- Le jeu compte 81 avis de recherche. Chacun compte une seule fois, quel que soit le personnage du compte qui le bat.\n- À chaque palier, tous les familiers, montiliers et montures de tous les personnages du compte montent en même temps. Ceux obtenus ensuite arrivent directement au bon niveau.\n- Un familier donné à un autre joueur prend le niveau du compte qui le reçoit.\n- Ils ne se nourrissent plus et ne gagnent plus d'expérience.\n- Le + 1 PA et le + 1 PM d'un familier ou d'un montilier arrivent au niveau 80.\n- Le builder affiche les caractéristiques au niveau 100.\n### {c:blue|Suivre sa progression en jeu}\nCtrl + Maj + F ouvre la fenêtre de progression. « Nourrir », sur un familier, l'ouvre aussi. Elle montre le niveau atteint, le prochain palier et la liste des avis avec leur niveau et leur zone, ceux déjà vaincus étant marqués « Validé ».\nLes avis de recherche n'ont plus de quête : il suffit de les battre, et ils ne suivent plus le personnage.\n## IV. Les familiers\n{echanges:familier}\n## V. Les montiliers\n{echanges:montilier}"
     },
     "montures": {
-      "text": "## I. Généralités\nIl y a trois familles de montures : les Dragodindes, les Muldos et les Volkornes. Elles fonctionnent toutes de la même façon.\n- Une monture se porte comme un équipement, à l'emplacement du familier.\n- Ses caractéristiques grandissent du niveau 1 au niveau 200. Le builder les affiche au niveau 200.\n- Le métier d'Éleveur est au niveau 200 pour tous les personnages, dès leur création : tous les enclos sont ouverts.\n## II. Obtenir une monture sauvage\nIl n'y a plus de filet : chaque monture sauvage battue est gagnée à la fin du combat, avec sa couleur, au niveau 1. Entre plusieurs gagnants, elles sont partagées à tour de rôle. En mode Héros, elles vont toutes au personnage qui reçoit le butin.\n| Famille | Où la trouver | Couleurs sauvages\n| Dragodinde | Territoire des dragodindes sauvages, autour de [-17,3] | Amande, Dorée, Rousse\n| Dragodinde | Plaine des Scarafeuilles, autour de [3,27] | Amande, Rousse\n| Muldo | Bassin des Muldos, autour de [19,20] | Doré, Ébène, Indigo, Orchidée, Pourpre\n| Volkorne | Haras de Brâkmar, autour de [-28,42] | Ébène, Indigo, Orchidée, Pourpre\nLes autres couleurs naissent par accouplement.\n## III. Les enclos\nLes six enclos sont au Village des Éleveurs, de [-20,0] à [-18,2]. Un enclos accueille 10 montures et l'étable 250.\nChaque enclos a six jauges, et deux peuvent être allumées à la fois. On les remplit avec les élixirs du vendeur « Fournitures d'élevage », présent à côté de chaque enclos : 1 kama pièce, et 20 élixirs remplissent une jauge vide.\n| Jauge | Effet sur toutes les montures de l'enclos | Sérénité nécessaire\n| Baffeur | Baisse la sérénité | Aucune\n| Caresseur | Monte la sérénité | Aucune\n| Foudroyeur | Remplit l'endurance | De -5 000 à -1\n| Abreuvoir | Remplit la maturité | De -2 000 à 2 000\n| Dragofesse | Remplit l'amour | De 0 à 5 000\n| Mangeoire | Donne de l'expérience | Aucune\n- L'endurance, la maturité et l'amour se remplissent en 15 à 50 secondes chacun : plus la jauge de l'enclos est pleine, plus elle va vite.\n- La sérénité bouge de 500 toutes les 5 secondes.\n- Une jauge de sérénité, d'endurance, de maturité ou d'amour qui ne sert à aucune monture ne se vide pas.\n=> Méthode rapide : amener la sérénité entre -2 000 et -1 et allumer Foudroyeur et Abreuvoir. Une fois les deux jauges pleines, passer au-dessus de 0 avec le Caresseur et allumer la Dragofesse. Tout se fait en moins de 5 minutes.\nLa Mangeoire est la seule jauge lente. Pleine, elle dure environ 18 heures, même hors ligne, et donne pendant ce temps 100 000 points d'expérience à chaque monture de l'enclos. Il en faut environ 173 000 pour le niveau 100 et 868 000 pour le niveau 200.\n## IV. L'accouplement\nIl faut un mâle et une femelle de la même famille, fertiles, avec l'endurance, la maturité et l'amour au maximum (20 000). Le petit naît tout de suite, au niveau 1, dans l'étable. Ses deux parents deviennent stériles.\nSi les deux couleurs peuvent se croiser, la chance d'obtenir la nouvelle couleur dépend du niveau des parents :\n| Niveau des deux parents | Sans Optimakina | Avec Optimakina\n| 1 | 30 % | 40 %\n| 100 | 60 % | 70 %\n| 200 | 90 % | 100 %\n- Chaque niveau de chaque parent ajoute 0,15 %.\n- L'Optimakina ajoute 10 %. Le vendeur des enclos en a une par famille, pour 1 kama : elles servent à toutes les générations.\n- En cas d'échec, le petit prend la couleur d'un parent ou d'un grand-parent.\n## V. Le clonage\nDeux montures de la même famille et de la même génération peuvent être fusionnées, même stériles. La première redevient fertile et garde sa couleur, son sexe et sa généalogie. La seconde disparaît. C'est le moyen de resservir des parents stériles.\n## VI. Les croisements\nLes montures vont de la génération 1 (sauvages) à la génération 10.\n- Génération paire : deux couleurs. Elle naît des deux couleurs simples qui portent son nom : Amande + Dorée donne Amande et Dorée.\n- Génération impaire : une nouvelle couleur simple. Elle naît de deux montures à deux couleurs, selon les tableaux suivants. Un seul croisement est donné par couleur : les Muldos et les Volkornes en ont souvent d'autres.\n### {c:blue|Dragodindes}\n| Génération | Couleur | Croisement\n| 1 | Amande, Dorée, Rousse | Sauvages\n| 3 | Ébène | Amande et Dorée + Dorée et Rousse\n| 3 | Indigo | Amande et Dorée + Amande et Rousse\n| 5 | Orchidée | Dorée et Rousse + Ébène et Indigo\n| 5 | Pourpre | Amande et Rousse + Ébène et Indigo\n| 7 | Ivoire | Indigo et Pourpre + Orchidée et Pourpre\n| 7 | Turquoise | Ébène et Orchidée + Orchidée et Pourpre\n| 9 | Émeraude | Ivoire et Turquoise + Ivoire et Pourpre\n| 9 | Prune | Ivoire et Turquoise + Turquoise et Orchidée\n### {c:blue|Muldos}\n| Génération | Couleur | Croisement\n| 1 | Doré, Ébène, Indigo, Orchidée, Pourpre | Sauvages\n| 3 | Amande | Indigo et Pourpre + Ébène et Orchidée\n| 3 | Roux | Doré et Pourpre + Doré et Orchidée\n| 5 | Ivoire | Roux et Doré + Ébène et Amande\n| 5 | Turquoise | Roux et Ébène + Doré et Amande\n| 7 | Émeraude | Turquoise et Ivoire + Turquoise et Doré\n| 7 | Prune | Ébène et Ivoire + Turquoise et Pourpre\n| 9 | Aigue-marine | Prune et Pourpre + Roux et Émeraude\n| 9 | Ambre | Pourpre et Émeraude + Roux et Émeraude\n| 9 | Azur | Pourpre et Émeraude + Prune et Roux\n| 9 | Corail | Prune et Pourpre + Prune et Roux\n### {c:blue|Volkornes}\n| Génération | Couleur | Croisement\n| 1 | Ébène, Indigo, Orchidée, Pourpre | Sauvages\n| 3 | Amande | Pourpre et Ébène + Orchidée et Ébène\n| 3 | Ivoire | Pourpre et Indigo + Indigo et Ébène\n| 3 | Roux | Pourpre et Orchidée + Pourpre et Indigo\n| 3 | Turquoise | Pourpre et Orchidée + Orchidée et Ébène\n| 5 | Émeraude | Ivoire et Orchidée + Ivoire et Turquoise\n| 5 | Prune | Amande et Pourpre + Amande et Roux\n| 7 | Doré | Prune et Pourpre + Émeraude et Roux\n| 9 | Améthyste | Prune et Émeraude + Doré et Ébène\n| 9 | Jade | Prune et Émeraude + Doré et Pourpre\n| 9 | Rubis | Prune et Émeraude + Doré et Orchidée\n| 9 | Saphir | Prune et Émeraude + Doré et Indigo"
+      "text": "## I. Généralités\nIl y a trois familles de montures : les Dragodindes, les Muldos et les Volkornes. Elles fonctionnent toutes de la même façon.\n- Une monture se porte comme un équipement, à l'emplacement du familier.\n- Elle a le même niveau que les familiers et les montiliers : de 20 à 100, selon le nombre d'avis de recherche différents vaincus par le compte (page Familiers / Montiliers, partie III). Elle ne gagne plus d'expérience.\n- Le builder affiche ses caractéristiques au niveau 100, le maximum.\n- Le + 1 PM des Muldos et le + 1 PA des Volkornes arrivent au niveau 50.\n- Le métier d'Éleveur est au niveau 200 pour tous les personnages, dès leur création : tous les enclos sont ouverts.\n## II. Obtenir une monture sauvage\nIl n'y a plus de filet : chaque monture sauvage battue est gagnée à la fin du combat, avec sa couleur, au niveau des montures du compte. Entre plusieurs gagnants, elles sont partagées à tour de rôle. En mode Héros, elles vont toutes au personnage qui reçoit le butin.\n| Famille | Où la trouver | Couleurs sauvages\n| Dragodinde | Territoire des dragodindes sauvages, autour de [-17,3] | Amande, Dorée, Rousse\n| Dragodinde | Plaine des Scarafeuilles, autour de [3,27] | Amande, Rousse\n| Muldo | Bassin des Muldos, autour de [19,20] | Doré, Ébène, Indigo, Orchidée, Pourpre\n| Volkorne | Haras de Brâkmar, autour de [-28,42] | Ébène, Indigo, Orchidée, Pourpre\nLes autres couleurs naissent par accouplement.\n## III. Les enclos\nLes six enclos sont au Village des Éleveurs, de [-20,0] à [-18,2]. Un enclos accueille 10 montures et l'étable 250.\nChaque enclos a cinq jauges, et deux peuvent être allumées à la fois. On les remplit avec les élixirs du vendeur « Fournitures d'élevage », présent à côté de chaque enclos : 1 kama pièce, et 20 élixirs remplissent une jauge vide.\n| Jauge | Effet sur toutes les montures de l'enclos | Sérénité nécessaire\n| Baffeur | Baisse la sérénité | Aucune\n| Caresseur | Monte la sérénité | Aucune\n| Foudroyeur | Remplit l'endurance | De -5 000 à -1\n| Abreuvoir | Remplit la maturité | De -2 000 à 2 000\n| Dragofesse | Remplit l'amour | De 0 à 5 000\n- L'endurance, la maturité et l'amour se remplissent en 15 à 50 secondes chacun : plus la jauge de l'enclos est pleine, plus elle va vite.\n- La sérénité bouge de 500 toutes les 5 secondes.\n- Une jauge qui ne sert à aucune monture ne se vide pas.\n=> Méthode rapide : amener la sérénité entre -2 000 et -1 et allumer Foudroyeur et Abreuvoir. Une fois les deux jauges pleines, passer au-dessus de 0 avec le Caresseur et allumer la Dragofesse. Tout se fait en moins de 5 minutes.\nLa Mangeoire n'existe plus, comme ses élixirs.\n## IV. L'accouplement\nIl faut un mâle et une femelle de la même famille, fertiles, avec l'endurance, la maturité et l'amour au maximum (20 000). Le petit naît tout de suite dans l'étable, au niveau des montures du compte. Ses deux parents deviennent stériles.\n- Si les deux couleurs peuvent se croiser, le petit a toujours la nouvelle couleur : 100 % de chances, sans Optimakina.\n- Sinon, il prend la couleur d'un parent ou d'un grand-parent.\n## V. Le clonage\nDeux montures de la même famille et de la même génération peuvent être fusionnées, même stériles. La première redevient fertile et garde sa couleur, son sexe et sa généalogie. La seconde disparaît. C'est le moyen de resservir des parents stériles.\n## VI. Les croisements\nLes montures vont de la génération 1 (sauvages) à la génération 10.\n- Génération paire : deux couleurs. Elle naît des deux couleurs simples qui portent son nom : Amande + Dorée donne Amande et Dorée.\n- Génération impaire : une nouvelle couleur simple. Elle naît de deux montures à deux couleurs, selon les tableaux suivants. Un seul croisement est donné par couleur : les Muldos et les Volkornes en ont souvent d'autres.\n### {c:blue|Dragodindes}\n| Génération | Couleur | Croisement\n| 1 | Amande, Dorée, Rousse | Sauvages\n| 3 | Ébène | Amande et Dorée + Dorée et Rousse\n| 3 | Indigo | Amande et Dorée + Amande et Rousse\n| 5 | Orchidée | Dorée et Rousse + Ébène et Indigo\n| 5 | Pourpre | Amande et Rousse + Ébène et Indigo\n| 7 | Ivoire | Indigo et Pourpre + Orchidée et Pourpre\n| 7 | Turquoise | Ébène et Orchidée + Orchidée et Pourpre\n| 9 | Émeraude | Ivoire et Turquoise + Ivoire et Pourpre\n| 9 | Prune | Ivoire et Turquoise + Turquoise et Orchidée\n### {c:blue|Muldos}\n| Génération | Couleur | Croisement\n| 1 | Doré, Ébène, Indigo, Orchidée, Pourpre | Sauvages\n| 3 | Amande | Indigo et Pourpre + Ébène et Orchidée\n| 3 | Roux | Doré et Pourpre + Doré et Orchidée\n| 5 | Ivoire | Roux et Doré + Ébène et Amande\n| 5 | Turquoise | Roux et Ébène + Doré et Amande\n| 7 | Émeraude | Turquoise et Ivoire + Turquoise et Doré\n| 7 | Prune | Ébène et Ivoire + Turquoise et Pourpre\n| 9 | Aigue-marine | Prune et Pourpre + Roux et Émeraude\n| 9 | Ambre | Pourpre et Émeraude + Roux et Émeraude\n| 9 | Azur | Pourpre et Émeraude + Prune et Roux\n| 9 | Corail | Prune et Pourpre + Prune et Roux\n### {c:blue|Volkornes}\n| Génération | Couleur | Croisement\n| 1 | Ébène, Indigo, Orchidée, Pourpre | Sauvages\n| 3 | Amande | Pourpre et Ébène + Orchidée et Ébène\n| 3 | Ivoire | Pourpre et Indigo + Indigo et Ébène\n| 3 | Roux | Pourpre et Orchidée + Pourpre et Indigo\n| 3 | Turquoise | Pourpre et Orchidée + Orchidée et Ébène\n| 5 | Émeraude | Ivoire et Orchidée + Ivoire et Turquoise\n| 5 | Prune | Amande et Pourpre + Amande et Roux\n| 7 | Doré | Prune et Pourpre + Émeraude et Roux\n| 9 | Améthyste | Prune et Émeraude + Doré et Ébène\n| 9 | Jade | Prune et Émeraude + Doré et Pourpre\n| 9 | Rubis | Prune et Émeraude + Doré et Orchidée\n| 9 | Saphir | Prune et Émeraude + Doré et Indigo"
     }
   },
   "intros": {

@@ -23,6 +23,7 @@ public static class Program
         try
         {
             if (o.Wiki) return new Sorts(o).ExecuterWiki();
+            if (o.Avis != null) return new Sorts(o).ExecuterAvis(o.Avis);
             int r = o.SeulementSorts ? 0 : new Synchro(o).Executer();
             if (r == 0 && !o.SansSorts) r = new Sorts(o).Executer();
             return r;
@@ -54,6 +55,9 @@ public sealed class Options
     /// <summary>--relecture &lt;folder&gt;: one review file per wiki page (old text, monsters, spells, behaviour trees).</summary>
     public string Relecture;
 
+    /// <summary>--avis &lt;folder&gt;: one review file per wanted notice (see Avis.cs).</summary>
+    public string Avis;
+
     public static Options Lire(string[] a)
     {
         var o = new Options();
@@ -76,6 +80,7 @@ public sealed class Options
                 case "--salles": o.Salles = Suivant(); break;
                 case "--essai": o.Essai = true; break;
                 case "--relecture": o.Relecture = Suivant(); break;
+                case "--avis": o.Avis = Suivant(); break;
                 case "-h": case "--help": case "/?": Aide(); Environment.Exit(0); break;
                 default: throw new ArgumentException("option inconnue : " + a[i]);
             }

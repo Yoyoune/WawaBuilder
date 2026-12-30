@@ -114,7 +114,17 @@ Textes : `data\wiki.json`, partie `pages` (`drop`, `familiers`, `montures`), éc
   `{echanges:montilier}` du texte les place (`wikiExchangeTable` dans `app.js`). Relancer `Generer-Drops-Builder.ps1` suffit.
 - Les taux, la prospection, les jauges et les chances de naissance sont écrits en clair dans les textes : à corriger quand changent
   `Nos ajouts\donnees\drops-regles.json` ou `elevage.json`.
-- Le système de niveau des familiers va être refondu : la partie « III. Niveau » de la page l'annonce, à compléter ce jour-là.
+- Niveau des familiers, montiliers et montures (refait en jeu le 2026-12-30) : la partie « III. Niveau » de la page Familiers vient de
+  `Nos ajouts\donnees\familiers.json` (paliers par avis de recherche vaincus) ; à recopier à la main si les paliers changent.
+
+## Page Avis de recherche (2026-12-30)
+
+Les 81 avis du jeu sont dans `data\wiki.json`, partie `avis` (`name`, `monsterId`, `text`), écrits à la main ; la synchro et `--wiki` ne les touchent
+pas. Icône : `icons\monsters\<monsterId>.png` (96 x 96). Pour les relire : `WawaSync.exe --avis <dossier>` (code : `outils\WawaSync\Avis.cs`)
+écrit une fiche par avis : texte actuel, zone, sorts, comportement, invocations, puis chaque sort en détail (cible, condition, relance).
+Lecture seule, 3 secondes, jamais pendant un `Installer.ps1`. Les 43 textes venus du 2.73 ont été comparés aux données de Dofus 3 ce jour-là.
+« perd de la Vitalité et de la Puissance pour chaque monstre qui l'accompagne » = le sort 3641 (4003 et 4004 pour Ambi Guman et Gadoo) ;
+Gein, Pantèroz et Mouchâme ne l'ont pas.
 
 ## Wiki des donjons
 
