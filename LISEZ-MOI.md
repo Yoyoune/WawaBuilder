@@ -268,7 +268,8 @@ ordre des niveaux. Affichage : `WIKI_DUNGEON_TRANCHES` dans `app.js`, `.wiki-dun
 1200 px, 2 sous 700 px).
 Menu au survol (2026-12-30) : « Donjon » du menu Wiki déroule Donjon 30 à Donjon 200 et « Tous les donjons ». `#wiki/donjon/30` = la page d'une
 seule tranche ; `#wiki/donjon` = les 8 colonnes. Sans souris, un premier appui déroule, un second ouvre la page de tous.
-Quand le jeu a le donjon, la tranche part du niveau du jeu, pas de celui de la page (Grozilla et Grasmera : 100 et 200 en jeu).
+Quand le jeu a le donjon, la tranche part du niveau du jeu, pas de celui de la page (Grozilla et Grasmera : 100 et 200 en jeu) ;
+leurs tranches 90 et 199 sont écrites dans `stasis.json` (demande du 2026-12-30).
 
 ## Page Stasis du wiki (depuis le 2026-12-15)
 
@@ -279,7 +280,7 @@ Stasis chez le gardien, 4 Stasis (PV et dommages des monstres, gains, gains en n
 reprise, niveau choisi, XP compensée, ensembles à niveau, tranches des donjons. Le tableau des tranches donne chaque
 page de donjon du wiki avec la tranche que le serveur lui donne (`Stasis.TrancheDe` : tableau de `stasis.json`, sinon
 `tranchesParBoss`, sinon la tranche juste au-dessus du niveau du donjon dans la table `Dungeons`), avec les noms des
-pages (5 fautes corrigées : Scarafeuilles, Gelaxième Dimension, Épreuve, Épave, Chalœil). Les 4 pages Grozilla et
-Grasmera et le Temple de Gargandyas n'y sont pas : aucun donjon de Jondo. **À refaire quand `stasis.json` change**
+pages (5 fautes corrigées : Scarafeuilles, Gelaxième Dimension, Épreuve, Épave, Chalœil). Le Temple de Gargandyas n'y est
+pas : aucun donjon de Jondo. **À refaire quand `stasis.json` change**
 (valeurs, tranches, niveaux). Les icônes `icons\ui\stasis-1.png` et `stasis-2.png` (Stasis 1 et 2 du 2.73) ont été
 retirées ; `icons\ui\stasis.png` ne sert plus (l'atelier lit `data\drops.json` depuis le 2026-12-30).
