@@ -253,6 +253,7 @@ public sealed partial class Sorts
             var classes = new List<ClasseSortie>();
             var icones = new SortedSet<int>();
             int nonSortis = 0;
+            var retires = SortsRetires();
             foreach (var (id, nom, race) in Classes)
             {
                 var classe = new ClasseSortie { Id = id, Name = nom };
@@ -261,6 +262,7 @@ public sealed partial class Sorts
                 foreach (var p in paires.Where(x => x.race == race))
                 {
                     ordre++;
+                    if (retires.Contains(p.baseId)) { Detail($"  paire {p.id} ({nom}) : retirée du jeu (sorts-communs.json), ignorée"); continue; }
                     if (NonSorti(p.baseId) || NonSorti(p.variante)) { nonSortis++; Detail($"  paire {p.id} ({nom}) : non sortie (\"[!]\"), ignorée"); continue; }
                     var sb = Sort(p.baseId);
                     if (sb == null) { Ligne($"  ATTENTION paire {p.id} ({nom}) : sort {p.baseId} sans grade, ignorée"); continue; }
@@ -678,6 +680,16 @@ public sealed partial class Sorts
             }
             catch (Exception ex) { Ligne($"  états illisibles dans {bundle} : {ex.Message}"); }
         }
+    }
+
+    /// <summary>Common spells taken out of the game (2026-12-30: Maîtrise des Invocations and its variant), "retires" of Nos ajouts\donnees\sorts-communs.json.</summary>
+    HashSet<int> SortsRetires()
+    {
+        string fiche = Path.Combine(o.NosAjouts, "donnees", "sorts-communs.json");
+        if (!File.Exists(fiche)) return [];
+        using var doc = JsonDocument.Parse(File.ReadAllText(fiche));
+        return doc.RootElement.GetProperty("retires").EnumerateArray()
+            .SelectMany(r => new[] { r.GetProperty("sort").GetInt32(), r.GetProperty("variante").GetInt32() }).ToHashSet();
     }
 
     void IconesSorts(SortedSet<int> voulues, string dossierAjouts, string bundle)

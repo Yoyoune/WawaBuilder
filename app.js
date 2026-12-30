@@ -1405,6 +1405,7 @@ const WIKI_PAGES = [
   { key: "anomalie-temporelle", label: "Anomalie Temporelle" },
   { key: "stasis", label: "Stasis" },
   { key: "songe", label: "Songe" },
+  { key: "sorts-communs", label: "Sorts communs" },
   { key: "forgemagie", label: "Forgemagie" },
   { key: "drop", label: "Drop" },
   { key: "familiers", label: "Familiers / Montiliers" },
