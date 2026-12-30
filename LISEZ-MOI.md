@@ -271,8 +271,8 @@ seule tranche ; `#wiki/donjon` = les 8 colonnes. Sans souris, un premier appui d
 Quand le jeu a le donjon, la tranche part du niveau du jeu, pas de celui de la page (Grozilla et Grasmera : 100 et 200 en jeu) ;
 leurs tranches 90 et 199 sont écrites dans `stasis.json` (demande du 2026-12-30).
 Super boss et titans (2026-12-30) : `WawaSync --wiki` écrit `special` (`super-boss` = famille « Gardiens solitaires », `titan` =
-pages au titre Titan), et `app.js` en fait une grosse carte : au milieu de la page d'une tranche (3e ligne de la grille), en fin de
-colonne dans « Tous les donjons ». Leurs grandes images : `icons\monsters\grand`. Une image à nous passe avant celle du jeu si elle
+pages au titre Titan), et `app.js` en fait une grosse carte : centrée sous tous les donjons classiques de la page d'une tranche (jamais
+au milieu de la liste), en fin de colonne dans « Tous les donjons ». Leurs grandes images : `icons\monsters\grand`. Une image à nous passe avant celle du jeu si elle
 est dans `outils\WawaSync\wiki\images-monstres` (+ `grand`) : Zuhul en corps entier, l'image du jeu ne montre que son masque.
 
 ## Page Stasis du wiki (depuis le 2026-12-15)

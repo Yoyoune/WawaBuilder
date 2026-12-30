@@ -1853,7 +1853,7 @@ async function renderWikiPage(key, slug) {
     const [classic, bosses] = wikiTrancheDungeons(data, tranche);
     for (const d of classic) grid.appendChild(wikiIconButton(d, key));
     root.appendChild(grid);
-    // super bosses and titans: centred in the middle of the list, on the grid's third row (styles.css)
+    // super bosses and titans: centred under all the classic dungeons, never in the middle of the list
     if (bosses.length) {
       const row = document.createElement("div");
       row.className = "wiki-boss-row";

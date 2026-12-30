@@ -359,8 +359,8 @@ body.wiki-mode .layout { display: none; }
 }
 
 /* Super bosses and titans: large card, gold (super boss) or red (titan), so that they are not taken for classic dungeons. */
-/* Placed on the third row of the bracket's grid: the classic dungeons flow around it, so it is seen without scrolling. */
-.wiki-boss-row { grid-column: 1 / -1; grid-row: 3; display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin: 14px 0; }
+/* Last row of the bracket's grid, under all the classic dungeons (user's rule: never cut the list). */
+.wiki-boss-row { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin: 14px 0; }
 .wiki-boss-card {
   --boss: #f2c14e;
   box-sizing: border-box;
