@@ -3,27 +3,27 @@
   "officiels": {
     "Clairière du Chêne Mou": {
       "bossEnPlus": [60121],
-      "generalites": "Second boss facultatif : dans la salle du boss, un clic sur la Stèle ajoute Aguabrial au groupe, un autre clic le retire. Il est de niveau 1, mais ses points de vie, ses caractéristiques et ses dégâts sont ceux d’un boss de ce donjon ; son grade suit le nombre de joueurs et la Stasis."
+      "generalites": "Second boss facultatif : dans la salle du boss, un clic sur la Stèle ajoute Aguabrial au groupe, un autre clic le retire. Il a le niveau du boss, qui ne compte pas dans le niveau du groupe pour l’expérience ; ses points de vie, ses caractéristiques et ses dégâts sont ceux d’un boss de ce donjon ; son grade suit le nombre de joueurs et la Stasis."
     },
     "Tertre du long sommeil": {
       "bossEnPlus": [60282],
-      "generalites": "Second boss facultatif : dans la salle du boss, un clic sur la Stèle ajoute Aerafal au groupe, un autre clic le retire. Il est de niveau 1, mais ses points de vie, ses caractéristiques et ses dégâts sont ceux d’un boss de ce donjon ; son grade suit le nombre de joueurs et la Stasis."
+      "generalites": "Second boss facultatif : dans la salle du boss, un clic sur la Stèle ajoute Aerafal au groupe, un autre clic le retire. Il a le niveau du boss, qui ne compte pas dans le niveau du groupe pour l’expérience ; ses points de vie, ses caractéristiques et ses dégâts sont ceux d’un boss de ce donjon ; son grade suit le nombre de joueurs et la Stasis."
     },
     "Antre du Korriandre": {
       "bossEnPlus": [60283],
-      "generalites": "Second boss facultatif : dans la salle du boss, un clic sur la Stèle ajoute Terrakourial au groupe, un autre clic le retire. Il est de niveau 1, mais ses points de vie, ses caractéristiques et ses dégâts sont ceux d’un boss de ce donjon ; son grade suit le nombre de joueurs et la Stasis."
+      "generalites": "Second boss facultatif : dans la salle du boss, un clic sur la Stèle ajoute Terrakourial au groupe, un autre clic le retire. Il a le niveau du boss, qui ne compte pas dans le niveau du groupe pour l’expérience ; ses points de vie, ses caractéristiques et ses dégâts sont ceux d’un boss de ce donjon ; son grade suit le nombre de joueurs et la Stasis."
     },
     "Pyramide d'Ombre": {
       "bossEnPlus": [60285],
-      "generalites": "Second boss facultatif : dans la salle du boss, un clic sur la Stèle ajoute Grougalorasalar au groupe, un autre clic le retire. Il est de niveau 1, mais ses points de vie, ses caractéristiques et ses dégâts sont ceux d’un boss de ce donjon ; son grade suit le nombre de joueurs et la Stasis."
+      "generalites": "Second boss facultatif : dans la salle du boss, un clic sur la Stèle ajoute Grougalorasalar au groupe, un autre clic le retire. Il a le niveau du boss, qui ne compte pas dans le niveau du groupe pour l’expérience ; ses points de vie, ses caractéristiques et ses dégâts sont ceux d’un boss de ce donjon ; son grade suit le nombre de joueurs et la Stasis."
     },
     "Belvédère d'Ilyzaelle": {
       "bossEnPlus": [60284],
-      "generalites": "Second boss facultatif : dans la salle du boss, un clic sur la Stèle ajoute Dardondakal au groupe, un autre clic le retire. Il est de niveau 1, mais ses points de vie, ses caractéristiques et ses dégâts sont ceux d’un boss de ce donjon ; son grade suit le nombre de joueurs et la Stasis."
+      "generalites": "Second boss facultatif : dans la salle du boss, un clic sur la Stèle ajoute Dardondakal au groupe, un autre clic le retire. Il a le niveau du boss, qui ne compte pas dans le niveau du groupe pour l’expérience ; ses points de vie, ses caractéristiques et ses dégâts sont ceux d’un boss de ce donjon ; son grade suit le nombre de joueurs et la Stasis."
     },
     "centre-du-labyrinthe-du-minotoror-160": {
       "bossEnPlus": [60089],
-      "generalites": "Second boss facultatif : dans la salle du boss, un clic sur la Stèle ajoute Ignemikhal au groupe, un autre clic le retire. Il est de niveau 1, mais ses points de vie, ses caractéristiques et ses dégâts sont ceux d’un boss de ce donjon ; son grade suit le nombre de joueurs et la Stasis."
+      "generalites": "Second boss facultatif : dans la salle du boss, un clic sur la Stèle ajoute Ignemikhal au groupe, un autre clic le retire. Il a le niveau du boss, qui ne compte pas dans le niveau du groupe pour l’expérience ; ses points de vie, ses caractéristiques et ses dégâts sont ceux d’un boss de ce donjon ; son grade suit le nombre de joueurs et la Stasis."
     },
     "Clos des Blops": {
       "jondo": [11, 9003, 9004, 9005, 9006],
