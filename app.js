@@ -33,8 +33,8 @@ const UI_SLOTS = [
 // Server-specific base-stat formulas (Game/Actors/Stats/StatsFields.cs:227-247).
 // Not vanilla Dofus values - this server is rebalanced.
 const PARCHOTAGE_STATS = ["Force", "Intelligence", "Chance", "Agilité", "Vitalité", "Sagesse"];
-// Jondo gives every character 100 scroll points in each of the 6 characteristics at creation (apart from the points spent,
-// see Jondo CharacterCreationHandler.ScrolledStat): always counted in the totals, shown as a fixed box before each input.
+// Permanent statistics of the server, in each of the 6 characteristics (apart from the points spent): 10 to 100 for the whole account,
+// by the level achievements (presentation page). The builder always counts the highest step, in a fixed box before each input.
 const SCROLLED_STAT = 100;
 
 // 2026-08-31: familiers/dragodindes have no crafting recipe (Recipes.d2o/`recipes` table) -
@@ -4752,7 +4752,7 @@ function renderCharacteristicPointsGrid() {
     const scrolled = document.createElement("span");
     scrolled.className = "parchotage-scrolled";
     scrolled.textContent = SCROLLED_STAT;
-    scrolled.title = `Parchemins : +${SCROLLED_STAT} ${stat}, déjà acquis par tous les personnages sur Jondo (compté dans les statistiques)`;
+    scrolled.title = `Statistiques permanentes : +${SCROLLED_STAT} ${stat}, palier Minime (un personnage du compte au niveau 100). Compté dans les statistiques.`;
     field.appendChild(span);
     field.appendChild(scrolled);
     field.appendChild(input);
@@ -5069,6 +5069,13 @@ function dropMonsterNames(ids) {
 /** How an item is obtained, one entry per source: { who, rate, details }. */
 function itemSources(item) {
   const sources = (DROPS.objets[item.id] || []).map(src => {
+    // A legendary artefact: one of the two boxes the Gobribe sells for dream fragments (Songes infinis).
+    if (src.s === "boite") {
+      return { who: `${src.b} : 1 chance sur ${src.t}`, rate: "", details: [
+        `Boîte vendue par ${src.p} dans le plan astral, ${src.n.toLocaleString("fr-FR")} bribes de rêve. Elle donne un Artéfact Légendaire ${src.g} au hasard parmi ${src.t}.`,
+        "Les bribes de rêve se gagnent en terminant un songe infini, au combat « Fin du rêve » (page Songe du Wiki).",
+      ] };
+    }
     if (src.s === "echange") {
       const details = [`${src.p}, ${src.l}`];
       for (const [id, name] of src.x) {
