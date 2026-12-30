@@ -249,6 +249,14 @@ malus ni deux exos du même type portés, orbe (retire les runes), potions d'él
 converties, aussi dans « Dégâts arme »). Tables `FM_*` d'`app.js` : les garder égales à `forgemagie.json`.
 La forgemagie enregistrée avant (effets 2.73, runes Stasis) reste listée pour être retirée, mais ne compte plus.
 
+## Page Donjon du wiki : une colonne par tranche Stasis (depuis le 2026-12-30)
+
+Demande du 2026-12-30 : 8 colonnes, 30, 60, 90, 120, 150, 180, 199 et 200, au lieu des 5 colonnes par niveau. `WawaSync --wiki`
+écrit le champ `tranche` de chaque donjon de `data\wiki.json` avec la règle du serveur (`Nos ajouts\donnees\stasis.json` : tranche du
+donjon, sinon celle de son boss, sinon celle juste au-dessus de son niveau) ; à relancer quand `stasis.json` change. Dans une colonne :
+ordre des niveaux. Affichage : `WIKI_DUNGEON_TRANCHES` dans `app.js`, `.wiki-dungeon-grid` dans `styles.css` (4 colonnes sous
+1200 px, 2 sous 700 px).
+
 ## Page Stasis du wiki (depuis le 2026-12-15)
 
 Demande du 2026-12-15 : réécrire la partie Stasis du wiki pour qu'elle corresponde au jeu. Le texte

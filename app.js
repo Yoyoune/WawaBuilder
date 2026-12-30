@@ -1694,13 +1694,12 @@ function wikiDungeonColumns(entry) {
   return cols;
 }
 
-// Dungeon columns by teleporter level: 1-50, 60-100, 110-150, 160-190, 200.
-function wikiDungeonColumn(level) {
-  if (level <= 50) return 0;
-  if (level <= 100) return 1;
-  if (level <= 150) return 2;
-  if (level <= 190) return 3;
-  return 4;
+// Dungeon columns: one per Stasis bracket of the game (2026-12-30). `tranche` is written by WawaSync --wiki with the
+// server's own rule; an entry without it takes the bracket just above its level, like the server does.
+const WIKI_DUNGEON_TRANCHES = [30, 60, 90, 120, 150, 180, 199, 200];
+function wikiDungeonTranche(entry) {
+  if (WIKI_DUNGEON_TRANCHES.includes(entry.tranche)) return entry.tranche;
+  return WIKI_DUNGEON_TRANCHES.find(t => entry.level <= t) || 200;
 }
 
 // Categories whose icons open the entry in a window over the icon page (like the item/set browsers)
@@ -1794,13 +1793,16 @@ async function renderWikiPage(key, slug) {
   if (key === "donjon") {
     const grid = document.createElement("div");
     grid.className = "wiki-dungeon-grid";
-    const cols = [0, 1, 2, 3, 4].map(() => {
-      const col = document.createElement("div");
+    for (const tranche of WIKI_DUNGEON_TRANCHES) {
+      const col = document.createElement("section");
       col.className = "wiki-dungeon-col";
+      const titre = document.createElement("h3");
+      titre.className = "wiki-dungeon-tranche";
+      titre.textContent = `Tranche ${tranche}`;
+      col.appendChild(titre);
+      for (const d of data.dungeons) if (wikiDungeonTranche(d) === tranche) col.appendChild(wikiIconButton(d, key));
       grid.appendChild(col);
-      return col;
-    });
-    for (const d of data.dungeons) cols[wikiDungeonColumn(d.level)].appendChild(wikiIconButton(d, key));
+    }
     root.appendChild(grid);
   } else {
     const grid = document.createElement("div");

@@ -258,15 +258,29 @@ body.wiki-mode .layout { display: none; }
 .wiki-icon-btn img { width: 40px; height: 40px; flex-shrink: 0; object-fit: contain; }
 .wiki-icon-btn span { min-width: 0; line-height: 1.2; overflow-wrap: anywhere; }
 
-/* Donjon page: 5 columns (levels 1-50 | 60-100 | 110-150 | 160-190 | 200), teleporter order inside each. */
+/* Donjon page: 8 columns, one per Stasis bracket (30 | 60 | 90 | 120 | 150 | 180 | 199 | 200), level order inside each.
+   Under 1200px: 4 columns on two rows; under 700px: 2 columns. */
 .wiki-dungeon-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(190px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 10px;
   align-items: start;
-  overflow-x: auto;
 }
-.wiki-dungeon-col { display: flex; flex-direction: column; gap: 8px; }
+.wiki-dungeon-col { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.wiki-dungeon-tranche {
+  margin: 0 0 2px;
+  padding: 8px 6px;
+  text-align: center;
+  font-size: 15px;
+  color: var(--accent);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.wiki-dungeon-col .wiki-icon-btn { gap: 8px; padding: 5px 7px; font-size: 12.5px; }
+.wiki-dungeon-col .wiki-icon-btn img { width: 34px; height: 34px; }
+@media (max-width: 1200px) { .wiki-dungeon-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 22px; } }
+@media (max-width: 700px) { .wiki-dungeon-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* Anomalie Temporelle / Avis de recherche pages: grid of icon buttons. */
 .wiki-icon-grid {

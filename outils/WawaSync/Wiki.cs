@@ -61,6 +61,7 @@ public sealed partial class Sorts
         public int Niveau;
         public int? Jondo;
         public List<int> JondoIds = new();
+        public int? Fiche;              // id of our dungeon sheet (« nosAjouts »), which is also its id in the game
         public List<int> Boss = new(), Monstres = new();
         public List<string> Familles;   // explicit family names (Wakfu dungeons); null = the monsters' races
     }
@@ -166,6 +167,17 @@ public sealed partial class Sorts
                 nouveaux++;
             }
 
+            // ---------- the Stasis bracket of each page (the 8 columns of the wiki's Donjon page) ----------
+            var tranches = LireTranches(Path.Combine(o.NosAjouts, "donnees", "stasis.json"));
+            foreach (var (e, p) in pages)
+            {
+                int t = tranches.De(p, (int)e["monsterId"], (int)e["level"]);
+                if (e["tranche"] is JsonNode v && v.GetValue<int>() == t) continue;
+                e.Remove("tranche");
+                e.Insert(e.IndexOf("level") + 1, "tranche", t);
+            }
+            Ligne("Tranches Stasis : " + string.Join(", ", pages.GroupBy(x => (int)x.entree["tranche"]).OrderBy(g => g.Key).Select(g => $"{g.Key} = {g.Count()}")));
+
             // ---------- texts ----------
             var cites = new SortedSet<int>();
             var anciens = new Dictionary<JsonObject, string>();
@@ -203,7 +215,7 @@ public sealed partial class Sorts
 
             if (!o.Essai)
             {
-                // the dungeons in level order (the wiki's 5 columns), the new ones after the old ones of the same level
+                // the dungeons in level order (inside the wiki's columns, one per Stasis bracket), the new ones after the old ones of the same level
                 var ordre = pages.Select((x, i) => (x.entree, i, niveau: (int)x.entree["level"])).OrderBy(x => x.niveau).ThenBy(x => x.i).Select(x => x.entree).ToList();
                 liste.Clear();
                 foreach (var e in ordre) { e.Parent?.AsArray().Remove(e); liste.Add(e); }
@@ -356,6 +368,35 @@ public sealed partial class Sorts
     static List<int> Entiers(JsonNode n) =>
         n is JsonArray a ? a.Where(x => x != null).Select(x => x.GetValue<int>()).ToList() : null;
 
+    // ---------- Stasis brackets ----------
+
+    /// <summary>The brackets of Nos ajouts\donnees\stasis.json, read with the server's rule (Stasis.cs, TrancheDe): the
+    /// bracket written for the dungeon, else the one of its boss (tranchesParBoss), else the one just above its level.</summary>
+    sealed class Tranches
+    {
+        public List<int> Niveaux = new();
+        public Dictionary<int, int> ParDonjon = new(), ParBoss = new();
+        public int De(Page p, int boss, int niveau)
+        {
+            var ids = new List<int>();
+            if (p?.Fiche is int f) ids.Add(f);
+            if (p != null) ids.AddRange(p.JondoIds);
+            foreach (var id in ids) if (ParDonjon.TryGetValue(id, out var t)) return t;
+            foreach (var b in new[] { boss }.Concat(p?.Boss ?? new())) if (ParBoss.TryGetValue(b, out var t)) return t;
+            return Niveaux.FirstOrDefault(n => niveau <= n, Niveaux[^1]);
+        }
+    }
+
+    static Tranches LireTranches(string chemin)
+    {
+        var j = JsonNode.Parse(File.ReadAllText(chemin))!.AsObject();
+        var t = new Tranches { Niveaux = Entiers(j["niveaux"]) };
+        foreach (var (niveau, donjons) in j["tranches"]!.AsObject())
+            foreach (var d in donjons!.AsArray()) t.ParDonjon.TryAdd(d!["id"]!.GetValue<int>(), int.Parse(niveau));
+        foreach (var (boss, niveau) in j["tranchesParBoss"] as JsonObject ?? new()) t.ParBoss[int.Parse(boss)] = niveau!.GetValue<int>();
+        return t;
+    }
+
     // ---------- pages ----------
 
     Page PageOfficielle(JsonObject e, Dictionary<int, DonjonJondo> jondo, JsonObject cfg)
@@ -429,6 +470,7 @@ public sealed partial class Sorts
         }
         var p = new Page
         {
+            Fiche = c["nosAjouts"]?.GetValue<int>(),
             Nom = c["name"]?.GetValue<string>() ?? (string)fiche?["nom"],
             Niveau = c["level"]?.GetValue<int>() ?? (int?)fiche?["niveau"] ?? 0,
             Groupe = c["groupe"]?.GetValue<string>(),
