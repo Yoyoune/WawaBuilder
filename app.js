@@ -644,10 +644,6 @@ async function main() {
     document.getElementById("ladderTabXp").classList.remove("active");
     renderLadderList();
   });
-  document.getElementById("recipeModalClose").addEventListener("click", closeRecipeModal);
-  document.getElementById("recipeModalOverlay").addEventListener("click", (ev) => {
-    if (ev.target.id === "recipeModalOverlay") closeRecipeModal();
-  });
   document.getElementById("atelierBtn").addEventListener("click", openAtelierModal);
   document.getElementById("atelierClearBtn").addEventListener("click", clearAtelier);
   document.getElementById("atelierModalClose").addEventListener("click", closeAtelierModal);
@@ -721,7 +717,7 @@ async function main() {
     renderAllEquipList();
   });
   document.addEventListener("keydown", (ev) => {
-    if (ev.key === "Escape") { closeSetPreview(); closeCompareModal(); closeCategoryPicker(); closeCompatibleSetsModal(); closeRecipeModal(); closeAtelierModal(); closeHiddenModal(); closeWeaponDamageModal(); closeClassPicker(); closeClassSpells(); closePaPmPicker(); closePaPmList(); closeAllEquipList(); }
+    if (ev.key === "Escape") { closeSetPreview(); closeCompareModal(); closeCategoryPicker(); closeCompatibleSetsModal(); closeAtelierModal(); closeHiddenModal(); closeWeaponDamageModal(); closeClassPicker(); closeClassSpells(); closePaPmPicker(); closePaPmList(); closeAllEquipList(); }
   });
   const doSaveBuild = () => {
     const input = document.getElementById("buildNameInput");
@@ -1410,6 +1406,9 @@ const WIKI_PAGES = [
   { key: "stasis", label: "Stasis" },
   { key: "songe", label: "Songe" },
   { key: "forgemagie", label: "Forgemagie" },
+  { key: "drop", label: "Drop" },
+  { key: "familiers", label: "Familiers / Montiliers" },
+  { key: "montures", label: "Montures" },
 ];
 
 // Data of the icon-button pages (data/wiki.json): dungeons (teleporter order, with level + boss monster id),
@@ -1466,6 +1465,9 @@ function wikiFillText(el, text) {
   for (const raw of String(text).split(/\n+/)) {
     const line = raw.trim();
     if (!line) continue;
+    // "{echanges:familier}" / "{echanges:montilier}" = table of the pets of data/drops.json with their exchange NPC.
+    const ech = /^\{echanges:(familier|montilier)\}$/.exec(line);
+    if (ech) { list = null; table = null; el.appendChild(wikiExchangeTable(ech[1])); continue; }
     // "{table:left}" right before a table = left-aligned, wrapping cells (long multi-line texts).
     if (line === "{table:left}") { tableClass = " wiki-table-left"; continue; }
     // "| a | b" lines form a table (first row = header, bold blue).
@@ -1571,6 +1573,44 @@ function wikiFillText(el, text) {
     }
     wikiAppendInline(target, content);
   }
+}
+
+/** Table of every familier (or montilier): its cost, the monsters that drop the resource, where its exchange NPC stands.
+ *  Read from data/drops.json, so it follows the game without rewriting the page. */
+function wikiExchangeTable(kind) {
+  const wrap = document.createElement("div");
+  wrap.className = "wiki-table-wrap";
+  const table = document.createElement("table");
+  table.className = "wiki-table wiki-exchange-table";
+  const addRow = (parent, tag, cells) => {
+    const tr = document.createElement("tr");
+    for (const content of cells) {
+      const cell = document.createElement(tag);
+      cell.append(content);
+      tr.appendChild(cell);
+    }
+    parent.appendChild(tr);
+  };
+  const thead = document.createElement("thead");
+  addRow(thead, "th", [kind === "montilier" ? "Montilier" : "Familier", "Coût", "PNJ d'échange", "Ressource obtenue sur (100 %)"]);
+  const tbody = document.createElement("tbody");
+  const items = (ITEMS_BY_SLOT.get("familier") || [])
+    .filter(i => !isMonture(i) && isMontilier(i) === (kind === "montilier"))
+    .sort((a, b) => a.name.localeCompare(b.name, "fr"));
+  for (const item of items) {
+    const src = (DROPS.objets[item.id] || []).find(s => s.s === "echange");
+    if (!src) continue;
+    const name = document.createElement("div");
+    name.className = "wiki-exchange-name";
+    const label = document.createElement("span");
+    label.textContent = item.name;
+    name.append(itemIconEl(item, "🐾", "item-icon"), label);
+    const monsters = src.x.map(([id]) => dropMonsterNames(DROPS.ressources[id] || []).join(", ")).filter(Boolean).join(" ; ");
+    addRow(tbody, "td", [name, src.x.map(([, res, n]) => `${n} × ${res}`).join(" + "), src.l, monsters]);
+  }
+  table.append(thead, tbody);
+  wrap.appendChild(table);
+  return wrap;
 }
 
 /** Appends `content` to `target`, turning inline markers into elements:
@@ -2219,18 +2259,6 @@ function renderCurrentlyEquipped() {
   name.textContent = `${item.name} (Nv. ${item.level})`;
   head.appendChild(name);
 
-  if (item.recipe && item.recipe.length > 0) {
-    const recipeBtn = document.createElement("button");
-    recipeBtn.type = "button";
-    recipeBtn.className = "set-card-compat-btn";
-    recipeBtn.textContent = "Recette";
-    recipeBtn.addEventListener("click", (ev) => {
-      ev.stopPropagation();
-      openRecipeModal(item.id);
-    });
-    head.appendChild(recipeBtn);
-  }
-
   body.appendChild(head);
   if (item.effects && item.effects.length) {
     const eff = document.createElement("div");
@@ -2379,77 +2407,57 @@ function renderItemCard(item, isEquipped, charLevel) {
   card.appendChild(row);
 
   const set = item.itemSetId && item.itemSetId > 0 ? SETS_BY_ID.get(item.itemSetId) : null;
-  const hasRecipe = item.recipe && item.recipe.length > 0;
-  // Familiers/dragodindes never have item.recipe but still need the atelier hammer icon.
-  const isFamiliar = isFamiliarItem(item);
 
-  if (set || hasRecipe || isFamiliar) {
-    const setRow = document.createElement("div");
-    setRow.className = "set-badge";
+  // Every item can be sent to the atelier: it shows where the item is obtained.
+  const setRow = document.createElement("div");
+  setRow.className = "set-badge";
 
-    if (set) {
-      const setLabel = document.createElement("span");
-      setLabel.textContent = `📦 ${set.name} (${set.itemIds.length} pièces)`;
-      setRow.appendChild(setLabel);
-    }
-
-    const actions = document.createElement("div");
-    actions.className = "set-badge-actions";
-
-    if (hasRecipe || isFamiliar) {
-      const atelierBtn = document.createElement("button");
-      atelierBtn.type = "button";
-      atelierBtn.className = "secondary atelier-send-btn";
-      atelierBtn.title = "Envoyer en atelier";
-      const atelierImg = document.createElement("img");
-      atelierImg.src = "icons/ui/atelier.png";
-      atelierImg.alt = "";
-      atelierBtn.appendChild(atelierImg);
-      atelierBtn.addEventListener("click", (ev) => {
-        ev.stopPropagation();
-        addItemToAtelier(item.id);
-      });
-      actions.appendChild(atelierBtn);
-
-      // "Recette" opens a modal keyed on item.recipe - familiers don't have one, so only
-      // offer it for real crafting recipes.
-      if (hasRecipe) {
-        const recipeBtn = document.createElement("button");
-        recipeBtn.type = "button";
-        recipeBtn.className = "secondary";
-        recipeBtn.textContent = "Recette";
-        recipeBtn.addEventListener("click", (ev) => {
-          ev.stopPropagation();
-          openRecipeModal(item.id);
-        });
-        actions.appendChild(recipeBtn);
-      }
-    }
-
-    if (set) {
-      const previewBtn = document.createElement("button");
-      previewBtn.type = "button";
-      previewBtn.className = "secondary";
-      previewBtn.textContent = "Panoplie";
-      previewBtn.addEventListener("click", (ev) => {
-        ev.stopPropagation();
-        openSetPreview(item.itemSetId);
-      });
-      actions.appendChild(previewBtn);
-
-      const setBtn = document.createElement("button");
-      setBtn.type = "button";
-      setBtn.textContent = "Équiper la panoplie";
-      setBtn.addEventListener("click", (ev) => {
-        ev.stopPropagation();
-        equipEntireSet(item.itemSetId);
-      });
-      actions.appendChild(setBtn);
-    }
-
-    setRow.appendChild(actions);
-    card.appendChild(setRow);
+  if (set) {
+    const setLabel = document.createElement("span");
+    setLabel.textContent = `📦 ${set.name} (${set.itemIds.length} pièces)`;
+    setRow.appendChild(setLabel);
   }
+
+  const actions = document.createElement("div");
+  actions.className = "set-badge-actions";
+
+  const atelierBtn = document.createElement("button");
+  atelierBtn.type = "button";
+  atelierBtn.className = "secondary atelier-send-btn";
+  atelierBtn.title = "Envoyer en atelier";
+  const atelierImg = document.createElement("img");
+  atelierImg.src = "icons/ui/atelier.png";
+  atelierImg.alt = "";
+  atelierBtn.appendChild(atelierImg);
+  atelierBtn.addEventListener("click", (ev) => {
+    ev.stopPropagation();
+    addItemToAtelier(item.id);
+  });
+  actions.appendChild(atelierBtn);
+
+  if (set) {
+    const previewBtn = document.createElement("button");
+    previewBtn.type = "button";
+    previewBtn.className = "secondary";
+    previewBtn.textContent = "Panoplie";
+    previewBtn.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      openSetPreview(item.itemSetId);
+    });
+    actions.appendChild(previewBtn);
+
+    const setBtn = document.createElement("button");
+    setBtn.type = "button";
+    setBtn.textContent = "Équiper la panoplie";
+    setBtn.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      equipEntireSet(item.itemSetId);
+    });
+    actions.appendChild(setBtn);
+  }
+
+  setRow.appendChild(actions);
+  card.appendChild(setRow);
 
   card.addEventListener("click", () => {
     const activeSlot = UI_SLOTS.find(s => s.id === activeUiSlot);
@@ -3744,14 +3752,6 @@ function openSetPreview(setId) {
     level.className = "set-item-level";
     level.textContent = `Nv. ${item.level}`;
     row.appendChild(level);
-    if (item.recipe && item.recipe.length) {
-      const recipeBtn = document.createElement("button");
-      recipeBtn.type = "button";
-      recipeBtn.className = "equip-item-btn";
-      recipeBtn.textContent = "Recette";
-      recipeBtn.addEventListener("click", () => openRecipeModal(item.id));
-      row.appendChild(recipeBtn);
-    }
     const equipBtn = document.createElement("button");
     equipBtn.type = "button";
     equipBtn.className = "equip-item-btn";
@@ -4442,14 +4442,6 @@ function renderSetCard(set) {
     level.textContent = `Nv. ${item.level}`;
     row.appendChild(level);
 
-    if (item.recipe && item.recipe.length) {
-      const recipeBtn = document.createElement("button");
-      recipeBtn.type = "button";
-      recipeBtn.className = "equip-item-btn";
-      recipeBtn.textContent = "Recette";
-      recipeBtn.addEventListener("click", () => openRecipeModal(item.id));
-      row.appendChild(recipeBtn);
-    }
     const equipBtn = document.createElement("button");
     equipBtn.type = "button";
     equipBtn.className = "equip-item-btn";
@@ -4886,40 +4878,6 @@ function renderStats() {
   }
 }
 
-function openRecipeModal(itemId) {
-  const item = ITEMS_BY_ID.get(itemId);
-  if (!item) return;
-
-  document.getElementById("recipeModalTitle").textContent = `Recette : ${item.name}`;
-  const body = document.getElementById("recipeModalBody");
-  body.innerHTML = "";
-
-  if (!item.recipe || item.recipe.length === 0) {
-    body.innerHTML = '<div class="stat-empty">Recette inconnue pour cet objet.</div>';
-  } else {
-    for (const ing of item.recipe) {
-      const row = document.createElement("div");
-      row.className = "resource-row";
-      row.appendChild(itemIconEl({ iconId: ing.iconId }, "🧱", "item-icon"));
-      const name = document.createElement("span");
-      name.className = "resource-name";
-      name.textContent = ing.name;
-      row.appendChild(name);
-      const qty = document.createElement("span");
-      qty.className = "resource-qty";
-      qty.textContent = `× ${ing.quantity}`;
-      row.appendChild(qty);
-      body.appendChild(row);
-    }
-  }
-
-  document.getElementById("recipeModalOverlay").classList.remove("hidden");
-}
-
-function closeRecipeModal() {
-  document.getElementById("recipeModalOverlay").classList.add("hidden");
-}
-
 // ---------- Atelier ----------
 
 function openAtelierModal() {
@@ -4929,12 +4887,6 @@ function openAtelierModal() {
 
 function closeAtelierModal() {
   document.getElementById("atelierModalOverlay").classList.add("hidden");
-}
-
-/** Familiers/dragodindes have no crafting recipe or monster drop - kept for the set-badge
- * "Envoyer en atelier" hammer icon elsewhere, which also applies to them. */
-function isFamiliarItem(item) {
-  return !!item && dataSlotForItem(item) === "familier";
 }
 
 /** Single checklist: icon, name, drop monster, drop rate (+ Stasis badge when applicable),
@@ -5023,7 +4975,8 @@ function itemSources(item) {
     return { who, rate: dropRateText(src.r), details };
   });
   if (sources.length > 0) return sources;
-  if (["Dragodinde", "Muldo", "Volkorne"].includes(item.typeName)) return [{ who: "Élevage", rate: "", details: ["Battre une monture sauvage la donne ; les autres naissent dans les enclos."] }];
+  // Generation 0 (Dragodinde à Plumes, Dragodinde en armure): neither wild nor born in a paddock.
+  if (["Dragodinde", "Muldo", "Volkorne"].includes(item.typeName) && ![33000, 33035].includes(item.id)) return [{ who: "Élevage", rate: "", details: ["Battre une monture sauvage la donne ; les autres naissent dans les enclos."] }];
   return [{ who: "Obtention à venir", rate: "", details: [] }];
 }
 

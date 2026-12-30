@@ -526,20 +526,6 @@ body.wiki-mode .layout { display: none; }
 .build-row button.load-btn, .build-row button.share-btn, .build-row button.category-btn { padding: 4px 6px; font-size: 13px; line-height: 1; }
 .build-row-icon { width: 13px; height: 13px; object-fit: contain; vertical-align: -1px; }
 
-/* ---- Recette (modal) ---- */
-.resource-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 5px 0;
-  border-bottom: 1px solid var(--border);
-  font-size: 13px;
-}
-.resource-row:last-child { border-bottom: none; }
-.resource-row .item-icon { width: 28px; height: 28px; flex-shrink: 0; }
-.resource-row .resource-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.resource-row .resource-qty { color: var(--accent); font-weight: 600; white-space: nowrap; }
-
 /* ---- Atelier ---- */
 #atelierModalBody { display: block; }
 
@@ -1857,7 +1843,6 @@ body.mobile-mode #setsBrowserClose,
 body.mobile-mode #setModalClose,
 body.mobile-mode #categoryPickerClose,
 body.mobile-mode #compareModalClose,
-body.mobile-mode #recipeModalClose,
 body.mobile-mode #classPickerModalClose,
 body.mobile-mode #classSpellsModalClose,
 body.mobile-mode #weaponDamageModalClose,
@@ -1956,6 +1941,14 @@ body.mobile-mode .equipped-tooltip { max-width: 90vw; }
 .wiki-table.wiki-table-left td:first-child { font-weight: 700; white-space: nowrap; }
 .wiki-table.wiki-table-left tbody tr:nth-child(even) td { background: rgba(255, 255, 255, 0.035); }
 .wiki-cell-line + .wiki-cell-line { margin-top: 2px; }
+/* Table of the pets and their exchange NPC ({echanges:familier}): icon + name, cost, monsters, place. */
+.wiki-exchange-table { width: 100%; min-width: 640px; max-width: none; }
+.wiki-exchange-table th { font-size: 15px; }
+.wiki-exchange-table td { font-size: 14px; padding: 5px 10px; }
+.wiki-exchange-table td:last-child { white-space: normal; }
+.wiki-exchange-table tbody tr:nth-child(even) td { background: rgba(255, 255, 255, 0.035); }
+.wiki-exchange-name { display: flex; align-items: center; gap: 8px; font-weight: 700; text-align: left; }
+.wiki-exchange-name .item-icon { flex: 0 0 34px; width: 34px; height: 34px; }
 
 /* Bullet under a sub-line (">> - text"): indented further, smaller font, dot in the margin. */
 .wiki-text-body p.wiki-sub-bullet { position: relative; padding-left: 64px; font-size: 13px; margin-top: -4px; margin-bottom: 4px; }

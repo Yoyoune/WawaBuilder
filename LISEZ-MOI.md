@@ -58,7 +58,7 @@ Pour voir sans rien écrire : `outils\ListesExcel\bin\ListesExcel.exe --rouges "
 | Source | Utilisé pour |
 |---|---|
 | `JondoEmu-main\bases\world.db` : `ItemTemplates`, `ItemEffects`, `Effects` | objets, niveaux, icônes, effets, conditions, stats d'armes |
-| `world.db` : `RecipeIngredients` | recettes (bouton « Recette ») |
+| `world.db` : `RecipeIngredients` | recettes (gardées dans `items.json`, plus affichées depuis le 2026-12-30 : les recettes n'existent plus en jeu) |
 | `Nos ajouts\donnees\drops.json` et `echanges.json`, par `Nos ajouts\outils\Generer-Drops-Builder.ps1` (à relancer à part, pas par la synchro) | `data\drops.json` : monstres, taux et succès requis, ou échange (Atelier) |
 | `world.db` : `SpellTemplates` | texte des effets spéciaux (Dofus, objets à sort) |
 | `JondoEmu-main\datos\item_sets.json` | panoplies : pièces et bonus (ce que Jondo applique) |
@@ -105,6 +105,16 @@ Pour voir sans rien écrire : `outils\ListesExcel\bin\ListesExcel.exe --rouges "
   dans le serveur (Shinra : Izanagi, Banshô Ten'in, Shinra Tensei) n'ont que leur description. Depuis le
   2026-12-09, Kawarimi affiche en plus l'état qu'il pose (« État Kawarimi (1 tour) ») : l'esquive à 30 % est
   dans le serveur, sa description la dit.
+
+## Pages Drop, Familiers / Montiliers et Montures (2026-12-30)
+
+Textes : `data\wiki.json`, partie `pages` (`drop`, `familiers`, `montures`), écrits à la main ; la synchro et `--wiki` ne les touchent pas.
+
+- Les tableaux des familiers et des montiliers se remplissent tout seuls depuis `data\drops.json` : la ligne `{echanges:familier}` ou
+  `{echanges:montilier}` du texte les place (`wikiExchangeTable` dans `app.js`). Relancer `Generer-Drops-Builder.ps1` suffit.
+- Les taux, la prospection, les jauges et les chances de naissance sont écrits en clair dans les textes : à corriger quand changent
+  `Nos ajouts\donnees\drops-regles.json` ou `elevage.json`.
+- Le système de niveau des familiers va être refondu : la partie « III. Niveau » de la page l'annonce, à compléter ce jour-là.
 
 ## Wiki des donjons
 
