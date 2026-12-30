@@ -37,11 +37,8 @@ public sealed class Synchro
         public long NameId, DescriptionId;
         public string Criteres;
         public List<long> Rids = new();
-        public List<int> DropMonsters = new();
         public int? ApCost, MinRange, Range, CritProb, CritBonus, MaxCast;
     }
-
-    sealed record Drop(int MonsterId, double Taux);
 
     Textes textes;
     Dictionary<int, Effet> effets;
@@ -75,8 +72,6 @@ public sealed class Synchro
         var effetsObjets = new Dictionary<long, EffetObjet>();
         var objets = new Dictionary<int, Objet>();
         var recettes = new Dictionary<int, List<(int ing, int qte)>>();
-        var nomsMonstres = new Dictionary<int, long>();
-        var drops = new Dictionary<int, List<Drop>>();
         var sorts = new Dictionary<int, (long nameId, long descId)>();
         using (var cx = new SqliteConnection(cs))
         {
@@ -101,18 +96,11 @@ public sealed class Synchro
                 if (!recettes.TryGetValue(res, out var l)) recettes[res] = l = new();
                 l.Add((r.GetInt32(1), r.GetInt32(2)));
             });
-            Requete(cx, "SELECT Id, NameId FROM Monsters", r => nomsMonstres[r.GetInt32(0)] = r.IsDBNull(1) ? 0 : r.GetInt64(1));
-            Requete(cx, "SELECT Id, NameId, Data FROM MonsterTemplates", r =>
-            {
-                int mid = r.GetInt32(0);
-                if (!r.IsDBNull(1)) nomsMonstres[mid] = r.GetInt64(1);
-                if (!r.IsDBNull(2)) LireDrops(mid, r.GetString(2), drops);
-            });
             if (TableExiste(cx, "SpellTemplates"))
                 Requete(cx, "SELECT Id, json_extract(Data,'$.nameId'), json_extract(Data,'$.descriptionId') FROM SpellTemplates", r =>
                     sorts[r.GetInt32(0)] = (r.IsDBNull(1) ? 0 : r.GetInt64(1), r.IsDBNull(2) ? 0 : r.GetInt64(2)));
         }
-        Ligne($"Jondo : {objets.Count} objets, {effetsObjets.Count} effets d'objets, {effets.Count} effets, {recettes.Count} recettes, {nomsMonstres.Count} monstres, {traductions.Count} textes");
+        Ligne($"Jondo : {objets.Count} objets, {effetsObjets.Count} effets d'objets, {effets.Count} effets, {recettes.Count} recettes, {traductions.Count} textes");
 
         textes = new Textes(frBin, Path.Combine(o.Ajouts ?? "", "textes_fr.json"), traductions);
         Ligne($"Textes : {textes.NbClient} textes français du client, {textes.NbAjouts} textes de nos ajouts");
@@ -201,7 +189,7 @@ public sealed class Synchro
                     objets.TryGetValue(ing, out var io);
                     item.Recipe.Add(new IngredientSortie { ItemId = ing, Name = io != null ? textes.Get(io.NameId) ?? $"Objet #{ing}" : $"Objet #{ing}", IconId = io?.IconId ?? 0, Quantity = qte });
                 }
-            item.Drop = MeilleurDrop(ob, drops, nomsMonstres);
+            // where an item drops is no longer read here (2026-12-30): data/drops.json, written by Nos ajouts\outils\Generer-Drops-Builder.ps1
             sortie.Add(item);
         }
 
@@ -287,7 +275,7 @@ public sealed class Synchro
         Ligne($"Équipements exportés : {sortie.Count}");
         foreach (var g in sortie.GroupBy(x => x.Slot).OrderBy(g => g.Key)) Ligne($"  {g.Key,-10} {g.Count(),5}");
         Ligne($"  dont nos ajouts (id >= {PremierIdAjouts}) : {sortie.Count(x => x.Id >= PremierIdAjouts)}, dont {sortie.Count(x => x.Id >= PremierIdAjouts && x.Effects.Count == 0 && x.SpecialSpellDescription == null)} encore sans effet");
-        Ligne($"  avec recette : {sortie.Count(x => x.Recipe.Count > 0)}, avec drop : {sortie.Count(x => x.Drop != null)}, avec effet spécial (sort) : {sortie.Count(x => x.SpecialSpellDescription != null)}");
+        Ligne($"  avec recette : {sortie.Count(x => x.Recipe.Count > 0)}, avec effet spécial (sort) : {sortie.Count(x => x.SpecialSpellDescription != null)}");
         Ligne($"Objets retirés : {exclus.Count}");
         foreach (var g in exclus.GroupBy(x => x.raison.StartsWith("panoplie retirée") ? "pièce d'une panoplie retirée"
                                             : x.raison.StartsWith(ExclusionDemandee) ? ExclusionDemandee : x.raison).OrderByDescending(g => g.Count()))
@@ -522,40 +510,11 @@ public sealed class Synchro
         if (Tableau(d, "possibleEffects") is JsonElement pe)
             foreach (var e in pe.EnumerateArray())
                 if (e.TryGetProperty("rid", out var rid) && rid.TryGetInt64(out var r)) ob.Rids.Add(r);
-        if (Tableau(d, "dropMonsterIds") is JsonElement dm)
-            foreach (var m in dm.EnumerateArray()) if (m.TryGetInt32(out var mi)) ob.DropMonsters.Add(mi);
         if (d.TryGetProperty("apCost", out _))
         {
             ob.ApCost = IntJ(d, "apCost"); ob.MinRange = IntJ(d, "minRange"); ob.Range = IntJ(d, "range");
             ob.CritProb = IntJ(d, "criticalHitProbability"); ob.CritBonus = IntJ(d, "criticalHitBonus"); ob.MaxCast = IntJ(d, "maxCastPerTurn");
         }
-    }
-
-    static void LireDrops(int monsterId, string data, Dictionary<int, List<Drop>> drops)
-    {
-        if (data.IndexOf("\"drops\"", StringComparison.Ordinal) < 0) return;
-        using var doc = JsonDocument.Parse(data);
-        if (Tableau(doc.RootElement, "drops") is not JsonElement arr) return;
-        foreach (var d in arr.EnumerateArray())
-        {
-            int? obj = IntJ(d, "objectId");
-            if (obj == null) continue;
-            // rows copied with a template (our monsters 60001+ are clones of 406) keep the template's monsterId: skip them
-            int? proprio = IntJ(d, "monsterId");
-            if (proprio != null && proprio != monsterId) continue;
-            double taux = d.TryGetProperty("percentDropForGrade1", out var p) && p.TryGetDouble(out var pd) ? pd : 0;
-            if (!drops.TryGetValue(obj.Value, out var l)) drops[obj.Value] = l = new();
-            l.Add(new Drop(monsterId, taux));
-        }
-    }
-
-    DropSortie MeilleurDrop(Objet ob, Dictionary<int, List<Drop>> drops, Dictionary<int, long> nomsMonstres)
-    {
-        if (!drops.TryGetValue(ob.Id, out var l) || l.Count == 0) return null;
-        // the item's own dropMonsterIds first (what the encyclopedia shows), then the best rate
-        var choix = l.OrderByDescending(d => ob.DropMonsters.Contains(d.MonsterId)).ThenByDescending(d => d.Taux).ThenBy(d => d.MonsterId).First();
-        string nom = nomsMonstres.TryGetValue(choix.MonsterId, out var nid) ? textes.Get(nid) : null;
-        return new DropSortie { MonsterId = choix.MonsterId, MonsterName = nom ?? $"Monstre #{choix.MonsterId}", Rate = Math.Round(choix.Taux, 3), Stasis = false };
     }
 
     // ---------- helpers ----------

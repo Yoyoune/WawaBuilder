@@ -476,6 +476,8 @@ let characteristicPoints = {};
 let savedBuilds = [];
 /** ordered list of item ids sent to the atelier */
 let atelierOrder = [];
+/** data/drops.json: where each item is obtained in game (Nos ajouts\outils\Generer-Drops-Builder.ps1) */
+let DROPS = { objets: {}, monstres: {}, conditions: [], ressources: {} };
 /** itemId -> true once the user has clicked the validate checkmark for it */
 let atelierDone = {};
 /** name of the build last loaded/saved, so "Enregistrer" updates it without re-prompting */
@@ -502,12 +504,15 @@ let BREEDS = [];
 async function main() {
   // items/sets are rewritten by every Jondo sync (Synchroniser-Jondo.cmd): "no-cache" makes the browser
   // revalidate them (cheap 304 when unchanged) instead of showing a stale copy for up to 10 min after a publish.
-  const [items, sets, breeds] = await Promise.all([
+  const [items, sets, breeds, drops] = await Promise.all([
     fetch("data/items.json", { cache: "no-cache" }).then(r => r.json()),
     fetch("data/sets.json", { cache: "no-cache" }).then(r => r.json()),
     fetch("data/spells.json", { cache: "no-cache" }).then(r => r.json()),
+    // where each item is obtained (Atelier); the rest of the builder works without it
+    fetch("data/drops.json", { cache: "no-cache" }).then(r => r.json()).catch(() => null),
   ]);
   BREEDS = breeds;
+  if (drops) DROPS = drops;
 
   ITEMS = items;
   const labelSet = new Set();
@@ -4983,8 +4988,43 @@ function renderAtelierModal() {
   colLeftEmpty.classList.toggle("hidden", colLeftList.children.length > 0);
   colRightEmpty.classList.toggle("hidden", colRightList.children.length > 0);
 
+  const note = document.createElement("div");
+  note.className = "atelier-drop-note";
+  note.textContent = "Taux de base par monstre battu, avant la prospection, les challenges et la Stasis. Un succès requis compte pour tout le compte.";
+  body.appendChild(note);
+
   wrap.append(colLeft, colRight);
   body.appendChild(wrap);
+}
+
+const dropRateText = rate => `${String(rate).replace(".", ",")} %`;
+
+/** Names of monsters, once each (several game monsters can share a name). */
+function dropMonsterNames(ids) {
+  return [...new Set(ids.map(id => DROPS.monstres[id] || `Monstre ${id}`))];
+}
+
+/** How an item is obtained, one entry per source: { who, rate, details }. */
+function itemSources(item) {
+  const sources = (DROPS.objets[item.id] || []).map(src => {
+    if (src.s === "echange") {
+      const details = [`${src.p}, ${src.l}`];
+      for (const [id, name] of src.x) {
+        const from = DROPS.ressources[id];
+        if (from) details.push(`${name} : 100 % sur ${dropMonsterNames(from).join(", ")}`);
+      }
+      return { who: `Échange : ${src.x.map(([, name, n]) => `${n} × ${name}`).join(" + ")}`, rate: "", details };
+    }
+    const names = dropMonsterNames(src.m);
+    const details = [];
+    if (names.length > 2) details.push(`Monstres : ${names.join(", ")}`);
+    if (DROPS.conditions[src.c]) details.push(DROPS.conditions[src.c]);
+    const who = names.length > 2 ? `${names.slice(0, 2).join(", ")} et ${names.length - 2} autre${names.length > 3 ? "s" : ""}` : names.join(", ");
+    return { who, rate: dropRateText(src.r), details };
+  });
+  if (sources.length > 0) return sources;
+  if (["Dragodinde", "Muldo", "Volkorne"].includes(item.typeName)) return [{ who: "Élevage", rate: "", details: ["Battre une monture sauvage la donne ; les autres naissent dans les enclos."] }];
+  return [{ who: "Obtention à venir", rate: "", details: [] }];
 }
 
 function renderAtelierDropRow(item, done) {
@@ -5001,29 +5041,34 @@ function renderAtelierDropRow(item, done) {
 
   row.appendChild(itemIconEl(item, "🔨", "item-icon"));
 
-  const name = document.createElement("span");
+  const info = document.createElement("div");
+  info.className = "atelier-drop-info";
+  const name = document.createElement("div");
   name.className = "atelier-drop-name";
   name.textContent = item.name;
-  row.appendChild(name);
-
-  const monster = document.createElement("span");
-  monster.className = "atelier-drop-monster";
-  monster.textContent = item.drop ? item.drop.monsterName : "Source inconnue";
-  row.appendChild(monster);
-
-  const rate = document.createElement("span");
-  rate.className = "atelier-drop-rate";
-  rate.textContent = item.drop ? `${item.drop.rate}%` : "—";
-  row.appendChild(rate);
-
-  if (item.drop && item.drop.stasis) {
-    const stasisImg = document.createElement("img");
-    stasisImg.className = "atelier-drop-stasis-icon";
-    stasisImg.src = "icons/ui/stasis.png";
-    stasisImg.alt = "Stasis";
-    stasisImg.title = "Drop sous condition Stasis";
-    row.appendChild(stasisImg);
+  info.appendChild(name);
+  for (const source of itemSources(item)) {
+    const line = document.createElement("div");
+    line.className = "atelier-drop-source";
+    const who = document.createElement("span");
+    who.className = "atelier-drop-monster";
+    who.textContent = source.who;
+    line.appendChild(who);
+    if (source.rate) {
+      const rate = document.createElement("span");
+      rate.className = "atelier-drop-rate";
+      rate.textContent = source.rate;
+      line.appendChild(rate);
+    }
+    info.appendChild(line);
+    for (const text of source.details) {
+      const detail = document.createElement("div");
+      detail.className = "atelier-drop-detail";
+      detail.textContent = text;
+      info.appendChild(detail);
+    }
   }
+  row.appendChild(info);
 
   const validateBtn = document.createElement("button");
   validateBtn.type = "button";

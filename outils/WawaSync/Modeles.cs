@@ -33,16 +33,6 @@ public sealed class IngredientSortie
     [JsonPropertyName("quantity")] public int Quantity { get; set; }
 }
 
-public sealed class DropSortie
-{
-    [JsonPropertyName("monsterId")] public int MonsterId { get; set; }
-    [JsonPropertyName("monsterName")] public string MonsterName { get; set; }
-    /// <summary>percentDropForGrade1 of the client/Jondo drop row, in % (0.5 = 0.5 %).</summary>
-    [JsonPropertyName("rate")] public double Rate { get; set; }
-    /// <summary>Askawawa 2.73 notion (Stasis-only drop); always false on Jondo.</summary>
-    [JsonPropertyName("stasis")] public bool Stasis { get; set; }
-}
-
 public sealed class ObjetSortie
 {
     [JsonPropertyName("id")] public int Id { get; set; }
@@ -58,7 +48,6 @@ public sealed class ObjetSortie
     [JsonPropertyName("conditions")] public List<ConditionSortie> Conditions { get; set; } = new();
     [JsonPropertyName("rawCriteria")] public string RawCriteria { get; set; }
     [JsonPropertyName("recipe")] public List<IngredientSortie> Recipe { get; set; } = new();
-    [JsonPropertyName("drop")] public DropSortie Drop { get; set; }
     [JsonPropertyName("specialSpellName")] public string SpecialSpellName { get; set; }
     [JsonPropertyName("specialSpellDescription")] public string SpecialSpellDescription { get; set; }
     [JsonPropertyName("apCost")] public int? ApCost { get; set; }

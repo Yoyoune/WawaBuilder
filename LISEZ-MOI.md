@@ -58,8 +58,8 @@ Pour voir sans rien écrire : `outils\ListesExcel\bin\ListesExcel.exe --rouges "
 | Source | Utilisé pour |
 |---|---|
 | `JondoEmu-main\bases\world.db` : `ItemTemplates`, `ItemEffects`, `Effects` | objets, niveaux, icônes, effets, conditions, stats d'armes |
-| `world.db` : `RecipeIngredients` | recettes (bouton « Recette », Atelier) |
-| `world.db` : `MonsterTemplates` (drops), `Monsters` | monstre qui lâche l'objet et taux (Atelier) |
+| `world.db` : `RecipeIngredients` | recettes (bouton « Recette ») |
+| `Nos ajouts\donnees\drops.json` et `echanges.json`, par `Nos ajouts\outils\Generer-Drops-Builder.ps1` (à relancer à part, pas par la synchro) | `data\drops.json` : monstres, taux et succès requis, ou échange (Atelier) |
 | `world.db` : `SpellTemplates` | texte des effets spéciaux (Dofus, objets à sort) |
 | `JondoEmu-main\datos\item_sets.json` | panoplies : pièces et bonus (ce que Jondo applique) |
 | `JondoEmu-main\datos\item_types_*.json` + client `ItemTypesDataRoot` | type et emplacement de chaque objet |
@@ -251,4 +251,4 @@ page de donjon du wiki avec la tranche que le serveur lui donne (`Stasis.Tranche
 pages (5 fautes corrigées : Scarafeuilles, Gelaxième Dimension, Épreuve, Épave, Chalœil). Les 4 pages Grozilla et
 Grasmera et le Temple de Gargandyas n'y sont pas : aucun donjon de Jondo. **À refaire quand `stasis.json` change**
 (valeurs, tranches, niveaux). Les icônes `icons\ui\stasis-1.png` et `stasis-2.png` (Stasis 1 et 2 du 2.73) ont été
-retirées ; `icons\ui\stasis.png` reste (badge « Drop sous condition Stasis » de l'atelier).
+retirées ; `icons\ui\stasis.png` ne sert plus (l'atelier lit `data\drops.json` depuis le 2026-12-30).

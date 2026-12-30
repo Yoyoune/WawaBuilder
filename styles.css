@@ -595,10 +595,13 @@ body.wiki-mode .layout { display: none; }
 .atelier-drop-row .item-icon { width: 28px; height: 28px; flex-shrink: 0; }
 .atelier-drop-row.done { background: rgba(255, 255, 255, 0.04); opacity: .55; }
 
-.atelier-drop-name { font-weight: 600; color: var(--accent); flex: 1 1 35%; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.atelier-drop-monster { flex: 1 1 30%; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); }
-.atelier-drop-rate { color: var(--text-dim); white-space: nowrap; flex-shrink: 0; }
-.atelier-drop-stasis-icon { width: 20px; height: 20px; flex-shrink: 0; }
+.atelier-drop-info { flex: 1; min-width: 0; }
+.atelier-drop-name { font-weight: 600; color: var(--accent); overflow-wrap: anywhere; }
+.atelier-drop-source { display: flex; gap: 10px; align-items: baseline; }
+.atelier-drop-monster { flex: 1; min-width: 0; color: var(--text); overflow-wrap: anywhere; }
+.atelier-drop-rate { color: var(--accent); font-weight: 600; white-space: nowrap; flex-shrink: 0; }
+.atelier-drop-detail { font-size: 11px; line-height: 1.35; color: var(--text-dim); overflow-wrap: anywhere; }
+.atelier-drop-note { max-width: 980px; margin-bottom: 10px; font-size: 12px; color: var(--text-dim); }
 
 .atelier-validate-btn {
   width: 24px;
