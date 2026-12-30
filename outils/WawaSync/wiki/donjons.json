@@ -1,6 +1,30 @@
 {
   "remarque": "Réglages du wiki des donjons, lus par WawaSync --wiki (voir Wiki.cs). « officiels » : page de wiki.json (son slug, sinon son nom) -> donjon(s) Jondo, boss, regroupements, monstres en plus ou en moins (bossEnPlus, monstresEnPlus, sansMonstres) ; les monstres des salles viennent de salles-monstres.tsv, calculé sur la disposition installée (« Emplacement donjon ») : à refaire quand les donjons de Jondo changent. « nouveaux » : pages ajoutées, rebâties à chaque passage (La Source d'après les salles de Jondo ; donjons Wakfu = « nosAjouts » : fiche Nos ajouts\\donnees\\donjons\\<id> *.json, qui donne nom, niveau, boss et monstres ; « famille » = nom de famille affiché ; « succes » = partie Succès de la page, une ligne par défi, écrite par Nos ajouts\\outils\\Wiki-Succes-Donjons.ps1 d'après les défis installés en jeu). « monstres » et « pages » : corrections à la main, qui passent par-dessus les textes rédigés dans mecaniques.json.",
   "officiels": {
+    "Clairière du Chêne Mou": {
+      "bossEnPlus": [60121],
+      "generalites": "Second boss facultatif : dans la salle du boss, un clic sur la Stèle ajoute Aguabrial au groupe, un autre clic le retire. Il est de niveau 1, mais ses points de vie, ses caractéristiques et ses dégâts sont ceux d’un boss de ce donjon ; son grade suit le nombre de joueurs et la Stasis."
+    },
+    "Tertre du long sommeil": {
+      "bossEnPlus": [60282],
+      "generalites": "Second boss facultatif : dans la salle du boss, un clic sur la Stèle ajoute Aerafal au groupe, un autre clic le retire. Il est de niveau 1, mais ses points de vie, ses caractéristiques et ses dégâts sont ceux d’un boss de ce donjon ; son grade suit le nombre de joueurs et la Stasis."
+    },
+    "Antre du Korriandre": {
+      "bossEnPlus": [60283],
+      "generalites": "Second boss facultatif : dans la salle du boss, un clic sur la Stèle ajoute Terrakourial au groupe, un autre clic le retire. Il est de niveau 1, mais ses points de vie, ses caractéristiques et ses dégâts sont ceux d’un boss de ce donjon ; son grade suit le nombre de joueurs et la Stasis."
+    },
+    "Pyramide d'Ombre": {
+      "bossEnPlus": [60285],
+      "generalites": "Second boss facultatif : dans la salle du boss, un clic sur la Stèle ajoute Grougalorasalar au groupe, un autre clic le retire. Il est de niveau 1, mais ses points de vie, ses caractéristiques et ses dégâts sont ceux d’un boss de ce donjon ; son grade suit le nombre de joueurs et la Stasis."
+    },
+    "Belvédère d'Ilyzaelle": {
+      "bossEnPlus": [60284],
+      "generalites": "Second boss facultatif : dans la salle du boss, un clic sur la Stèle ajoute Dardondakal au groupe, un autre clic le retire. Il est de niveau 1, mais ses points de vie, ses caractéristiques et ses dégâts sont ceux d’un boss de ce donjon ; son grade suit le nombre de joueurs et la Stasis."
+    },
+    "centre-du-labyrinthe-du-minotoror-160": {
+      "bossEnPlus": [60089],
+      "generalites": "Second boss facultatif : dans la salle du boss, un clic sur la Stèle ajoute Ignemikhal au groupe, un autre clic le retire. Il est de niveau 1, mais ses points de vie, ses caractéristiques et ses dégâts sont ceux d’un boss de ce donjon ; son grade suit le nombre de joueurs et la Stasis."
+    },
     "Clos des Blops": {
       "jondo": [11, 9003, 9004, 9005, 9006],
       "boss": [1184, 1185, 1186, 1187],
