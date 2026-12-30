@@ -1702,6 +1702,37 @@ function wikiDungeonTranche(entry) {
   return WIKI_DUNGEON_TRANCHES.find(t => entry.level <= t) || 200;
 }
 
+// Dungeons that are one big boss alone, not classic dungeons: `special` is written by WawaSync --wiki (official family
+// « Gardiens solitaires » or the wiki's Titan pages).
+const WIKI_DUNGEON_SPECIALS = { "super-boss": "Super boss", "titan": "Titan" };
+
+/** Large framed card of a super boss or a titan (big portrait, its kind, its dungeon's name). */
+function wikiBossCard(entry, catKey) {
+  const card = document.createElement("a");
+  card.className = `wiki-boss-card wiki-boss-${entry.special}`;
+  card.href = `#wiki/${catKey}/${wikiEntrySlug(entry)}`;
+  card.title = entry.name;
+  const img = document.createElement("img");
+  img.src = `icons/monsters/grand/${entry.monsterId}.png`;
+  img.alt = "";
+  img.addEventListener("error", () => { img.src = `icons/monsters/${entry.monsterId}.png`; }, { once: true });
+  const kind = document.createElement("span");
+  kind.className = "wiki-boss-kind";
+  kind.textContent = WIKI_DUNGEON_SPECIALS[entry.special];
+  const name = document.createElement("span");
+  name.className = "wiki-boss-name";
+  name.textContent = entry.name;
+  card.append(img, kind, name);
+  return card;
+}
+
+/** The dungeons of one bracket: [classic ones, super bosses then titans]. */
+function wikiTrancheDungeons(data, tranche) {
+  const all = data.dungeons.filter(d => wikiDungeonTranche(d) === tranche);
+  const kinds = Object.keys(WIKI_DUNGEON_SPECIALS);
+  return [all.filter(d => !kinds.includes(d.special)), kinds.flatMap(k => all.filter(d => d.special === k))];
+}
+
 /** Bracket asked by the route #wiki/donjon/<30|60|...>; 0 for the page of all brackets or a dungeon's own slug. */
 function wikiRouteTranche(key, slug) {
   return key === "donjon" && WIKI_DUNGEON_TRANCHES.includes(Number(slug)) ? Number(slug) : 0;
@@ -1819,8 +1850,16 @@ async function renderWikiPage(key, slug) {
     root.appendChild(wikiTrancheNav(tranche));
     const grid = document.createElement("div");
     grid.className = "wiki-icon-grid";
-    for (const d of data.dungeons) if (wikiDungeonTranche(d) === tranche) grid.appendChild(wikiIconButton(d, key));
+    const [classic, bosses] = wikiTrancheDungeons(data, tranche);
+    for (const d of classic) grid.appendChild(wikiIconButton(d, key));
     root.appendChild(grid);
+    // super bosses and titans: centred in the middle of the list, on the grid's third row (styles.css)
+    if (bosses.length) {
+      const row = document.createElement("div");
+      row.className = "wiki-boss-row";
+      for (const d of bosses) row.appendChild(wikiBossCard(d, key));
+      grid.appendChild(row);
+    }
   } else if (key === "donjon") {
     const grid = document.createElement("div");
     grid.className = "wiki-dungeon-grid";
@@ -1831,7 +1870,9 @@ async function renderWikiPage(key, slug) {
       titre.className = "wiki-dungeon-tranche";
       titre.textContent = `Tranche ${tranche}`;
       col.appendChild(titre);
-      for (const d of data.dungeons) if (wikiDungeonTranche(d) === tranche) col.appendChild(wikiIconButton(d, key));
+      const [classic, bosses] = wikiTrancheDungeons(data, tranche);
+      for (const d of classic) col.appendChild(wikiIconButton(d, key));
+      for (const d of bosses) col.appendChild(wikiBossCard(d, key)); // always at the end of their column
       grid.appendChild(col);
     }
     root.appendChild(grid);

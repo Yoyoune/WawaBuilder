@@ -180,6 +180,17 @@ public sealed partial class Sorts
             }
             Ligne("Tranches Stasis : " + string.Join(", ", pages.GroupBy(x => (int)x.entree["tranche"]).OrderBy(g => g.Key).Select(g => $"{g.Key} = {g.Count()}")));
 
+            // the dungeons that are one big boss alone (« special »: a large card on the Donjon page)
+            foreach (var (e, p) in pages)
+            {
+                string special = p == null ? null : p.Etiquette == "Titan" ? "titan"
+                    : p.Familles?.Contains("Gardiens solitaires") == true || p.Boss.Any(b => monstres.TryGetValue(b, out var mb) && mb.Race == RaceGardiensSolitaires) ? "super-boss" : null;
+                if ((string)e["special"] == special) continue;
+                e.Remove("special");
+                if (special != null) e.Insert(e.IndexOf("tranche") + 1, "special", special);
+            }
+            Ligne("Super boss et titans : " + string.Join(", ", pages.Where(x => x.entree["special"] != null).Select(x => $"{(string)x.entree["name"]} ({(string)x.entree["special"]})")));
+
             // ---------- texts ----------
             var cites = new SortedSet<int>();
             var anciens = new Dictionary<JsonObject, string>();
@@ -388,6 +399,9 @@ public sealed partial class Sorts
             return Niveaux.FirstOrDefault(n => niveau <= n, Niveaux[^1]);
         }
     }
+
+    /// <summary>Official monster family « Gardiens solitaires » (bosses fought alone).</summary>
+    const int RaceGardiensSolitaires = 277;
 
     static Tranches LireTranches(string chemin)
     {
@@ -1396,6 +1410,16 @@ public sealed partial class Sorts
             .Where(f => int.TryParse(Path.GetFileNameWithoutExtension(f), out var i) && !voulus.Contains(i)).ToList();
         foreach (var f in orphelines) File.Delete(f);
         if (orphelines.Count > 0) Ligne($"Images de monstres retirées (plus aucune page ne les montre) : {orphelines.Count}");
+        // super bosses and titans: a second, larger picture (icons\monsters\grand) for their card
+        var grands = (wiki["dungeons"] as JsonArray ?? new JsonArray()).Where(n => n?["special"] != null).Select(n => n["monsterId"].GetValue<int>()).ToHashSet();
+        string dossierGrand = Path.Combine(dossier, "grand");
+        Directory.CreateDirectory(dossierGrand);
+        foreach (var f in Directory.GetFiles(dossierGrand, "*.png"))
+            if (int.TryParse(Path.GetFileNameWithoutExtension(f), out var i) && !grands.Contains(i)) File.Delete(f);
+        // pictures drawn by hand that replace the game's (wiki\images-monstres\<id>.png and grand\<id>.png): Zuhul's whole
+        // body, whose official picture is his mask alone
+        string aNous = Path.Combine(o.Sortie, "outils", "WawaSync", "wiki", "images-monstres");
+        byte[] ANous(string rel) => File.Exists(Path.Combine(aNous, rel)) ? File.ReadAllBytes(Path.Combine(aNous, rel)) : null;
         int ecrites = 0, identiques = 0, ajouts = 0;
         var manquants = new List<int>();
         using (var ic = new Client.Icones(bundle, Path.Combine(o.Ajouts ?? "", "pictos"), "2x", "monster_"))
@@ -1404,10 +1428,11 @@ public sealed partial class Sorts
                 if (!monstres.TryGetValue(id, out var m) || m.Gfx <= 0) { manquants.Add(id); continue; }
                 if (ic.Source(m.Gfx) == "ajouts") ajouts++;
                 byte[] png;
-                try { png = ic.Png(m.Gfx, 96); }
+                try { png = ANous(id + ".png") ?? ic.Png(m.Gfx, 96); }
                 catch (Exception ex) { Ligne($"  image du monstre {id} (gfx {m.Gfx}) illisible : {ex.Message}"); png = null; }
                 if (png == null) { manquants.Add(id); continue; }
                 if (EcrireSiChange(Path.Combine(dossier, id + ".png"), png, false)) ecrites++; else identiques++;
+                if (grands.Contains(id) && (ANous(Path.Combine("grand", id + ".png")) ?? ic.Png(m.Gfx, 192)) is byte[] grand) EcrireSiChange(Path.Combine(dossierGrand, id + ".png"), grand, false);
             }
         Ligne($"Images de monstres (2x, réduites à 96 px) : {voulus.Count} nécessaires, {ecrites} écrites, {identiques} inchangées, {ajouts} venant de nos ajouts, {manquants.Count} introuvables");
         if (manquants.Count > 0) Ligne($"  introuvables (image 2.73 gardée si elle existe) : {string.Join(", ", manquants)}");
