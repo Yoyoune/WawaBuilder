@@ -80,7 +80,8 @@ Pour voir sans rien écrire : `outils\ListesExcel\bin\ListesExcel.exe --rouges "
   - `panoplies` : panoplie retirée avec toutes ses pièces : les 19 panoplies de classe et la Panoplie
     Ankarton (2026-12-01), les 122 panoplies marquées en rouge dans l'Excel (2026-12-02) ;
   - `objets` : objets retirés un par un, même nos objets Wakfu : familiers MJ 6894 et 6895 (2026-12-01),
-    838 objets et armes marqués en rouge dans l'Excel (2026-12-02), dont le Dofus Cacao sans sort (20833).
+    838 objets et armes marqués en rouge dans l'Excel (2026-12-02), dont le Dofus Cacao sans sort (20833),
+    34 familiers et montilier aux effets en double ou non gardés (2026-12-30).
 - **Retraits par règle** (code : `RaisonExclusion` dans `outils\WawaSync\Synchro.cs`, demandé le 2026-12-01) :
   - les objets qui ne donnent **aucun effet** (ni caractéristique, ni effet spécial) ;
   - les **armes sans caractéristique**, qui ne font que leurs dégâts d'arme (jets de dommages, vol, soin,
