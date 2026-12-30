@@ -267,16 +267,17 @@ body.wiki-mode .layout { display: none; }
   align-items: start;
 }
 .wiki-dungeon-col { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.wiki-dungeon-tranche {
-  margin: 0 0 2px;
+.wiki-dungeon-tranche { margin: 0 0 2px; text-align: center; font-size: 15px; }
+.wiki-dungeon-tranche a {
+  display: block;
   padding: 8px 6px;
-  text-align: center;
-  font-size: 15px;
   color: var(--accent);
+  text-decoration: none;
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: var(--radius);
 }
+.wiki-dungeon-tranche a:hover, .wiki-dungeon-tranche a:focus-visible { background: var(--panel-alt); border-color: var(--accent); }
 .wiki-dungeon-col .wiki-icon-btn { gap: 8px; padding: 5px 7px; font-size: 12.5px; }
 .wiki-dungeon-col .wiki-icon-btn img { width: 34px; height: 34px; }
 @media (max-width: 1200px) { .wiki-dungeon-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 22px; } }

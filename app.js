@@ -1868,7 +1868,11 @@ async function renderWikiPage(key, slug) {
       col.className = "wiki-dungeon-col";
       const titre = document.createElement("h3");
       titre.className = "wiki-dungeon-tranche";
-      titre.textContent = `Tranche ${tranche}`;
+      const lien = document.createElement("a"); // the title opens the page of its bracket alone
+      lien.href = `#wiki/${key}/${tranche}`;
+      lien.textContent = `Tranche ${tranche}`;
+      lien.title = `Voir seulement les donjons de la tranche ${tranche}`;
+      titre.appendChild(lien);
       col.appendChild(titre);
       const [classic, bosses] = wikiTrancheDungeons(data, tranche);
       for (const d of classic) col.appendChild(wikiIconButton(d, key));
