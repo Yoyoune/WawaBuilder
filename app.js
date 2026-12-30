@@ -1685,13 +1685,25 @@ function wikiMakeCol(heading, text, titleClass) {
   return col;
 }
 
-/** The 2 columns of a dungeon: dungeon (white title) | Succès (gold). No Stasis column: the server has no Stasis
- *  mechanic (2026-12-09). */
+// Boss of the event dungeons: their achievements keep the game's own conditions, without the Stasis 2 rule.
+const WIKI_EVENT_BOSSES = new Set([1179, 872, 1194, 3306, 5653, 5664, 5666, 3142, 3293, 3294, 3295]);
+
+/** Text of the Succès column (2026-12-31): the challenge achievements need Stasis 2 at least, and every dungeon has one
+ *  achievement for its boss beaten in Stasis 4 at the modulated level. The titans have no Stasis: text unchanged. */
+function wikiSuccessText(entry) {
+  const text = entry.succes || "";
+  const boss = /\{c:gold\|(.+?) \([^()|]+\)\}/.exec(text);
+  if (entry.special === "titan" || !boss) return text;
+  const rule = WIKI_EVENT_BOSSES.has(entry.monsterId) ? "" : "Tous ces succès demandent la Stasis 2 au minimum.\n";
+  return `${rule}${text}\n{c:gold|${boss[1]} (Stasis 4)} : Vaincre le boss dans son donjon, en Stasis 4 et en niveau modulé (aucun challenge à réussir).`;
+}
+
+/** The 2 columns of a dungeon: dungeon (white title) | Succès (gold). */
 function wikiDungeonColumns(entry) {
   const cols = document.createElement("div");
   cols.className = "wiki-two-col wiki-dungeon-cols";
   cols.appendChild(wikiMakeCol(entry.name, entry.normal, "wiki-title-white"));
-  cols.appendChild(wikiMakeCol("Succès", entry.succes, "wiki-title-gold"));
+  cols.appendChild(wikiMakeCol("Succès", wikiSuccessText(entry), "wiki-title-gold"));
   return cols;
 }
 
