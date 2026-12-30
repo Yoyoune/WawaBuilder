@@ -1702,6 +1702,25 @@ function wikiDungeonTranche(entry) {
   return WIKI_DUNGEON_TRANCHES.find(t => entry.level <= t) || 200;
 }
 
+/** Bracket asked by the route #wiki/donjon/<30|60|...>; 0 for the page of all brackets or a dungeon's own slug. */
+function wikiRouteTranche(key, slug) {
+  return key === "donjon" && WIKI_DUNGEON_TRANCHES.includes(Number(slug)) ? Number(slug) : 0;
+}
+
+/** Row of links above a bracket's dungeons: every bracket (the current one highlighted), then all the dungeons. */
+function wikiTrancheNav(current) {
+  const nav = document.createElement("nav");
+  nav.className = "wiki-tranche-nav";
+  for (const t of [...WIKI_DUNGEON_TRANCHES, 0]) {
+    const a = document.createElement("a");
+    a.href = t ? `#wiki/donjon/${t}` : "#wiki/donjon";
+    a.textContent = t ? `Donjon ${t}` : "Tous";
+    if (t === current) { a.className = "active"; a.setAttribute("aria-current", "page"); }
+    nav.appendChild(a);
+  }
+  return nav;
+}
+
 // Categories whose icons open the entry in a window over the icon page (like the item/set browsers)
 // instead of replacing the page. Route stays #wiki/<category>/<slug>, so the link is shareable and
 // closing the window goes back to #wiki/<category>.
@@ -1715,7 +1734,9 @@ function closeWikiEntryModal() {
 /** Closes the entry window by going back to the category's icon page. */
 function dismissWikiEntryModal() {
   const m = /^#wiki\/([a-z0-9-]+)\/[a-z0-9-]+$/.exec(location.hash);
-  if (m) location.hash = `#wiki/${m[1]}`;
+  const root = document.getElementById("wikiPage");
+  const tranche = (root && root.dataset.tranche) || ""; // dungeon opened from a bracket's page: back to that page
+  if (m) location.hash = `#wiki/${m[1]}${tranche ? `/${tranche}` : ""}`;
   else closeWikiEntryModal();
 }
 
@@ -1755,9 +1776,12 @@ async function renderWikiPage(key, slug) {
   const root = document.getElementById("wikiPage");
   if (!root) return;
   // Opening/closing an entry window keeps the icon page underneath as it is (same scroll position).
-  const keepList = !!key && WIKI_MODAL_CATEGORIES.has(key) && root.dataset.listKey === key && root.childElementCount > 0;
+  const tranche = wikiRouteTranche(key, slug);
+  const entrySlug = tranche ? "" : slug;
+  const keepList = !!key && WIKI_MODAL_CATEGORIES.has(key) && root.dataset.listKey === key && root.childElementCount > 0
+    && (!!entrySlug || (root.dataset.tranche || "") === (tranche ? String(tranche) : ""));
   closeWikiEntryModal();
-  if (!keepList) { root.innerHTML = ""; delete root.dataset.listKey; }
+  if (!keepList) { root.innerHTML = ""; delete root.dataset.listKey; delete root.dataset.tranche; }
   if (!key) return;
   let data;
   try { data = await loadWikiData(); } catch (e) { console.error("wiki.json", e); return; }
@@ -1782,15 +1806,22 @@ async function renderWikiPage(key, slug) {
   }
 
   let modalEntry = null;
-  if (slug) {
-    const entry = WIKI_ENTRY_LISTS[key](data).find(e => wikiEntrySlug(e) === slug);
+  if (entrySlug) {
+    const entry = WIKI_ENTRY_LISTS[key](data).find(e => wikiEntrySlug(e) === entrySlug);
     if (entry && !WIKI_MODAL_CATEGORIES.has(key)) { renderWikiEntry(root, key, entry); return; }
     if (!entry) return;
     modalEntry = entry; // window over the category's icon page, rendered below
   }
   if (keepList) { if (modalEntry) openWikiEntryModal(modalEntry, key); return; }
 
-  if (key === "donjon") {
+  if (tranche) {
+    root.dataset.tranche = String(tranche);
+    root.appendChild(wikiTrancheNav(tranche));
+    const grid = document.createElement("div");
+    grid.className = "wiki-icon-grid";
+    for (const d of data.dungeons) if (wikiDungeonTranche(d) === tranche) grid.appendChild(wikiIconButton(d, key));
+    root.appendChild(grid);
+  } else if (key === "donjon") {
     const grid = document.createElement("div");
     grid.className = "wiki-dungeon-grid";
     for (const tranche of WIKI_DUNGEON_TRANCHES) {
@@ -1847,7 +1878,8 @@ function applyWikiRoute() {
     renderWikiPage(page ? page.key : "", slug);
   }
   // An entry page sets its own title once its data is loaded (renderWikiEntry).
-  document.title = page ? `${page.label} — Wiki Askawawa 2.73` : "WawaBuilder";
+  const tranche = page ? wikiRouteTranche(page.key, slug) : 0;
+  document.title = page ? `${page.label}${tranche ? ` ${tranche}` : ""} — Wiki Askawawa 2.73` : "WawaBuilder";
 }
 
 function initWikiMenu() {
@@ -1875,21 +1907,52 @@ function initWikiMenu() {
   const setOpen = (open) => {
     dropdown.classList.toggle("open", open);
     btn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (!open) menu.querySelectorAll(".topbar-submenu-wrap.open").forEach(w => w.classList.remove("open"));
   };
 
   menu.innerHTML = "";
-  for (const page of WIKI_PAGES) {
+  const menuLink = (href, label) => {
     const entry = document.createElement("a");
     entry.className = "topbar-menu-item";
     entry.setAttribute("role", "menuitem");
-    entry.href = `#wiki/${page.key}`;
-    entry.textContent = page.label;
-    entry.addEventListener("click", () => {
+    entry.href = href;
+    entry.textContent = label;
+    entry.addEventListener("click", (ev) => {
+      if (ev.defaultPrevented) return;
       setOpen(false);
       // The cursor is still over the menu: drop focus so :focus-within doesn't keep it open.
       if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     });
-    menu.appendChild(entry);
+    return entry;
+  };
+  for (const page of WIKI_PAGES) {
+    if (page.key !== "donjon") { menu.appendChild(menuLink(`#wiki/${page.key}`, page.label)); continue; }
+    // Donjon: hovering it unfolds a second menu, one line per Stasis bracket (Donjon 30, Donjon 60...).
+    const wrap = document.createElement("div");
+    wrap.className = "topbar-submenu-wrap";
+    const parent = document.createElement("a");
+    parent.className = "topbar-menu-item topbar-submenu-parent";
+    parent.setAttribute("role", "menuitem");
+    parent.setAttribute("aria-haspopup", "true");
+    parent.href = "#wiki/donjon";
+    parent.textContent = page.label;
+    parent.addEventListener("click", (ev) => {
+      // No hover (phone, tablet): the first tap unfolds the brackets, the second one opens the page of all the dungeons.
+      if (window.matchMedia("(hover: none)").matches && !wrap.classList.contains("open")) {
+        ev.preventDefault();
+        wrap.classList.add("open");
+        return;
+      }
+      setOpen(false);
+      parent.blur();
+    });
+    const sub = document.createElement("div");
+    sub.className = "topbar-submenu";
+    sub.setAttribute("role", "menu");
+    for (const t of WIKI_DUNGEON_TRANCHES) sub.appendChild(menuLink(`#wiki/donjon/${t}`, `Donjon ${t}`));
+    sub.appendChild(menuLink("#wiki/donjon", "Tous les donjons"));
+    wrap.append(parent, sub);
+    menu.appendChild(wrap);
   }
 
   btn.addEventListener("click", (ev) => { ev.stopPropagation(); setOpen(!dropdown.classList.contains("open")); });

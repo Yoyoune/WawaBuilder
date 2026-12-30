@@ -327,6 +327,42 @@ body.wiki-mode .layout { display: none; }
 }
 .topbar-menu-item:hover { background: var(--panel-alt); color: var(--accent); }
 .topbar-menu-item.pending { color: var(--text-dim); cursor: default; }
+/* Second menu of the Wiki dropdown (Donjon -> Donjon 30, Donjon 60...): opens to the left, the menu being at the right edge. */
+.topbar-submenu-wrap { position: relative; }
+.topbar-submenu-parent { display: flex; box-sizing: border-box; justify-content: space-between; align-items: center; }
+.topbar-submenu-parent::after { content: "◂"; color: var(--text-dim); font-size: 12px; }
+.topbar-submenu {
+  display: none;
+  position: absolute;
+  top: -7px;
+  right: calc(100% + 6px);
+  min-width: 170px;
+  padding: 6px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  flex-direction: column;
+  gap: 2px;
+}
+/* Invisible bridge between the two menus. */
+.topbar-submenu::after { content: ""; position: absolute; top: 0; bottom: 0; right: -8px; width: 8px; }
+.topbar-submenu-wrap:hover > .topbar-submenu,
+.topbar-submenu-wrap:focus-within > .topbar-submenu,
+.topbar-submenu-wrap.open > .topbar-submenu { display: flex; }
+.topbar-submenu-wrap:hover > .topbar-submenu-parent { background: var(--panel-alt); color: var(--accent); }
+/* Without hover (phone, tablet) or on a narrow screen: unfolds inside the menu, under Donjon. */
+@media (hover: none), (max-width: 700px) {
+  .topbar-submenu { position: static; min-width: 0; margin: 2px 0 4px 10px; padding: 0 0 0 6px; border: none; border-left: 2px solid var(--border); border-radius: 0; box-shadow: none; }
+  .topbar-submenu::after { content: none; }
+  .topbar-submenu-parent::after { content: "▾"; }
+}
+
+/* Links to the other brackets, above the dungeons of one bracket. */
+.wiki-tranche-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.wiki-tranche-nav a { padding: 8px 14px; font-size: 14px; color: var(--text); text-decoration: none; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); }
+.wiki-tranche-nav a:hover { border-color: var(--accent); }
+.wiki-tranche-nav a.active { color: var(--accent); border-color: var(--accent); font-weight: 700; }
 
 /* Toggles the "(id)" suffix on item/panoplie/sort names throughout the app - off by default. */
 #showIdsBtn.active {

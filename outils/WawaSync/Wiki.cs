@@ -171,7 +171,9 @@ public sealed partial class Sorts
             var tranches = LireTranches(Path.Combine(o.NosAjouts, "donnees", "stasis.json"));
             foreach (var (e, p) in pages)
             {
-                int t = tranches.De(p, (int)e["monsterId"], (int)e["level"]);
+                // the level of the dungeon in the game when it has one: some 2.73 pages are 10 levels off (Grozilla et Grasmera)
+                int niveau = p?.Jondo is int dj && jondo.TryGetValue(dj, out var enJeu) && enJeu.Niveau > 0 ? enJeu.Niveau : (int)e["level"];
+                int t = tranches.De(p, (int)e["monsterId"], niveau);
                 if (e["tranche"] is JsonNode v && v.GetValue<int>() == t) continue;
                 e.Remove("tranche");
                 e.Insert(e.IndexOf("level") + 1, "tranche", t);

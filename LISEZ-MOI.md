@@ -256,6 +256,9 @@ Demande du 2026-12-30 : 8 colonnes, 30, 60, 90, 120, 150, 180, 199 et 200, au li
 donjon, sinon celle de son boss, sinon celle juste au-dessus de son niveau) ; à relancer quand `stasis.json` change. Dans une colonne :
 ordre des niveaux. Affichage : `WIKI_DUNGEON_TRANCHES` dans `app.js`, `.wiki-dungeon-grid` dans `styles.css` (4 colonnes sous
 1200 px, 2 sous 700 px).
+Menu au survol (2026-12-30) : « Donjon » du menu Wiki déroule Donjon 30 à Donjon 200 et « Tous les donjons ». `#wiki/donjon/30` = la page d'une
+seule tranche ; `#wiki/donjon` = les 8 colonnes. Sans souris, un premier appui déroule, un second ouvre la page de tous.
+Quand le jeu a le donjon, la tranche part du niveau du jeu, pas de celui de la page (Grozilla et Grasmera : 100 et 200 en jeu).
 
 ## Page Stasis du wiki (depuis le 2026-12-15)
 
