@@ -4955,7 +4955,9 @@ function computeItemStats(equippedMap = equipped, rollOverridesObj = rollOverrid
       // Only the forgemagie of the 2026-12-14 redesign counts (rune lines carry label/value); entries saved
       // before it (2.73 manual effects, Stasis runes) stay listed in the item panel but no longer exist in game.
       if (!isFmEntry(fm) || !fm.label) continue;
-      totals.set(fm.label, (totals.get(fm.label) || 0) + fm.value);
+      // same name as the items' lines ("Dommage Critiques" -> "Dommages Critiques"), or the rune would be a line of its own
+      const label = stripSign(fm.label);
+      totals.set(label, (totals.get(label) || 0) + fm.value);
     }
   }
   return totals;
