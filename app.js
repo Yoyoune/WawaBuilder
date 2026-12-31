@@ -466,8 +466,6 @@ let activeStatFilters = [];
 let itemNoPanoFilterActive = false;
 let itemWithPanoFilterActive = false;
 let activeBuildCategoryFilter = null;
-let ladderData = null;
-let ladderActiveTab = "xp";
 
 /** uiSlotId -> item object (or undefined) */
 let equipped = {};
@@ -640,25 +638,6 @@ async function main() {
   });
   document.getElementById("buildCategoryModalOverlay").addEventListener("click", (ev) => {
     if (ev.target.id === "buildCategoryModalOverlay") document.getElementById("buildCategoryModalOverlay").classList.add("hidden");
-  });
-  document.getElementById("ladderBtn").addEventListener("click", openLadderModal);
-  document.getElementById("ladderModalClose").addEventListener("click", () => {
-    document.getElementById("ladderModalOverlay").classList.add("hidden");
-  });
-  document.getElementById("ladderModalOverlay").addEventListener("click", (ev) => {
-    if (ev.target.id === "ladderModalOverlay") document.getElementById("ladderModalOverlay").classList.add("hidden");
-  });
-  document.getElementById("ladderTabXp").addEventListener("click", () => {
-    ladderActiveTab = "xp";
-    document.getElementById("ladderTabXp").classList.add("active");
-    document.getElementById("ladderTabSuccess").classList.remove("active");
-    renderLadderList();
-  });
-  document.getElementById("ladderTabSuccess").addEventListener("click", () => {
-    ladderActiveTab = "success";
-    document.getElementById("ladderTabSuccess").classList.add("active");
-    document.getElementById("ladderTabXp").classList.remove("active");
-    renderLadderList();
   });
   document.getElementById("atelierBtn").addEventListener("click", openAtelierModal);
   document.getElementById("atelierClearBtn").addEventListener("click", clearAtelier);
@@ -5319,49 +5298,6 @@ function renderAtelierDropRow(item, done) {
   row.appendChild(validateBtn);
 
   return row;
-}
-
-// ---------- Ladder (XP / Succès) ----------
-// Not wired up for Askawawa 2.73 yet (no live refresh pipeline on this server version) -
-// the button/modal are kept in place for later, just showing a placeholder for now.
-function openLadderModal() {
-  document.getElementById("ladderModalOverlay").classList.remove("hidden");
-  document.getElementById("ladderList").innerHTML = '<div class="stat-empty">Bientôt disponible.</div>';
-  document.getElementById("ladderUpdated").textContent = "";
-}
-
-function renderLadderList() {
-  const listEl = document.getElementById("ladderList");
-  const updatedEl = document.getElementById("ladderUpdated");
-  if (!ladderData) return;
-
-  if (ladderData.generatedAt) {
-    const d = new Date(ladderData.generatedAt);
-    updatedEl.textContent = "Mis à jour : " + d.toLocaleString("fr-FR");
-  }
-
-  const rows = ladderData[ladderActiveTab] || [];
-  listEl.innerHTML = "";
-  if (rows.length === 0) {
-    listEl.innerHTML = '<div class="stat-empty">Aucune donnée.</div>';
-    return;
-  }
-  const frag = document.createDocumentFragment();
-  for (const row of rows) {
-    const el = document.createElement("div");
-    el.className = "ladder-row";
-    el.innerHTML = `<span class="ladder-rank">#${row.rank}</span><img class="ladder-class-icon" alt=""><span class="ladder-name"></span><span class="ladder-value"></span><span class="ladder-level"></span>`;
-    const classIconEl = el.querySelector(".ladder-class-icon");
-    if (row.breed !== undefined && row.sex !== undefined) classIconEl.src = `icons/heads/SmallHead_${row.breed * 10 + row.sex}.png`;
-    else classIconEl.remove();
-    el.querySelector(".ladder-name").textContent = row.name;
-    el.querySelector(".ladder-value").textContent = row.value.toLocaleString("fr-FR");
-    const levelEl = el.querySelector(".ladder-level");
-    if (row.level !== undefined) levelEl.textContent = "Nv. " + row.level;
-    else levelEl.remove();
-    frag.appendChild(el);
-  }
-  listEl.appendChild(frag);
 }
 
 // "items" or "sets" - which list the modal's shared "Démasquer tout" button acts on.

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WawaBuilder</title>
-<link rel="stylesheet" href="styles.css?v=wawa20261231d">
+<link rel="stylesheet" href="styles.css?v=wawa20261231f">
 </head>
 <body>
 <header class="topbar">
@@ -18,7 +18,6 @@
     <button id="classSpellsBtn" type="button"><img class="topbar-btn-icon" src="icons/ui/classe.png" alt=""> Classe</button>
     <label>Niveau perso <input type="number" id="charLevel" min="1" max="200" value="200"></label>
     <button id="atelierBtn" type="button"><img class="topbar-btn-icon" src="icons/ui/atelier.png" alt=""> Atelier</button>
-    <button id="ladderBtn" type="button">🏆 Ladder</button>
     <div class="topbar-dropdown" id="wikiDropdown">
       <button id="wikiBtn" type="button" aria-haspopup="true" aria-expanded="false"><img class="topbar-btn-icon" src="icons/ui/wiki.png" alt=""> Wiki</button>
       <div class="topbar-menu" id="wikiMenu" role="menu"></div>
@@ -359,25 +358,8 @@
   </div>
 </div>
 
-<div class="modal-overlay hidden" id="ladderModalOverlay">
-  <div class="modal modal-medium" id="ladderModal">
-    <div class="browser-header">
-      <h2>🏆 Ladder</h2>
-      <button id="ladderModalClose" aria-label="Fermer">×</button>
-    </div>
-    <div class="modal-body">
-      <div class="sets-filter-row">
-        <button type="button" class="filter-chip active" id="ladderTabXp">XP</button>
-        <button type="button" class="filter-chip" id="ladderTabSuccess">Succès</button>
-      </div>
-      <div class="ladder-updated" id="ladderUpdated"></div>
-      <div id="ladderList"></div>
-    </div>
-  </div>
-</div>
-
 <div class="equipped-tooltip hidden" id="equippedTooltip"></div>
 
-<script src="app.js?v=wawa20261231e"></script>
+<script src="app.js?v=wawa20261231f"></script>
 </body>
 </html>
