@@ -5836,6 +5836,12 @@ function closeClassPicker() {
   document.getElementById("classPickerModalOverlay").classList.add("hidden");
 }
 
+/** Class level at which the spell (or this variant of it) is learnt. */
+function spellUnlockLevel(spell) {
+  if (spell.obtainLevel) return spell.obtainLevel;
+  return spell.grades && spell.grades.length ? Math.min(...spell.grades.map(g => g.minPlayerLevel)) : 1;
+}
+
 /** Picks the highest grade unlocked at or below the character's level, falling back to the lowest grade if the character hasn't reached the spell's first grade yet. */
 function pickGradeForLevel(spell, level) {
   if (!spell.grades || spell.grades.length === 0) return null;
@@ -5876,6 +5882,11 @@ function renderSpellVariantCard(spell, level, simOpts) {
     return card;
   }
 
+  // greyed out while the character's level does not give it yet ; its first grade is shown
+  const unlockLevel = spellUnlockLevel(spell);
+  const locked = level < unlockLevel;
+  if (locked) card.classList.add("spell-card-locked");
+
   const sim = computeSpellGradeDamageSimulation(grade, simOpts);
   // "Repousse de X case(s)" is already represented as the computed "Dommages Poussée"
   // damage-panel line (see pushDamageLine) - showing the raw effect too would be redundant.
@@ -5907,9 +5918,9 @@ function renderSpellVariantCard(spell, level, simOpts) {
       <span class="spell-card-icon-slot"></span>
       <div class="spell-card-header-text">
         <div class="spell-card-title">${escapeHtml(spell.name + idSuffix(spell.id))}</div>
-        <div class="spell-card-level">Niveau ${grade.minPlayerLevel}${spell.obtainLevel !== grade.minPlayerLevel ? ` (débloqué Nv. ${spell.obtainLevel})` : ""}</div>
+        <div class="spell-card-level">${locked ? `Débloqué au niveau ${unlockLevel}` : `Niveau ${grade.minPlayerLevel}${spell.obtainLevel !== grade.minPlayerLevel ? ` (débloqué Nv. ${spell.obtainLevel})` : ""}`}</div>
       </div>
-      ${gradeTabsHtml(spell, grade)}
+      ${gradeTabsHtml(spell, locked ? null : grade)}
     </div>
     ${spell.description || grade.zone ? `<div class="spell-card-top">${spell.description ? `<div class="spell-card-description">${escapeHtml(spell.description)}</div>` : ""}${zoneLineHtml(grade.zone)}</div>` : ""}
     ${damageSectionHtml(sim)}

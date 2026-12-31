@@ -1854,6 +1854,10 @@ body.mobile-mode .value-menu-option { padding: 9px 0; }
 }
 .spell-card-grade.active { background: var(--positive); color: #1b1d24; }
 
+/* Not unlocked yet at the character's level */
+.spell-card-locked > * { filter: grayscale(1); opacity: 0.45; }
+.spell-card-locked > .spell-card-header { opacity: 0.7; }
+
 .spell-card-top {
   display: flex;
   flex-direction: column;
