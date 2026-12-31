@@ -2141,3 +2141,45 @@ body.mobile-mode .equipped-tooltip { max-width: 90vw; }
 .fm-line-bonus { margin-left: 6px; color: #8fd18a; font-size: 12px; }
 .fm-line-new { color: #8fd18a; }
 .fm-tooltip-rarete { margin-top: 6px; font-size: 12.5px; color: var(--text-dim); }
+
+/* "Aide aux classes": table of the strengths of each class ({table:roles}) and its legend. */
+.wiki-single-col.wiki-single-wide { max-width: 1280px; margin: 0 auto; }
+.roles-legend { display: flex; flex-wrap: wrap; gap: 8px 26px; margin: 4px 0 16px; padding: 10px 16px; background: var(--panel-alt); border: 1px solid var(--border); border-radius: var(--radius); }
+.roles-legend-item { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; }
+.role-stars { display: inline-flex; align-items: center; gap: 2px; vertical-align: middle; color: var(--text); font-size: 19px; line-height: 1; }
+.role-star { display: inline-block; width: 19px; height: 19px; clip-path: polygon(50% 2%, 62% 36%, 98% 37%, 69% 59%, 80% 94%, 50% 73%, 20% 94%, 31% 59%, 2% 37%, 38% 36%); }
+.role-major .role-star { background: linear-gradient(160deg, #ffe9a0 10%, #f5c33b 45%, #c98a12 90%); }
+.role-minor .role-star { background: linear-gradient(160deg, #ffffff 10%, #c3cad6 45%, #868f9f 90%); }
+.role-badge { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 6px; font-size: 14px; font-weight: 700; line-height: 1; }
+.role-badge + .role-badge { margin-left: 5px; }
+.role-badge-e { color: #ffb1a6; background: rgba(217, 104, 107, 0.2); border: 1px solid rgba(217, 104, 107, 0.65); }
+.role-badge-d { color: #a9d2ff; background: rgba(77, 163, 255, 0.16); border: 1px solid rgba(77, 163, 255, 0.6); }
+.wiki-table.wiki-table-roles { width: 100%; min-width: 1060px; table-layout: fixed; border-collapse: separate; border-spacing: 0; border: 1px solid var(--border); border-radius: var(--radius); }
+.wiki-table.wiki-table-roles th, .wiki-table.wiki-table-roles td { padding: 5px 6px; border: 0; border-bottom: 1px solid var(--border); border-left: 1px solid rgba(255, 255, 255, 0.045); white-space: normal; }
+.wiki-table.wiki-table-roles tr > :first-child { border-left: 0; }
+.wiki-table.wiki-table-roles tbody tr:last-child td { border-bottom: 0; }
+.wiki-table.wiki-table-roles th { padding: 10px 6px; font-size: 14px; line-height: 1.25; vertical-align: middle; color: var(--text); background: #1f212a; border-bottom: 2px solid var(--accent-dim); }
+.wiki-table.wiki-table-roles th .wiki-inline-icon { margin: 0 0 4px; }
+.wiki-table.wiki-table-roles th:first-child { width: 160px; color: var(--accent); }
+.wiki-table.wiki-table-roles td { height: 46px; background: #262934; }
+.wiki-table.wiki-table-roles tbody tr:nth-child(even) td { background: #2b2e3a; }
+.wiki-table.wiki-table-roles tbody tr:hover td { background: #363a49; }
+.wiki-table.wiki-table-roles td:first-child { padding-left: 14px; font-weight: 700; text-align: left; white-space: nowrap; }
+.wiki-table.wiki-table-roles td:first-child .wiki-cell-line { display: inline-block; vertical-align: middle; margin: 0 10px 0 0; }
+.wiki-table.wiki-table-roles td:first-child .wiki-inline-icon { display: block; margin: 0; }
+.wiki-table.wiki-table-roles td:not(:first-child) .wiki-cell-line { display: flex; align-items: center; justify-content: center; }
+/* The header row stays visible while the page scrolls; on a narrow screen the table scrolls sideways and keeps the class names. */
+@media (min-width: 1130px) {
+  .wiki-table-wrap:has(> .wiki-table-roles) { overflow-x: visible; }
+  .wiki-table.wiki-table-roles th { position: sticky; top: 0; z-index: 2; }
+}
+@media (max-width: 1129px) {
+  .wiki-table.wiki-table-roles tr > :first-child { position: sticky; left: 0; z-index: 1; border-right: 1px solid var(--border); }
+}
+@media (max-width: 700px) {
+  .wiki-table.wiki-table-roles { min-width: 960px; }
+  .wiki-table.wiki-table-roles th:first-child { width: 96px; }
+  .wiki-table.wiki-table-roles td:first-child { padding: 5px 4px; text-align: center; font-size: 12px; }
+  .wiki-table.wiki-table-roles td:first-child .wiki-cell-line { display: block; margin: 0; }
+  .wiki-table.wiki-table-roles td:first-child .wiki-inline-icon { margin: 0 auto 2px; }
+}

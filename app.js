@@ -1469,6 +1469,7 @@ function renderComparison() {
 // now - the text of each section will go there) is shown instead.
 const WIKI_PAGES = [
   { key: "presentation", label: "Présentation du serveur" },
+  { key: "aide-aux-classes", label: "Aide aux classes" },
   { key: "donjon", label: "Donjon" },
   { key: "avis-de-recherche", label: "Avis de recherche" },
   { key: "anomalie-temporelle", label: "Anomalie Temporelle" },
@@ -1540,6 +1541,9 @@ function wikiFillText(el, text) {
     if (ech) { list = null; table = null; el.appendChild(wikiExchangeTable(ech[1])); continue; }
     // "{table:left}" right before a table = left-aligned, wrapping cells (long multi-line texts).
     if (line === "{table:left}") { tableClass = " wiki-table-left"; continue; }
+    // "{table:roles}" = strengths of the classes: cells are "★★", "★", "(★★)", "E", "D", "E / D" or "-" (empty).
+    if (line === "{table:roles}") { tableClass = " wiki-table-roles"; continue; }
+    if (line === "{legende:roles}") { list = null; table = null; el.appendChild(wikiRolesLegend()); continue; }
     // "| a | b" lines form a table (first row = header, bold blue).
     if (line.startsWith("|")) {
       list = null;
@@ -1565,7 +1569,7 @@ function wikiFillText(el, text) {
         for (const part of c.split(/\s*<br>\s*/)) {
           const ln = document.createElement("div");
           ln.className = "wiki-cell-line";
-          wikiAppendInline(ln, part);
+          if (!tableClass.includes("roles") || !wikiAppendRole(ln, part)) wikiAppendInline(ln, part);
           cell.appendChild(ln);
         }
         tr.appendChild(cell);
@@ -1643,6 +1647,54 @@ function wikiFillText(el, text) {
     }
     wikiAppendInline(target, content);
   }
+}
+
+/** One mark of the "{table:roles}" table: gold stars (major role), silver star (decent role), E / D badges, "-" = nothing.
+ *  Parentheses (depends on the lineage) keep the colour of the text. False when `mark` is ordinary text. */
+function wikiAppendRole(target, mark) {
+  if (mark === "-") return true;
+  const stars = /^(\()?(★{1,2})\)?$/.exec(mark);
+  if (stars) {
+    const major = stars[2].length === 2;
+    const box = document.createElement("span");
+    box.className = `role-stars ${major ? "role-major" : "role-minor"}`;
+    box.setAttribute("role", "img");
+    const label = (major ? "Rôle majeur" : "Rôle correct") + (stars[1] ? ", selon la lignée" : "");
+    box.setAttribute("aria-label", label);
+    box.title = label;
+    if (stars[1]) box.append("(");
+    for (let i = 0; i < stars[2].length; i++) {
+      const star = document.createElement("i");
+      star.className = "role-star";
+      box.appendChild(star);
+    }
+    if (stars[1]) box.append(")");
+    target.appendChild(box);
+    return true;
+  }
+  if (!/^[ED]( \/ [ED])?$/.test(mark)) return false;
+  for (const letter of mark.split(" / ")) {
+    const badge = document.createElement("span");
+    badge.className = `role-badge role-badge-${letter.toLowerCase()}`;
+    badge.textContent = letter;
+    badge.title = letter === "E" ? "Érosion" : "Debuff";
+    target.appendChild(badge);
+  }
+  return true;
+}
+
+/** Legend of the "{table:roles}" table ("{legende:roles}"). */
+function wikiRolesLegend() {
+  const box = document.createElement("div");
+  box.className = "roles-legend";
+  for (const [mark, text] of [["★★", "Rôle majeur"], ["★", "Rôle correct"], ["( )", "Selon la lignée choisie"], ["E", "Érosion"], ["D", "Debuff"]]) {
+    const item = document.createElement("span");
+    item.className = "roles-legend-item";
+    if (!wikiAppendRole(item, mark)) item.append(Object.assign(document.createElement("span"), { textContent: mark }));
+    item.append(Object.assign(document.createElement("span"), { textContent: text }));
+    box.appendChild(item);
+  }
+  return box;
 }
 
 /** Table of every familier (or montilier): its cost, the monsters that drop the resource, where its exchange NPC stands.
@@ -1905,7 +1957,7 @@ async function renderWikiPage(key, slug) {
     const page = data.pages && data.pages[key];
     if (page && page.text) {
       const one = document.createElement("div");
-      one.className = "wiki-single-col";
+      one.className = "wiki-single-col" + (page.large ? " wiki-single-wide" : "");
       const col = document.createElement("section");
       col.className = "wiki-text-col";
       const body = document.createElement("div");
