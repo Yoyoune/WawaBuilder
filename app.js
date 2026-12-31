@@ -1541,7 +1541,7 @@ function wikiFillText(el, text) {
     if (ech) { list = null; table = null; el.appendChild(wikiExchangeTable(ech[1])); continue; }
     // "{table:left}" right before a table = left-aligned, wrapping cells (long multi-line texts).
     if (line === "{table:left}") { tableClass = " wiki-table-left"; continue; }
-    // "{table:roles}" = strengths of the classes: cells are "★★", "★", "(★★)", "E", "D", "E / D" or "-" (empty).
+    // "{table:roles}" = strengths of the classes: cells are "★★", "★", "(★★)", "★(★)", "E", "D", "E / D" or "-" (empty).
     if (line === "{table:roles}") { tableClass = " wiki-table-roles"; continue; }
     if (line === "{legende:roles}") { list = null; table = null; el.appendChild(wikiRolesLegend()); continue; }
     // "| a | b" lines form a table (first row = header, bold blue).
@@ -1653,6 +1653,23 @@ function wikiFillText(el, text) {
  *  Parentheses (depends on the lineage) keep the colour of the text. False when `mark` is ordinary text. */
 function wikiAppendRole(target, mark) {
   if (mark === "-") return true;
+  // "★(★)" = decent role, major one with one of the lineages: a silver star, then a gold star in parentheses.
+  if (mark === "★(★)") {
+    const box = document.createElement("span");
+    box.className = "role-stars";
+    box.setAttribute("role", "img");
+    box.title = "Rôle correct, majeur selon la lignée";
+    box.setAttribute("aria-label", box.title);
+    const star = (kind) => {
+      const el = document.createElement("span");
+      el.className = kind;
+      el.appendChild(document.createElement("i")).className = "role-star";
+      return el;
+    };
+    box.append(star("role-minor"), "(", star("role-major"), ")");
+    target.appendChild(box);
+    return true;
+  }
   const stars = /^(\()?(★{1,2})\)?$/.exec(mark);
   if (stars) {
     const major = stars[2].length === 2;
