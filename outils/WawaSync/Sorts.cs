@@ -187,13 +187,15 @@ public sealed partial class Sorts
         /// <summary>Turns before the effect applies (EffectsJson "delay"): Cire Momore's grade-1 « Tue la cible » on every
         /// enemy has 24, a time limit and not an instant kill.</summary>
         public int Delai;
+        /// <summary>Rows with a chance ("random") of the same group: the cast draws one of them.</summary>
+        public bool AuHasard; public int Groupe;
         public string Masque = "", Declencheurs = "";
         public bool EstVisible => (Flags & Visible) != 0;
     }
 
     sealed class Grade
     {
-        public int Numero, Niveau, Pa, PoMin, PoMax, Flags, LancersTour, LancersCible, Cumul, Critique;
+        public int SortId, Numero, Niveau, Pa, PoMin, PoMax, Flags, LancersTour, LancersCible, Cumul, Critique;
         public bool EnLigne, EnDiagonale;
         public List<Brut> Effets = new(), Critiques = new();
     }
@@ -280,6 +282,10 @@ public sealed partial class Sorts
 
             // ---------- lineages (Lignees.cs) ----------
             var lignees = LigneesBuilder(classes, icones);
+
+            // ---------- the hits of the sub-spells (SousSorts.cs) ----------
+            foreach (var c in classes) foreach (var s in c.Spells) { SousEffets(s); SousEffets(s.Variant); }
+            RapportSousSorts();
 
             // ---------- write ----------
             var json = new JsonSerializerOptions { DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull, Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
@@ -378,6 +384,7 @@ public sealed partial class Sorts
             ObtainLevel = gs[0].Niveau,
         };
         foreach (var g in gs) s.Grades.Add(GradeBuilder(g, g.Effets, g.Critiques, false));
+        if (alternatives.Count > 0) { Detail($"  AUDIT {sortId} {nom} : {alternatives[^1]}"); alternatives.Clear(); }
         return s;
     }
 
@@ -386,6 +393,7 @@ public sealed partial class Sorts
         var vusN = new HashSet<(int, int)>();
         var effetsN = Afficher(normaux, vusN, 0, suivreSorts, out var zonesN);
         var effetsC = critiques.Count > 0 ? Afficher(critiques, new HashSet<(int, int)>(), 0, suivreSorts, out _) : new List<EffetSortie>();
+        MarquerLesAlternatives(g.SortId, effetsN, zonesN);
         return new GradeSortie
         {
             MinPlayerLevel = g.Niveau,
@@ -629,7 +637,7 @@ public sealed partial class Sorts
             {
                 var g = new Grade
                 {
-                    Numero = Int(r, 0), Niveau = Int(r, 1), Pa = Int(r, 2), PoMin = Int(r, 3), PoMax = Int(r, 4),
+                    SortId = sortId, Numero = Int(r, 0), Niveau = Int(r, 1), Pa = Int(r, 2), PoMin = Int(r, 3), PoMax = Int(r, 4),
                     EnLigne = Int(r, 5) != 0, EnDiagonale = Int(r, 6) != 0, Flags = Int(r, 7), LancersTour = Int(r, 8),
                     LancersCible = Int(r, 9), Cumul = Int(r, 10), Critique = Int(r, 11),
                 };
@@ -652,7 +660,8 @@ public sealed partial class Sorts
             var b = new Brut
             {
                 EffectId = IntJ(e, "effectId"), Flags = IntJ(e, "m_flags"), DiceNum = IntJ(e, "diceNum"), DiceSide = IntJ(e, "diceSide"),
-                Value = IntJ(e, "value"), Duration = IntJ(e, "duration"), Delai = IntJ(e, "delay"),
+                Value = IntJ(e, "value"), Duration = IntJ(e, "duration"), Delai = IntJ(e, "delay"), Groupe = IntJ(e, "group"),
+                AuHasard = e.TryGetProperty("random", out var h) && h.ValueKind == JsonValueKind.Number && h.GetDouble() > 0,
                 Masque = e.TryGetProperty("targetMask", out var m) && m.ValueKind == JsonValueKind.String ? m.GetString() : "",
                 Declencheurs = e.TryGetProperty("triggers", out var t) && t.ValueKind == JsonValueKind.String ? t.GetString() : "",
             };
@@ -775,6 +784,8 @@ public sealed class GradeSortie
     [JsonPropertyName("maxStack")] public int MaxStack { get; set; }
     [JsonPropertyName("effects")] public List<EffetSortie> Effects { get; set; } = new();
     [JsonPropertyName("criticalEffects")] public List<EffetSortie> CriticalEffects { get; set; } = new();
+    /// <summary>The hits of the spells it casts (SousSorts.cs), each with the note that says when it happens.</summary>
+    [JsonPropertyName("subEffects")] public List<SousEffetSortie> SubEffects { get; set; }
     [JsonPropertyName("zone")] public ZoneSortie Zone { get; set; }
 }
 

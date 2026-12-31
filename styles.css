@@ -760,6 +760,13 @@ body.wiki-mode .layout { display: none; }
 .atelier-send-btn:hover { border-color: var(--accent); background: var(--panel-alt); }
 .atelier-send-btn img { width: 12px; height: 12px; display: block; }
 
+/* familiers and montiliers: the resources their exchange NPC asks, right of the atelier button */
+.exchange-cost { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; }
+.exchange-cost-item { display: inline-flex; align-items: center; gap: 2px; font-size: 12px; font-weight: 600; color: var(--text); white-space: nowrap; }
+.exchange-cost-item img { width: 20px; height: 20px; object-fit: contain; display: block; }
+.set-badge .exchange-cost-item { font-size: 13px; }
+.set-badge .exchange-cost-item img { width: 24px; height: 24px; }
+
 .slot .remove-btn {
   position: absolute;
   top: 2px;
@@ -1789,7 +1796,10 @@ body.mobile-mode .value-menu-option { padding: 9px 0; }
   font-size: 15px;
 }
 .stat-row .stat-icon { margin-right: 5px; }
-.stat-icon-svg { vertical-align: -2px; }
+.stat-row .stat-icon-img { width: 18px; height: 18px; }
+/* inside a line of text aligned on its baseline: brought down to the middle of the letters */
+.stat-icon .stat-icon-img { position: relative; top: 3px; }
+.stat-icon-img { width: 16px; height: 16px; object-fit: contain; vertical-align: -3px; }
 .stat-row .val.pos { color: var(--text-dim); }
 .stat-row .val.neg { color: var(--negative); }
 .stat-empty { color: var(--text-dim); font-size: 15px; }
@@ -1894,6 +1904,14 @@ body.mobile-mode .value-menu-option { padding: 9px 0; }
 .damage-regain-note { font-size: 12px; font-weight: 400; color: var(--text-dim); white-space: nowrap; }
 .damage-total-row { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.12); }
 .damage-total-row .damage-two-col-line { font-size: 16px; font-weight: 700; }
+/* The hits a card's own effect lines do not show (traps, poisons, bombs, summons...): one note per case, its values under it. */
+.damage-no-total { margin-top: 8px; font-size: 12px; font-style: italic; color: var(--text-dim); }
+.damage-sub { margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.12); display: flex; flex-direction: column; gap: 8px; }
+.damage-sub:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.damage-sub-note { font-size: 12px; line-height: 1.3; color: var(--text-dim); margin-bottom: 3px; }
+/* phone width: the "( heart 23 à 26)" of a life steal goes under its value instead of widening the card */
+body.mobile-mode .damage-two-col-line { flex-wrap: wrap; row-gap: 0; }
+body.mobile-mode .damage-two-col { gap: 10px; }
 
 .spell-card-params {
   display: grid;

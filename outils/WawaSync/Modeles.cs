@@ -15,6 +15,8 @@ public sealed class EffetSortie
     [JsonPropertyName("max")] public int? Max { get; set; }
     [JsonPropertyName("diceNum")] public int? DiceNum { get; set; }
     [JsonPropertyName("diceSide")] public int? DiceSide { get; set; }
+    /// <summary>A spell's hit that never adds up with another line of its card (SousSorts.cs).</summary>
+    [JsonPropertyName("alternative")] public bool? Alternative { get; set; }
 }
 
 public sealed class ConditionSortie

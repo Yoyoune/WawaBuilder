@@ -315,82 +315,41 @@ const STAT_ORDER = [
   "Soins", "Pods",
 ];
 
-// Small visual icon shown before each stat name in "Statistiques totales". Emoji
-// can't be recolored, so exact colors (a blue star, a solid red shield, a shield
-// with only its outline red, a purple square with a white arrow inside...) are
-// built as tiny inline SVGs instead, using the same palette as the rest of the UI.
-const ICON_BLUE = "#5b9bd5", ICON_GREEN = "#6fbf73", ICON_GREEN_DARK = "#3d7a42", ICON_RED = "#d9686b",
-  ICON_PURPLE = "#b07cd6", ICON_WHITE = "#e8e8e8", ICON_BROWN = "#a97c50", ICON_GRAY = "#8a8a8a", ICON_YELLOW = "#f2c94c";
-const ELEMENT_COLORS = { "Terre": ICON_BROWN, "Feu": ICON_RED, "Eau": ICON_BLUE, "Air": ICON_GREEN, "Neutre": ICON_WHITE };
-
-const ICON_SHAPES = {
-  star: c => `<polygon points="12,2 14.9,9.1 22.5,9.5 16.5,14.3 18.6,21.5 12,17.3 5.4,21.5 7.5,14.3 1.5,9.5 9.1,9.1" fill="${c}"/>`,
-  triangleRight: c => `<polygon points="6,3 20,12 6,21" fill="${c}"/>`,
-  triangleLeft: c => `<polygon points="18,3 4,12 18,21" fill="${c}"/>`,
-  spiral: c => `<path d="M12 3 a9 9 0 1 0 8.5 12 M12 3 a5.3 5.3 0 1 1 -4.8 7.5" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round"/>`,
-  arrowSmall: c => `<polygon points="6,9.5 13,9.5 13,7 18,12 13,17 13,14.5 6,14.5" fill="${c}"/>`,
-  cross: c => `<path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z" fill="${c}"/>`,
-  shield: c => `<path d="M12 2 L20 5.5 V11 C20 16.5 16.8 20.5 12 22 C7.2 20.5 4 16.5 4 11 V5.5 Z" fill="${c}"/>`,
-  shieldOutline: c => `<path d="M12 2 L20 5.5 V11 C20 16.5 16.8 20.5 12 22 C7.2 20.5 4 16.5 4 11 V5.5 Z" fill="none" stroke="${c}" stroke-width="1.8"/>`,
-  exclam: c => `<rect x="11.1" y="6.5" width="1.8" height="7" rx="0.9" fill="${c}"/><rect x="11.1" y="15.3" width="1.8" height="2" rx="0.9" fill="${c}"/>`,
-  square: c => `<rect x="2.5" y="2.5" width="19" height="19" rx="4" fill="${c}"/>`,
+// The icon of each statistic is the game's own (2026-12-31 user request): icons/effets/<key>.png are the pictures the
+// Dofus 3 client writes in its texts, and data/icones.json says which one it gives to each effect id (GAME_ICONS).
+// Both come from "WawaSync --icones-jeu". A name with no effect id (Statistiques totales, spell parameters...) uses this
+// table, which follows the same pairs.
+let GAME_ICONS = {};
+const ELEMENT_ICON_KEYS = { "Terre": "terre", "Feu": "feu", "Eau": "eau", "Air": "air", "Neutre": "neutre", "Meilleur élément": "multiElement" };
+const STAT_ICON_KEYS = {
+  "PA": "pa", "PM": "pm", "Portée": "po", "Invocations": "invocation",
+  "Vitalité": "pv", "% Vitalité": "pv", "% PV": "pv", "Sagesse": "sagesse",
+  "Force": "terre", "Intelligence": "feu", "Chance": "eau", "Agilité": "air", "Puissance": "puissance",
+  "Dommages": "dommages", "(dommages)": "dommages", "Dommages Critiques": "dmgCritique", "Dommages Poussée": "dmgPoussee",
+  "Dommages Pièges": "piege", "Puissance (pièges)": "piegePuissance", "Dommages Renvoyés": "renvoi",
+  "% Dommages mêlée": "dmgMelee", "% Dommages distance": "dmgDistance", "% Dommages d'armes": "dmgArme",
+  "% Dommages aux sorts": "dmgSort", "Puissance Armes": "dmgArme", "% Critique": "critique",
+  "Résistance Critiques": "resCrit", "Résistance Poussée": "resPoussee",
+  "% Résistance": "resMultiElement", "% Résistance mêlée": "resMelee", "% Résistance distance": "resDistance",
+  "% Résistance aux sorts": "resSort", "% Résistance aux armes": "resArme",
+  "Initiative": "initiative", "Prospection": "pp", "Pods": "pod", "Fuite": "fuite", "Tacle": "tacle",
+  "Esquive PA": "esquivePA", "Esquive PM": "esquivePM", "Retrait PA": "retraitPA", "Retrait PM": "retraitPM",
+  "(Retrait PA)": "retraitPA", "(Retrait PM)": "retraitPM", "(Vole PA)": "pa", "(Vole PM)": "pm",
+  "Soins": "soin", "(PV rendus)": "soin", "(Repousse de case)": "dmgPoussee", "(Attire de case)": "attirer",
 };
 
-function svg(...parts) {
-  return `<svg viewBox="0 0 24 24" width="13" height="13" class="stat-icon-svg">${parts.join("")}</svg>`;
+/** <img> of one of the game's text icons ("" without key). */
+function gameIcon(key) {
+  return key ? `<img class="stat-icon-img" src="icons/effets/${key}.png" alt="" width="16" height="16">` : "";
 }
 
-const STAT_ICON_SVG = {
-  "PA": svg(ICON_SHAPES.star(ICON_BLUE)),
-  "PM": svg(ICON_SHAPES.star(ICON_GREEN_DARK)),
-  "Sagesse": svg(ICON_SHAPES.spiral(ICON_PURPLE)),
-  "Fuite": svg(ICON_SHAPES.triangleRight(ICON_GREEN)),
-  "Tacle": svg(ICON_SHAPES.triangleLeft(ICON_GREEN)),
-  "Esquive PA": svg(ICON_SHAPES.triangleRight(ICON_BLUE)),
-  "Esquive PM": svg(ICON_SHAPES.triangleRight(ICON_GREEN_DARK)),
-  "Retrait PA": svg(ICON_SHAPES.triangleLeft(ICON_BLUE)),
-  "Retrait PM": svg(ICON_SHAPES.triangleLeft(ICON_GREEN_DARK)),
-  "(Retrait PA)": svg(ICON_SHAPES.triangleLeft(ICON_BLUE)),
-  "Soins": svg(ICON_SHAPES.cross(ICON_RED)),
-  "Dommages Poussée": svg(ICON_SHAPES.square(ICON_PURPLE), ICON_SHAPES.arrowSmall(ICON_WHITE)),
-  "Résistance Poussée": svg(ICON_SHAPES.shield(ICON_PURPLE), ICON_SHAPES.arrowSmall(ICON_WHITE)),
-  "Résistance Critiques": svg(ICON_SHAPES.shieldOutline(ICON_RED), ICON_SHAPES.exclam(ICON_RED)),
-  "% Résistance mêlée": svg(ICON_SHAPES.shield(ICON_GRAY)),
-  "% Résistance distance": svg(ICON_SHAPES.shield(ICON_GRAY)),
-};
-
 function statIcon(label) {
-  if (STAT_ICON_SVG[label]) return STAT_ICON_SVG[label];
-
-  if (label.includes("Résistance")) {
-    for (const [element, color] of Object.entries(ELEMENT_COLORS)) {
-      if (label.includes(element)) return svg(ICON_SHAPES.shield(color));
-    }
-    return svg(ICON_SHAPES.shield(ICON_GRAY));
-  }
-
-  const isDamage = label.startsWith("(dommages") || label.startsWith("(vol") || label.startsWith("Dommages ");
-  if (isDamage) {
-    for (const [element, color] of Object.entries(ELEMENT_COLORS)) {
-      if (label.includes(element)) return svg(ICON_SHAPES.square(color));
-    }
-  }
-
-  const EMOJI_FALLBACK = {
-    "Portée": "👁️", "Invocations": "🐗", "Vitalité": "❤️", "Chance": "💧",
-    "Intelligence": "🔥", "Agilité": "🍃", "Force": "🟤", "Puissance": "⚡",
-    "Dommages": "✨", "Dommages Critiques": "🎯", "Dommages Pièges": "🪤", "Puissance (pièges)": "🪤",
-    "% Dommages mêlée": "👊", "% Dommages distance": "🏹", "% Dommages d'armes": "⚔️", "% Dommages aux sorts": "⭐",
-    "% Critique": "❗", "Initiative": "🪶", "Prospection": "🔍",
-    "Pods": "🎒", "(PV rendus)": "❤️", "(dommages)": "✨",
-  };
-  if (EMOJI_FALLBACK[label]) return EMOJI_FALLBACK[label];
-
-  const ELEMENT_EMOJI = { "Terre": "🟤", "Feu": "🔥", "Eau": "💧", "Air": "🍃", "Neutre": "⚪" };
-  for (const [element, icon] of Object.entries(ELEMENT_EMOJI)) {
-    if (label.includes(element)) return icon;
-  }
-  return "";
+  if (STAT_ICON_KEYS[label]) return gameIcon(STAT_ICON_KEYS[label]);
+  // "% Résistance Terre", "Dommages Feu", "(vol Eau)", "(soins Meilleur élément)"...
+  const m = /^\(?(% Résistance|Résistance|Dommages|dommages|vol|soins) (Terre|Feu|Eau|Air|Neutre|Meilleur élément)\)?$/.exec(label);
+  if (!m) return "";
+  if (!m[1].includes("Résistance")) return gameIcon(ELEMENT_ICON_KEYS[m[2]]);
+  return m[2] === "Meilleur élément" ? gameIcon("resMultiElement") : gameIcon("res" + m[2]);
 }
 
 // Namespaced "wawabuilder-..." on purpose: WawaBuilder, the 2.51 builder and the 2.73 builder
@@ -515,7 +474,7 @@ let BREEDS = [];
 async function main() {
   // items/sets are rewritten by every Jondo sync (Synchroniser-Jondo.cmd): "no-cache" makes the browser
   // revalidate them (cheap 304 when unchanged) instead of showing a stale copy for up to 10 min after a publish.
-  const [items, sets, breeds, drops, petLevels] = await Promise.all([
+  const [items, sets, breeds, drops, petLevels, gameIcons] = await Promise.all([
     fetch("data/items.json", { cache: "no-cache" }).then(r => r.json()),
     fetch("data/sets.json", { cache: "no-cache" }).then(r => r.json()),
     fetch("data/spells.json", { cache: "no-cache" }).then(r => r.json()),
@@ -523,10 +482,13 @@ async function main() {
     fetch("data/drops.json", { cache: "no-cache" }).then(r => r.json()).catch(() => null),
     // bonuses of the familiers, montiliers and mounts at each level; without it they stay at level 100
     fetch("data/familiers.json", { cache: "no-cache" }).then(r => r.json()).catch(() => null),
+    // the game's own icon of each effect; without it the lines keep the icon of the statistic they name
+    fetch("data/icones.json", { cache: "no-cache" }).then(r => r.json()).catch(() => null),
   ]);
   BREEDS = breeds;
   if (drops) DROPS = drops;
   if (petLevels) PET_LEVELS = petLevels;
+  if (gameIcons) GAME_ICONS = gameIcons.effets;
 
   ITEMS = items;
   const labelSet = new Set();
@@ -1495,7 +1457,7 @@ function renderComparison() {
   for (const [label, valueA, valueB] of sorted) {
     const row = document.createElement("div");
     row.className = "compare-row";
-    row.innerHTML = `<span>${escapeHtml(label)}</span><span class="${cellClass(valueA, valueB)}">${fmt(valueA)}</span><span class="${cellClass(valueB, valueA)}">${fmt(valueB)}</span>`;
+    row.innerHTML = `<span>${statIcon(label)} ${escapeHtml(label)}</span><span class="${cellClass(valueA, valueB)}">${fmt(valueA)}</span><span class="${cellClass(valueB, valueA)}">${fmt(valueB)}</span>`;
     resultEl.appendChild(row);
   }
 }
@@ -1749,7 +1711,7 @@ function wikiAppendInline(target, content) {
 
 /** One entry's page: dungeons get two titled columns (the dungeon / Succès), other entries a single column. */
 function renderWikiEntry(root, catKey, entry) {
-  document.title = `${entry.name} — Wiki Askawawa 2.73`;
+  document.title = `${entry.name} — Wiki WawaBuilder`;
   // Dungeon pages have no separate header: the left column's title is the dungeon name.
   if (catKey !== "donjon") {
     const head = document.createElement("div");
@@ -1919,7 +1881,7 @@ function openWikiEntryModal(entry, catKey) {
     body.appendChild(col);
   }
   body.scrollTop = 0;
-  document.title = `${entry.name} — Wiki Askawawa 2.73`;
+  document.title = `${entry.name} — Wiki WawaBuilder`;
   document.getElementById("wikiEntryOverlay").classList.remove("hidden");
 }
 
@@ -2044,7 +2006,7 @@ function applyWikiRoute() {
   }
   // An entry page sets its own title once its data is loaded (renderWikiEntry).
   const tranche = page ? wikiRouteTranche(page.key, slug) : 0;
-  document.title = page ? `${page.label}${tranche ? ` ${tranche}` : ""} — Wiki Askawawa 2.73` : "WawaBuilder";
+  document.title = page ? `${page.label}${tranche ? ` ${tranche}` : ""} — Wiki WawaBuilder` : "WawaBuilder";
 }
 
 function initWikiMenu() {
@@ -2297,6 +2259,8 @@ function renderSlotEl(uiSlot) {
       addItemToAtelier(item.id);
     });
     actionRow.appendChild(atelierBtn);
+    const cost = exchangeCostEl(item);
+    if (cost) actionRow.appendChild(cost);
 
     el.appendChild(actionRow);
 
@@ -2681,6 +2645,8 @@ function renderItemCard(item, isEquipped, charLevel) {
     addItemToAtelier(item.id);
   });
   actions.appendChild(atelierBtn);
+  const cost = exchangeCostEl(item);
+  if (cost) actions.appendChild(cost);
 
   if (set) {
     const previewBtn = document.createElement("button");
@@ -3315,35 +3281,9 @@ function isWeaponBlockEffect(label) {
   return l.startsWith("(") || l === "- PM";
 }
 
-// Weapon/spell damage & lifesteal lines use the same icon as the matching elemental
-// characteristic instead of a distinct "damage" icon (e.g. Feu damage/vol -> the
-// Intelligence icon) - only in effect descriptions, not in "Statistiques totales"
-// (which keeps its own damage-square icon, see statIcon()).
-const ELEMENT_TO_CHARACTERISTIC = { "Terre": "Force", "Feu": "Intelligence", "Eau": "Chance", "Air": "Agilité" };
-
-// Weapon on-hit lines that act like a characteristic get that characteristic's icon (2026-12-14 user requests) :
-// AP/MP steal and the weapon's own "-1 PM" (effect 127, label "- PM" like the -PM malus 169, so told apart by id)
-// use the Retrait PA / Retrait PM icons (as "(Retrait PA)" already did), pushback the Dommages Poussée icon,
-// best-element damage/steal the Puissance icon.
-const WEAPON_LINE_ICON = {
-  "(Vole PM)": "Retrait PM", "(Vole PA)": "Retrait PA", "(Retrait PM)": "Retrait PM", "(Repousse de case)": "Dommages Poussée", "(Attire de case)": "Initiative",
-  "(dommages Meilleur élément)": "Puissance", "(vol Meilleur élément)": "Puissance",
-};
-const WEAPON_EFFECT_ID_ICON = { 127: "Retrait PM", 77: "Retrait PM", 84: "Retrait PA", 101: "Retrait PA", 5: "Dommages Poussée", 6: "Initiative", 2822: "Puissance", 2828: "Puissance" };
-
+/** Icon of an effect line: the one the client gives to that effect id, else the one of the statistic it names. */
 function effectLineIcon(label, effectId) {
-  if (effectId !== undefined && WEAPON_EFFECT_ID_ICON[effectId]) return statIcon(WEAPON_EFFECT_ID_ICON[effectId]);
-  if (WEAPON_LINE_ICON[(label || "").trim()]) return statIcon(WEAPON_LINE_ICON[(label || "").trim()]);
-  // Raw effect labels carry their own sign ("- Initiative", "- Tacle") - strip it so
-  // lookups match the unsigned keys in STAT_ICON_SVG/EMOJI_FALLBACK (e.g. "Initiative").
-  label = stripSign(label || "");
-  const isDamage = label.startsWith("(dommages") || label.startsWith("(vol") || label.startsWith("(soins") || label.startsWith("Dommages ");
-  if (isDamage) {
-    for (const [element, characteristic] of Object.entries(ELEMENT_TO_CHARACTERISTIC)) {
-      if (label.includes(element)) return statIcon(characteristic);
-    }
-  }
-  return statIcon(label);
+  return gameIcon(GAME_ICONS[effectId]) || statIcon(stripSign(label || ""));
 }
 
 function effectLineHtml(effect) {
@@ -3353,7 +3293,7 @@ function effectLineHtml(effect) {
   return `<span class="eff-line${effect.fm ? " eff-fm" : ""}">${iconHtml}${effectHtml(effect)}</span>`;
 }
 
-const SPECIAL_SPELL_STAR_ICON = svg(ICON_SHAPES.star(ICON_YELLOW));
+const SPECIAL_SPELL_STAR_ICON = gameIcon("dmgSort");
 
 function specialSpellLineHtml(name, description) {
   if (!description) return "";
@@ -3431,8 +3371,8 @@ function effectsGridHtml(effects, options) {
 }
 
 // Askawawa 2.73's effects_templates text uses the singular "Dommage"/"Invocation"/"Pod"/"Soin"
-// where this server's 2.51 data (and every hardcoded lookup below - STAT_ORDER, STAT_ICON_SVG,
-// EMOJI_FALLBACK, combinedStats.get(...) calls for push/critical damage, etc.) expects the
+// where this server's 2.51 data (and every hardcoded lookup below - STAT_ORDER, STAT_ICON_KEYS,
+// combinedStats.get(...) calls for push/critical damage, etc.) expects the
 // plural form. Canonicalizing here, at the one chokepoint every label lookup already goes
 // through, fixes icons AND the stat aggregation (push/critical damage bonuses) in one place
 // instead of duplicating this map at every call site.
@@ -3775,7 +3715,85 @@ function computeSpellGradeDamageSimulation(grade, simOpts) {
   });
   const pushLine = pushDamageLine(grade.effects, combined, getCharLevel());
   if (pushLine) lines.push(pushLine);
-  return { critRate, hasCritVariant, lines };
+  // Lines that never land together on one target ("alternative": WawaSync's SousSorts.cs): the same roll is written once, and no total.
+  const seen = new Set();
+  const kept = lines.filter(l => {
+    if (!l.effect.alternative) return true;
+    const id = [l.effect.label, l.base.min, l.base.max, l.critEffect.label, l.baseCritical.min, l.baseCritical.max].join("|");
+    return !seen.has(id) && seen.add(id);
+  });
+  const noTotal = kept.filter(l => l.effect.alternative).length > 1;
+  return { critRate, hasCritVariant, lines: kept, noTotal, subLines: subEffectLines(grade, combined, opts, simOpts, hasCritVariant) };
+}
+
+/**
+ * The hits a card does not show by itself (grade.subEffects, written by WawaSync's SousSorts.cs): traps of an ultimate, growing poison,
+ * bomb, turret, summon... each with a note that says when it happens. Same formulas as the card's own lines, except that:
+ *  - a summon hits with its own characteristics (summon): its base grows by 1% per level of the character, and an Osamodas' creature
+ *    (share) also takes a part of the character's own Power, damage and characteristic;
+ *  - "mult" is a percentage of the final amount (bomb combo, hit reduced by half);
+ *  - "triggered" hits come later, without the critical hit of the cast.
+ * Never part of the card's total: they depend on the situation.
+ */
+const SUMMON_ELEMENTS = ["Terre", "Feu", "Eau", "Air"];
+function summonStats(summon, combined, level) {
+  const stats = new Map();
+  const share = (summon.share || 0) / 100;
+  SUMMON_ELEMENTS.forEach((el, i) => {
+    const elementShare = summon.share ? (summon.elementShare[i] || 0) / 100 : 0;
+    const own = Math.floor((summon.base[i] || 0) * (100 + level) / 100) + (summon.bonus[i] || 0);
+    const characteristic = DAMAGE_ELEMENT_CHARACTERISTIC[el];
+    stats.set(characteristic, own + Math.floor((combined.get(characteristic) || 0) * elementShare));
+    stats.set(`Dommages ${el}`, Math.floor((combined.get(`Dommages ${el}`) || 0) * elementShare));
+  });
+  stats.set("Puissance", (summon.power || 0) + Math.floor((combined.get("Puissance") || 0) * share));
+  stats.set("Dommages", Math.floor((combined.get("Dommages") || 0) * share));
+  return stats;
+}
+
+function subEffectLines(grade, combined, opts, simOpts, cardCanCrit) {
+  const level = getCharLevel();
+  const out = [];
+  for (const sub of grade.subEffects || []) {
+    if ((sub.levelMin && level < sub.levelMin) || (sub.levelMax && level > sub.levelMax)) continue;
+    const stats = sub.summon ? summonStats(sub.summon, combined, level) : combined;
+    const own = sub.summon ? { isMelee: opts.isMelee, isWeaponAttack: false } : opts;
+    const effect = { effectId: sub.effectId, label: sub.label, min: sub.min, max: sub.max };
+    const parsed = damageRollLines([effect], null)[0];
+    if (!parsed) continue;
+    const { kind } = parsed;
+    let { element } = parsed;
+    if (sub.summon && element && element.startsWith("Meilleur")) {
+      // its best element: the highest result, not the character's best bonus
+      element = SUMMON_ELEMENTS.map(el => ({ el, v: simulateDamageLine(effect, el, stats, false, own).max })).reduce((a, b) => (b.v > a.v ? b : a)).el;
+    }
+    const scale = v => ({ min: Math.floor(v.min * (sub.mult || 100) / 100), max: Math.floor(v.max * (sub.mult || 100) / 100) });
+    const compute = (e, crit) => scale(kind === "regen" ? simulateHealLine(e, stats, element, sub.summon ? null : simOpts) : simulateDamageLine(e, element, stats, crit, own));
+    const canCrit = !sub.triggered && (sub.own || sub.critMax !== undefined || cardCanCrit);
+    const critEffect = sub.critMax !== undefined ? { ...effect, min: sub.critMin, max: sub.critMax } : effect;
+    out.push({
+      note: sub.note, canCrit, effect, critEffect, element, kind, critElement: element, critKind: kind,
+      base: scale(effect), baseCritical: scale(critEffect), normal: compute(effect, false), critical: compute(critEffect, true),
+    });
+  }
+  return out;
+}
+
+function subEffectsHtml(sim, mode) {
+  const lines = sim.subLines || [];
+  if (lines.length === 0) return "";
+  const groups = [];
+  for (const l of lines) {
+    const last = groups[groups.length - 1];
+    if (last && last.note === l.note && last.canCrit === l.canCrit) last.lines.push(l);
+    else groups.push({ note: l.note, canCrit: l.canCrit, lines: [l] });
+  }
+  const column = (g, key) => `<div class="damage-two-col-col">${g.lines.map(l => damageLineHtml(l, key)).join("")}</div>`;
+  // The card has no damage of its own: the two columns get their titles here (critical lines are the gold ones).
+  const titles = sim.lines.length === 0 && groups.some(g => g.canCrit)
+    ? '<div class="damage-two-col"><div class="damage-two-col-col"><h4>Dégâts non critiques</h4></div><div class="damage-two-col-col"><h4>Dégâts critiques</h4></div></div>' : "";
+  return `<div class="damage-sub">${titles}${groups.map(g => `<div class="damage-sub-group"><div class="damage-sub-note">${escapeHtml(g.note)}</div>
+    <div class="damage-two-col">${column(g, mode === "base" ? "base" : "normal")}${g.canCrit ? column(g, mode === "base" ? "baseCritical" : "critical") : ""}</div></div>`).join("")}</div>`;
 }
 
 function damageLineHtml(line, key) {
@@ -3796,7 +3814,7 @@ function damageLineHtml(line, key) {
     // Vol de vie: the caster only actually regains half of the damage dealt on this line.
     const halfMin = Math.floor(v.min / 2);
     const halfMax = Math.floor(v.max / 2);
-    regainNote = ` <span class="damage-regain-note">(❤️ ${halfMin} à ${halfMax})</span>`;
+    regainNote = ` <span class="damage-regain-note">(${gameIcon("pv")} ${halfMin} à ${halfMax})</span>`;
   }
   return `<span class="damage-two-col-line${isCrit ? " critical" : ""}">${kindLabel}${icon ? `<span class="stat-icon">${icon}</span>` : ""}${valueText}${regainNote}</span>`;
 }
@@ -3835,6 +3853,7 @@ function damageTwoColumnHtml(sim, mode) {
  */
 function damageTotalHtml(sim, mode) {
   if (sim.lines.length === 0) return "";
+  if (sim.noTotal) return '<div class="damage-no-total">Ces lignes ne s\'appliquent pas toutes en même temps : pas de total.</div>';
   const key1 = mode === "base" ? "base" : "normal";
   let min1 = 0, max1 = 0;
   for (const l of sim.lines) {
@@ -3861,7 +3880,9 @@ function damageTotalHtml(sim, mode) {
  * on click. Call wireDamageToggle(cardEl) once the returned HTML is in the DOM.
  */
 function damageSectionHtml(sim) {
-  if (sim.lines.length === 0) return "";
+  const hasSub = (sim.subLines || []).length > 0;
+  if (sim.lines.length === 0 && !hasSub) return "";
+  const content = mode => (sim.lines.length > 0 ? damageTwoColumnHtml(sim, mode) + damageTotalHtml(sim, mode) : "") + subEffectsHtml(sim, mode);
   return `
     <div class="damage-toggle-row">
       <div class="damage-toggle-buttons">
@@ -3869,8 +3890,8 @@ function damageSectionHtml(sim) {
         <button type="button" class="damage-toggle-btn" data-mode="base">Base</button>
       </div>
     </div>
-    <div class="damage-content" data-mode="reel">${damageTwoColumnHtml(sim, "reel")}${damageTotalHtml(sim, "reel")}</div>
-    <div class="damage-content hidden" data-mode="base">${damageTwoColumnHtml(sim, "base")}${damageTotalHtml(sim, "base")}</div>
+    <div class="damage-content" data-mode="reel">${content("reel")}</div>
+    <div class="damage-content hidden" data-mode="base">${content("base")}</div>
   `;
 }
 
@@ -4159,7 +4180,7 @@ function createStatFilterChipGroup(stat) {
   const chip = document.createElement("button");
   chip.type = "button";
   chip.className = "filter-chip" + (existing ? " active" : "");
-  chip.textContent = stat;
+  chip.innerHTML = `${statIcon(stat)} ${escapeHtml(stat)}`;
   group.appendChild(chip);
 
   const valueBox = document.createElement("div");
@@ -4863,7 +4884,7 @@ function renderCharacteristicPointsGrid() {
     const field = document.createElement("label");
     field.className = "parchotage-field parchotage-field-points";
     const span = document.createElement("span");
-    span.textContent = stat;
+    span.innerHTML = `<span class="stat-icon">${statIcon(stat)}</span>${escapeHtml(stat)}`;
     const input = document.createElement("input");
     input.type = "number";
     input.min = 0;
@@ -5211,6 +5232,23 @@ function dropMonsterNames(ids) {
   return [...new Set(ids.map(id => DROPS.monstres[id] || `Monstre ${id}`))];
 }
 
+/** What the exchange NPC of a familier or montilier asks, "icon × quantity", next to the atelier button; null for any other item. */
+function exchangeCostEl(item) {
+  const src = (DROPS.objets[item.id] || []).find(s => s.s === "echange");
+  if (!src) return null;
+  const cost = document.createElement("span");
+  cost.className = "exchange-cost";
+  for (const [id, name, count] of src.x) {
+    const from = DROPS.ressources[id];
+    const part = document.createElement("span");
+    part.className = "exchange-cost-item";
+    part.title = `${count} × ${name}\nÀ échanger auprès de ${src.p}, ${src.l}${from ? `\nObtenu sur : ${dropMonsterNames(from).join(", ")}` : ""}`;
+    part.innerHTML = `<img src="icons/ressources/${id}.png" alt="${escapeHtml(name)}"><span>${count}</span>`;
+    cost.appendChild(part);
+  }
+  return cost;
+}
+
 /** How an item is obtained, one entry per source: { who, rate, details }. */
 function itemSources(item) {
   const sources = (DROPS.objets[item.id] || []).map(src => {
@@ -5503,7 +5541,7 @@ function renderPaPmActiveStatFilters() {
     const chip = document.createElement("span");
     chip.className = "stat-filter-chip";
     const label = document.createElement("span");
-    label.textContent = `${f.stat} ≥ `;
+    label.innerHTML = `${statIcon(f.stat)} ${escapeHtml(f.stat)} ≥ `;
     chip.appendChild(label);
     const valueInput = document.createElement("input");
     valueInput.type = "number";
@@ -5664,7 +5702,7 @@ function renderAllEquipActiveStatFilters() {
     const chip = document.createElement("span");
     chip.className = "stat-filter-chip";
     const label = document.createElement("span");
-    label.textContent = `${f.stat} ≥ `;
+    label.innerHTML = `${statIcon(f.stat)} ${escapeHtml(f.stat)} ≥ `;
     chip.appendChild(label);
     const valueInput = document.createElement("input");
     valueInput.type = "number";

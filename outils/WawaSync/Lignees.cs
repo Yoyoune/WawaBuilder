@@ -66,6 +66,7 @@ public sealed partial class Sorts
                     if (r.IconId == 0 || r.IconId > 50000) r.IconId = p.IconId;
                     s.Spells[p.Id] = r; icones.Add(r.IconId); remplacements++;
                 }
+                SousEffets(s.Ultimate); foreach (var x in s.Spells.Values) SousEffets(x);   // while sousSortsDeLaLignee is the table of this lineage
                 RangerLesPairesRefaites(s, classes.First(x => x.Id == id).Spells, copies);
                 foreach (var k in copies.Keys.Where(k => propres.All(p => p.Id != k))) Detail($"  lignée {lid} : {k} remplacé par {copies[k]}, mais absent des sorts de la classe");
 

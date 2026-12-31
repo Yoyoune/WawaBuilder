@@ -1,0 +1,193 @@
+{
+  // Les coups qu'une carte de sort ne montre pas d'elle-même : quand arrivent-ils ? (lu par SousSorts.cs, qui explique chaque champ)
+  // Les VALEURS viennent toujours de Jondo : ici, seulement les notes, les cas particuliers et ce que seul le code du serveur lance.
+
+  // État -> [passif, grade] : l'état n'est que le grade d'un passif, donc le niveau du personnage choisit la ligne.
+  "etats": {
+    "3510": [13774, 1], "3511": [13774, 2], "3512": [13774, 3],
+    "4077": [25651, 1], "4078": [25651, 2], "4079": [25651, 3],
+    "4182": [25809, 1], "4183": [25809, 2],
+    "4211": [25904, 1], "4212": [25904, 2], "4213": [25904, 3],
+    "2763": [28738, 1], "2764": [28738, 2]
+  },
+
+  // Cartes dont les lignes ne touchent jamais ensemble une même cible, sans que les données le disent (couronnes d'une zone, invocation ou non,
+  // Sobre ou Saoul, un élément parmi quatre...) : le builder ne les additionne pas.
+  "sansTotal": [
+    13335, 13360, 14278, 13333, 50985, 50998, 50999,                         // Enutrof : plus sur les invocations
+    12941, 12943, 51014,                                                     // Sram : distance au centre du piège, propagation
+    13294, 51135, 13286, 51107,                                              // Xélor : une seule fois par lancer, zone, Tic ou Tac
+    12881, 29785, 12853,                                                     // Ecaflip : selon les Cartes
+    25802, 51304, 25856, 51314, 25866, 51331,                                // Eniripsa : contenu de la Fiole, zone du Feu Follet, Peinture
+    13123, 13121, 51344, 51363, 51365, 32429,                                // Iop, Crâ : invocations, 2e lancer, cible à bouclier
+    13531, 51405,                                                            // Sadida : invocations, Poupée
+    12782, 12786, 12791, 12807, 12790, 12784, 12796, 12797, 12814, 12794, 24039,   // Pandawa : Sobre ou Saoul
+    14606, 50861,                                                            // Eliotrope : avec ou sans portail
+    13670, 13710, 13672, 13683, 50938, 50939, 50951, 50952, 50953,           // Huppermage : un seul élément
+    13800, 23755, 23268, 51774,                                              // Ouginak : Proie ou non ; Forgelance : autour de la Lance ou du lanceur
+    33311, 33231, 51443                                                      // Bellaphone : taille de la Bellaura ; Crâ, Au-delà : distance
+  ],
+
+  // Attaques des invocations : écrites toutes seules (« Harponneuse : Espadon »), sauf celles-ci.
+  "invocationsIgnorees": [],
+  "invocationsDuJoueur": [60236],                                            // la Vaudou reprend la fiche du Sadida (Sadida.cs)
+  "attaques": [
+    { "sorts": [25794, 25796], "ignorer": true },                              // Mot d'Amitié, Explosion Alchimique : déjà sur la carte
+    { "sorts": [29112, 29117], "masque": "\\*e134", "note": "{sort} (Évolution I)" },
+    { "sorts": [29112, 29117], "masque": "\\*E134", "note": "{sort} (Évolution II)" },
+    { "sorts": [29112, 29117], "masque": "\\*E135", "note": "{sort} (Évolution III)" }
+  ],
+
+  "regles": [
+    // ---------- Sram ----------
+    { "sorts": [12956], "cartes": [12915, 12936, 51011, 51012], "ignorer": true },   // Épidémie lancée sur le double : c'est l'autre sort
+    { "sorts": [28739, 51039], "grades": [1, 2], "ignorer": true },                  // le poison de départ, déjà affiché
+    { "sorts": [28739], "grades": [3, 4], "note": "Poison renforcé 1 fois (la cible a subi un de tes pièges)" },
+    { "sorts": [28739], "grades": [5, 6], "note": "Poison renforcé 2 fois" },
+    { "sorts": [28739], "grades": [7, 8], "note": "Poison renforcé 3 fois" },
+    { "sorts": [28739], "grades": [9, 10], "note": "Poison renforcé 4 fois" },
+    { "sorts": [28739], "grades": [11], "note": "Poison renforcé 5 fois (maximum)" },
+    { "sorts": [51039], "grades": [3, 4], "note": "Poison renforcé 1 fois (la cible a subi des dommages dans le dos)" },
+    { "sorts": [51039], "grades": [5, 6], "note": "Poison renforcé 2 fois" },
+    { "sorts": [51039], "grades": [7, 8], "note": "Poison renforcé 3 fois" },
+    { "sorts": [51039], "grades": [9, 10], "note": "Poison renforcé 4 fois" },
+    { "sorts": [51039], "grades": [11], "note": "Poison renforcé 5 fois (maximum)" },
+
+    { "cartes": [51020], "direct": true, "ignorer": true },                           // les éclats : c'est 51044 (ajouts) qui frappe
+
+    // ---------- Xélor ----------
+    { "sorts": [51150, 51152], "note": "Lancé dans l'état Tac : explosion dans 2 tours" },
+
+    // ---------- Eniripsa ----------
+    { "sorts": [25803, 25804, 25805, 25806, 51709, 51710, 51711, 51712], "grades": [1], "note": "Fiole remplie : soin de l'allié qui l'attaque" },
+    { "sorts": [25803, 25804, 25805, 25806, 51709, 51710, 51711, 51712], "grades": [2], "note": "Contenu de ta Fiole consommé : soin du lanceur" },
+    { "sorts": [25901], "note": "Allié Peint : soin au début de son tour" },
+
+    // ---------- Pandawa ----------
+    { "sorts": [25508, 51824], "note": "Si tu portes ton Tonneau : ennemis à 2 cases ou moins" },
+    { "sorts": [25506], "note": "Riposte sur un ennemi qui t'attaque en mêlée" },
+
+    // ---------- Roublard : répliques de la Lignée de l'Explosion ----------
+    { "sorts": [51635, 51636, 51637, 51638, 51639, 51640, 51641, 51642, 51643, 51644, 51645, 51646, 51647, 51648, 51649, 51650], "grades": [1, 2, 3], "note": "Réplique autour d'une de tes Bombes (80 %)" },
+    { "sorts": [51635, 51636, 51637, 51638, 51639, 51640, 51641, 51642, 51643, 51644, 51645, 51646, 51647, 51648, 51649, 51650], "grades": [4, 5, 6], "note": "Réplique autour d'une Sismobombe (100 %)", "enPlus": true },
+    { "sorts": [51635, 51636, 51637, 51638, 51639, 51640, 51641, 51642, 51643, 51644, 51645, 51646, 51647, 51648, 51649, 51650], "ignorer": true },   // Mégabombe et Bombe Collante : mêmes dommages
+
+    // ---------- Steamer ----------
+    { "sorts": [51724], "masque": "^A", "note": "Autour de tes Tourelles : cible déjà touchée (30 %)" },
+    { "sorts": [51724], "note": "Autour de tes Tourelles : allié déjà soigné (30 %)" },
+    { "sorts": [51723], "note": "Relance depuis un autre bot : cible déjà touchée (30 %)" },
+    { "sorts": [13893], "note": "Ta Harponneuse en Évolution III : {sort}", "invocation": 5836, "etats": { "3495": [13829, 1], "3496": [13829, 2], "3497": [13829, 3] } },
+    { "sorts": [13888], "note": "Ta Foreuse en Évolution III : {sort}", "invocation": 5833, "etats": { "3495": [13864, 1], "3496": [13864, 2], "3497": [13864, 3] } },
+    { "sorts": [29127], "note": "Ton Chalutier en Évolution III : {sort}", "invocation": 5832, "etats": { "3495": [13859, 1], "3496": [13859, 2] } },
+    { "sorts": [29112], "masque": "\\*e134", "note": "Harponneuse automatique, Évolution I : {sort}", "invocation": 5836 },
+    { "sorts": [29112], "masque": "\\*E134", "note": "Harponneuse automatique, Évolution II : {sort}", "invocation": 5836 },
+    { "sorts": [29112], "masque": "\\*E135", "note": "Harponneuse automatique, Évolution III : {sort}", "invocation": 5836 },
+    { "sorts": [29117], "masque": "\\*e134", "note": "Foreuse automatique, Évolution I : {sort}", "invocation": 5833 },
+    { "sorts": [29117], "masque": "\\*E134", "note": "Foreuse automatique, Évolution II : {sort}", "invocation": 5833 },
+    { "sorts": [29117], "masque": "\\*E135", "note": "Foreuse automatique, Évolution III : {sort}", "invocation": 5833 },
+
+    // ---------- Ouginak ----------
+    { "sorts": [24004], "masque": "J", "note": "Attaque de ton Roquet, si la Proie est une invocation", "invocation": 5865 },
+    { "sorts": [24004], "note": "Attaque de ton Roquet, si tu touches la Proie", "invocation": 5865 },
+    { "cartes": [51873], "direct": true, "garder": "max", "note": "Proie, sous Forme Bestiale : +1 par tranche de 2 % de PV manquants (maximum)" },
+
+    // ---------- Forgelance ----------
+    { "sorts": [24959, 51746], "note": "État Noa : quand la cible subit des dommages de poussée" },
+    { "sorts": [23836, 51750], "note": "Au tour suivant, si tu n'es pas sur la case visée : {sort}" },
+
+    // ---------- Shinra ----------
+    { "sorts": [51489], "masque": "\\*e9187,\\*e9191", "note": "Zone autour de la case d'arrivée", "enPlus": true },
+    { "sorts": [51489], "masque": "\\*E9187", "note": "Zone, avec le Mudra du Feu" },
+    { "sorts": [51489], "masque": "\\*E9191", "note": "Zone, avec le Double Mudra du Feu" },
+    { "sorts": [51489], "ignorer": true },
+    { "sorts": [51490], "masque": "\\*e9187", "note": "Mudra de la Terre : 35 % de la zone sur la cible", "mult": 35, "enPlus": true },
+    { "sorts": [51490], "note": "Mudras de la Terre et du Feu : 35 % de la zone sur la cible", "mult": 35 },
+    { "sorts": [51491], "masque": "\\*e9187", "note": "Double Mudra de la Terre : 75 % de la zone sur la cible", "mult": 75, "enPlus": true },
+    { "sorts": [51491], "ignorer": true },                                            // un Double Mudra ne se combine pas avec un autre
+    { "cartes": [51483], "direct": true, "masque": "\\*E9190,\\*E9187|\\*E9190|\\*E9194", "ignorer": true },
+    { "cartes": [51483], "direct": true, "masque": "\\*E9187", "note": "Cible, avec le Mudra du Feu" },
+    { "cartes": [51483], "direct": true, "masque": "\\*E9191", "note": "Cible, avec le Double Mudra du Feu" },
+    { "sorts": [50806], "note": "Zone, au début de ton prochain tour", "enPlus": true },
+    { "sorts": [51492, 51493, 51496, 51497], "ignorer": true },                       // mêmes dommages que les lignes voisines
+    { "sorts": [51494], "note": "Zone, avec le Mudra de l'Eau" },
+    { "sorts": [51495], "note": "Zone, avec le Double Mudra de l'Eau" },
+    { "cartes": [51485], "direct": true, "masque": "\\*E9187|\\*E9191", "ignorer": true },
+    { "cartes": [51485], "direct": true, "masque": "\\*E9190", "note": "Cible, avec le Mudra de l'Eau" },
+    { "cartes": [51485], "direct": true, "masque": "\\*E9194", "note": "Cible, avec le Double Mudra de l'Eau" },
+
+    { "cartes": [51484], "direct": true, "masque": "\\*E9192", "note": "Avec le Double Mudra de l'Air" },
+    { "cartes": [51484], "direct": true, "note": "Avec le Mudra de l'Air" },
+    { "cartes": [51486], "direct": true, "masque": "\\*E9193", "note": "Avec le Double Mudra de la Terre" },
+    { "cartes": [51486], "direct": true, "note": "Avec le Mudra de la Terre" },
+
+    // ---------- Osamodas ----------
+    { "cartes": [31147], "masque": "^A|^g,A", "note": "{monstre} : {sort} (moitié des dommages)", "invocation": 0, "mult": 50 },
+    { "cartes": [31147], "note": "{monstre} : {sort} (moitié des soins)", "invocation": 0, "mult": 50 },
+
+    // ---------- Bellaphone ----------
+    { "sorts": [33319], "note": "Bellaura de taille 4 ou plus" },
+
+    // ---------- Ecaflip ----------
+    { "cartes": [12853, 12881], "direct": true, "ignorer": true },                    // Rekop, Tromperie : la carte montre déjà l'étendue des valeurs
+    { "cartes": [51280, 51281], "direct": true, "masque": "\\*E5464", "note": "Avec 4 Cartes dans la Main" },
+    { "cartes": [51280, 51281], "direct": true, "masque": "\\*E5463", "note": "Avec 3 Cartes dans la Main" },
+    { "cartes": [51280, 51281], "direct": true, "masque": "\\*E5462", "note": "Avec 2 Cartes dans la Main" },
+    { "cartes": [51280, 51281], "direct": true, "masque": "\\*E5461", "note": "Avec 1 Carte dans la Main" },
+    { "cartes": [12945, 14313, 51030], "direct": true, "ignorer": true }              // 1 dommage neutre jamais appliqué (cible impossible)
+  ],
+
+  // Ce que seul le code du serveur lance : aucune ligne des données n'y mène. "notes" suit les lignes de dégâts du sort (null = pas montrée).
+  "ajouts": [
+    { "cartes": [50975], "sort": 51046, "notes": ["Par piège : cible à plus de 50 % de sa vie", "Par piège : cible à 50 % de sa vie ou moins"] },
+    { "cartes": [50976], "sort": 51047, "notes": ["Ennemi de dos, à 50 % de sa vie ou plus", "Ennemi de dos, à moins de 50 % de sa vie", "Ennemi de dos, à moins de 30 % de sa vie"] },
+    { "cartes": [51009], "sort": 51041, "notes": ["Riposte sur un ennemi qui t'attaque à distance"] },
+    { "cartes": [51020], "sort": 51044, "notes": ["Ennemis autour de la cible (se propage)"] },
+    { "cartes": [50974], "sort": 50979, "grade": 1, "des": [4, 5, 6, 6, 7], "notes": ["Par PA et par PM utilisé dans le glyphe, à la fin du tour"] },
+    { "cartes": [51442], "sort": 51444, "notes": ["Par PM utilisé par un ennemi dans ta ligne de vue"] },
+    { "cartes": [51726], "sort": 51736, "notes": ["Quand un sort rappelle la Lance"] },
+
+    // Rail du Steamer : tourelles aux caractéristiques du Steamer
+    { "cartes": [51541], "sort": 51507, "notes": ["Rail de Microbots : Armada"] },
+    { "cartes": [51541], "sort": 51508, "notes": ["Rail de Macrobots : Excavation"] },
+    { "cartes": [51542], "sort": 51508, "notes": ["Rail de Microbots : Excavation"] },
+    { "cartes": [51542], "sort": 51507, "notes": ["Rail de Macrobots : Armada"] },
+    { "cartes": [51547], "sort": 51511, "notes": ["Rail aligné avec la cible : Écoutille"] },
+    { "cartes": [51548], "sort": 51512, "notes": ["Rail aligné avec la cible : Mortier"] },
+
+    // Bombes du Roublard : elles frappent avec ses caractéristiques (Jondo, StatSourceOf). Combo XV = +360 %, Combo V = +80 %.
+    { "cartes": [13444], "sort": 13455, "notes": ["Explosion de la Bombe, Combo I"] },
+    { "cartes": [13444], "sort": 13455, "mult": 460, "notes": ["Explosion de la Bombe, Combo XV (maximum)"] },
+    { "cartes": [13444], "sort": 13458, "notes": ["Mur de Feu, pendant ton tour (hors Combo)", null, null, "Mur de Feu, hors de ton tour (hors Combo)"] },
+    { "cartes": [13471], "sort": 13455, "decale": 1, "notes": ["Explosion de la Bombe, Combo I"] },
+    { "cartes": [13471], "sort": 13455, "decale": 1, "mult": 460, "notes": ["Explosion de la Bombe, Combo XV (maximum)"] },
+    { "cartes": [13471], "sort": 13458, "decale": 1, "notes": ["Mur de Feu, pendant ton tour (hors Combo)", null, null, "Mur de Feu, hors de ton tour (hors Combo)"] },
+    { "cartes": [13435], "sort": 13467, "notes": ["Explosion de la Bombe, Combo I"] },
+    { "cartes": [13435], "sort": 13467, "mult": 460, "notes": ["Explosion de la Bombe, Combo XV (maximum)"] },
+    { "cartes": [13435], "sort": 13461, "notes": ["Mur d'Air, pendant ton tour (hors Combo)", null, null, "Mur d'Air, hors de ton tour (hors Combo)"] },
+    { "cartes": [13474], "sort": 13467, "decale": 1, "notes": ["Explosion de la Bombe, Combo I"] },
+    { "cartes": [13474], "sort": 13467, "decale": 1, "mult": 460, "notes": ["Explosion de la Bombe, Combo XV (maximum)"] },
+    { "cartes": [13474], "sort": 13461, "decale": 1, "notes": ["Mur d'Air, pendant ton tour (hors Combo)", null, null, "Mur d'Air, hors de ton tour (hors Combo)"] },
+    { "cartes": [13436], "sort": 13462, "notes": ["Explosion de la Bombe, Combo I"] },
+    { "cartes": [13436], "sort": 13462, "mult": 460, "notes": ["Explosion de la Bombe, Combo XV (maximum)"] },
+    { "cartes": [13436], "sort": 13465, "notes": ["Mur d'Eau, pendant ton tour (hors Combo)", null, null, "Mur d'Eau, hors de ton tour (hors Combo)"] },
+    { "cartes": [13478], "sort": 13462, "decale": 1, "notes": ["Explosion de la Bombe, Combo I"] },
+    { "cartes": [13478], "sort": 13462, "decale": 1, "mult": 460, "notes": ["Explosion de la Bombe, Combo XV (maximum)"] },
+    { "cartes": [13478], "sort": 13465, "decale": 1, "notes": ["Mur d'Eau, pendant ton tour (hors Combo)", null, null, "Mur d'Eau, hors de ton tour (hors Combo)"] },
+    { "cartes": [13491], "sort": 13504, "notes": ["Explosion de la Bombe, Combo I"] },
+    { "cartes": [13491], "sort": 13504, "mult": 460, "notes": ["Explosion de la Bombe, Combo XV (maximum)"] },
+    { "cartes": [13491], "sort": 13501, "notes": ["Mur de Terre, pendant ton tour (hors Combo)", null, null, "Mur de Terre, hors de ton tour (hors Combo)"] },
+    { "cartes": [13486], "sort": 13504, "decale": 1, "notes": ["Explosion de la Bombe, Combo I"] },
+    { "cartes": [13486], "sort": 13504, "decale": 1, "mult": 460, "notes": ["Explosion de la Bombe, Combo XV (maximum)"] },
+    { "cartes": [13486], "sort": 13501, "decale": 1, "notes": ["Mur de Terre, pendant ton tour (hors Combo)", null, null, "Mur de Terre, hors de ton tour (hors Combo)"] },
+
+    // Les mêmes, Lignée de l'Explosion : Mèche 3 et Combo XV, ou Précoces : Mèche 1 et Combo V
+    { "cartes": [51654], "sort": 51696, "mult": 460, "notes": ["Explosion de la Bombe (Combo XV compris)"] },
+    { "cartes": [51656], "sort": 51697, "mult": 460, "notes": ["Explosion de la Bombe (Combo XV compris)"] },
+    { "cartes": [51668], "sort": 51698, "mult": 460, "notes": ["Explosion de la Bombe (Combo XV compris)"] },
+    { "cartes": [51694], "sort": 51699, "mult": 460, "notes": ["Explosion de la Bombe (Combo XV compris)"] },
+    { "cartes": [51655], "sort": 51696, "decale": 1, "mult": 180, "notes": ["Explosion de la Bombe (Combo V compris)"] },
+    { "cartes": [51657], "sort": 51697, "decale": 1, "mult": 180, "notes": ["Explosion de la Bombe (Combo V compris)"] },
+    { "cartes": [51669], "sort": 51698, "decale": 1, "mult": 180, "notes": ["Explosion de la Bombe (Combo V compris)"] },
+    { "cartes": [51695], "sort": 51699, "decale": 1, "mult": 180, "notes": ["Explosion de la Bombe (Combo V compris)"] }
+  ]
+}

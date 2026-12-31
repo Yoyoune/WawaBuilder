@@ -24,6 +24,7 @@ public static class Program
         {
             if (o.Wiki) return new Sorts(o).ExecuterWiki();
             if (o.Avis != null) return new Sorts(o).ExecuterAvis(o.Avis);
+            if (o.IconesJeu) return IconesJeu.Executer(o);
             int r = o.SeulementSorts ? 0 : new Synchro(o).Executer();
             if (r == 0 && !o.SansSorts) r = new Sorts(o).Executer();
             return r;
@@ -50,7 +51,7 @@ public sealed class Options
     /// --wiki: only the dungeon wiki (data/wiki.json "dungeons" + icons/monsters, see Wiki.cs); --salles: the room
     /// compositions (salles-monstres tsv); --essai: the report only, nothing written in WawaBuilder.
     /// </summary>
-    public bool Wiki, Essai;
+    public bool Wiki, Essai, IconesJeu;
     public string Salles;
     /// <summary>--relecture &lt;folder&gt;: one review file per wiki page (old text, monsters, spells, behaviour trees).</summary>
     public string Relecture;
@@ -77,6 +78,7 @@ public sealed class Options
                 case "--sans-sorts": o.SansSorts = true; break;
                 case "--seulement-sorts": o.SeulementSorts = true; break;
                 case "--wiki": o.Wiki = true; break;
+                case "--icones-jeu": o.IconesJeu = true; break;
                 case "--salles": o.Salles = Suivant(); break;
                 case "--essai": o.Essai = true; break;
                 case "--relecture": o.Relecture = Suivant(); break;

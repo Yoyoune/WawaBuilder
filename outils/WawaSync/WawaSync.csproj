@@ -9,6 +9,9 @@
     <RootNamespace>WawaSync</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
+    <None Update="sous-sorts.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
     <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.9" />
     <PackageReference Include="AssetsTools.NET" Version="3.0.5" />
     <PackageReference Include="AssetsTools.NET.Texture" Version="3.0.2" />
