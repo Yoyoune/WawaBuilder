@@ -1308,6 +1308,12 @@ body.wiki-mode .layout { display: none; }
 .category-choice-btn.active { border-color: var(--accent); background: #2f2a1e; color: var(--accent); font-weight: 600; }
 .category-choice-btn:last-child { margin-bottom: 0; }
 .category-choice-icon { width: 28px; height: 28px; object-fit: contain; flex-shrink: 0; }
+/* « Tous » : the icons of the other choices, side by side in one icon's place */
+.category-choice-icons { position: relative; }
+.category-choice-icons img { position: absolute; width: 18px; height: 18px; object-fit: contain; }
+.category-choice-icons img:nth-child(1) { left: 5px; top: -2px; }
+.category-choice-icons img:nth-child(2) { left: -3px; bottom: -2px; }
+.category-choice-icons img:nth-child(3) { right: -3px; bottom: -2px; }
 .compare-builds-btn { width: 100%; margin: 8px 0; }
 .compare-select-row {
   display: flex;

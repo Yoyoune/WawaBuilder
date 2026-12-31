@@ -210,19 +210,21 @@ const FAMILIAR_EXCHANGES = {
 // WawaBuilder (Jondo / Dofus 3 data, synced by outils/WawaSync): every equipment Jondo has is
 // exported, minus the exclusions: trophées (2026-12-15) and Prysmaradites (2026-12-29) are out, so the dofus slot
 // holds only Dofus and opens their list directly, without a category picker.
-// Familier slot (2026-12-14 : three choices): "Familier" (type 18), "Montilier" (type 121) and "Monture" (Dofus 3 mounts are
+// Familier slot: "Tous" (the whole slot), "Familier" (type 18), "Montilier" (type 121) and "Monture" (Dofus 3 mounts are
 // items: Dragodinde 331, Muldo 332, Volkorne 333).
 const SLOT_CATEGORY_CHOICES = {
   familier: [
-    { key: "familier", label: "Familier", icon: "icons/slot-placeholders/familier.png" },
+    { key: "familier", label: "Familier", icon: "icons/18147.png" }, // Molosk
     { key: "montilier", label: "Montilier", icon: "icons/ui/montilier.png" },
     { key: "monture", label: "Monture", icon: "icons/ui/monture.png" },
+    { key: "familiersTous", label: "Tous", icons: ["icons/18147.png", "icons/ui/montilier.png", "icons/ui/monture.png"] },
   ],
 };
 const CATEGORY_LABELS = {
   familier: "Familier",
   montilier: "Montilier",
   monture: "Monture",
+  familiersTous: "Familiers, montiliers et montures",
   dofus: "Dofus",
   trophee: "Trophée",
   prysmaradite: "Prysmaradite",
@@ -258,6 +260,7 @@ function idSuffix(id) {
 
 function itemMatchesCategory(item, category) {
   if (category === "trophee" || category === "prysmaradite" || category === "dofus") return item.slot === "dofus" && dofusCategory(item) === category;
+  if (category === "familiersTous") return item.slot === "familier";
   if (category === "monture") return item.slot === "familier" && isMonture(item);
   if (category === "montilier") return item.slot === "familier" && isMontilier(item);
   if (category === "familier") return item.slot === "familier" && !isMonture(item) && !isMontilier(item);
@@ -2538,7 +2541,10 @@ function openCategoryPicker(uiSlot, choices) {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "category-choice-btn";
-    btn.innerHTML = `<img class="category-choice-icon" src="${choice.icon}" alt=""><span>${escapeHtml(choice.label)}</span>`;
+    const icon = choice.icons
+      ? `<span class="category-choice-icon category-choice-icons">${choice.icons.map(src => `<img src="${src}" alt="">`).join("")}</span>`
+      : `<img class="category-choice-icon" src="${choice.icon}" alt="">`;
+    btn.innerHTML = `${icon}<span>${escapeHtml(choice.label)}</span>`;
     btn.addEventListener("click", () => {
       closeCategoryPicker();
       openBrowser(uiSlot.id, choice.key);
@@ -2564,6 +2570,7 @@ function renderItemList() {
 
   let list;
   if (activeCategory === "trophee" || activeCategory === "prysmaradite" || activeCategory === "dofus") list = (ITEMS_BY_SLOT.get("dofus") || []).filter(i => dofusCategory(i) === activeCategory);
+  else if (activeCategory === "familiersTous") list = (ITEMS_BY_SLOT.get("familier") || []).slice();
   else if (activeCategory === "monture") list = (ITEMS_BY_SLOT.get("familier") || []).filter(isMonture);
   else if (activeCategory === "montilier") list = (ITEMS_BY_SLOT.get("familier") || []).filter(isMontilier);
   else if (activeCategory === "familier") list = (ITEMS_BY_SLOT.get("familier") || []).filter(i => !isMonture(i) && !isMontilier(i));
@@ -5363,7 +5370,7 @@ let hiddenModalMode = null;
 /** Hidden items belonging to the currently browsed category (dofus/trophée and familier/monture each share one ITEMS_BY_SLOT bucket, split via itemMatchesCategory). */
 function hiddenItemsInCurrentCategory() {
   const bucket = activeCategory === "trophee" || activeCategory === "prysmaradite" || activeCategory === "dofus" ? "dofus"
-    : activeCategory === "monture" || activeCategory === "montilier" ? "familier"
+    : activeCategory === "monture" || activeCategory === "montilier" || activeCategory === "familiersTous" ? "familier"
     : activeCategory;
   return (ITEMS_BY_SLOT.get(bucket) || []).filter(i => hiddenItemIds.has(i.id) && itemMatchesCategory(i, activeCategory));
 }
