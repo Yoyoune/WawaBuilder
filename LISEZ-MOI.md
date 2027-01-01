@@ -106,6 +106,15 @@ Pour voir sans rien écrire : `outils\ListesExcel\bin\ListesExcel.exe --rouges "
   2026-12-09, Kawarimi affiche en plus l'état qu'il pose (« État Kawarimi (1 tour) ») : l'esquive à 30 % est
   dans le serveur, sa description la dit.
 
+## Filtres de la recherche de panoplies (2027-01-01)
+
+- Force, Intel, Chance, Agi, Multi, Crit, DoPou, Soin, Tank, RéCri, RéPou, Ret PM, Ret PA et Tacle suivent un **classement fait à la main** :
+  `data\types-panoplies.json`, une ligne par panoplie (`id`, `name`, `types`). Il dit comment la panoplie se joue, pas quelles statistiques
+  elle donne : une panoplie à 3 éléments peut n'être que « Multi », et une même panoplie peut être « Multi » et « Crit ». La synchro n'y touche pas.
+- Une nouvelle panoplie n'apparaît sous aucun de ces filtres tant qu'elle n'a pas sa ligne dans ce fichier.
+- « Bonus pano PA » et « Bonus pano PM » (un palier de bonus en donne) et « Invocation » (une pièce ou un palier de bonus en donne au moins 1)
+  se calculent seuls (`computeSetFlags` dans `app.js`).
+
 ## Pages Drop, Familiers / Montiliers et Montures (2026-12-30)
 
 Textes : `data\wiki.json`, partie `pages` (`drop`, `familiers`, `montures`), écrits à la main ; la synchro et `--wiki` ne les touchent pas.

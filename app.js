@@ -381,19 +381,27 @@ const STORAGE_KEY_MOBILE_MODE = "wawabuilder-mobile-mode-v1";
   document.body.classList.toggle("mobile-mode", enabled);
 })();
 
-// "bonus" filters check the set's bonus tiers; "item" filters check whether any
-// individual piece in the set grants that stat; "other" catches sets with none of
-// the four main stats on any of their items.
+// Panoplie filters. PA / PM (a bonus tier gives it) and Invocation (a piece or a bonus tier gives it) are computed
+// from the data; every other key is the user's own classification, set by hand in data/types-panoplies.json
+// (2027-01-01: it says how a panoplie is played, not which statistics it happens to carry).
 const SET_FILTER_DEFS = [
-  { key: "pa", label: "Bonus pano PA", kind: "bonus", stat: "PA" },
-  { key: "pm", label: "Bonus pano PM", kind: "bonus", stat: "PM" },
-  { key: "force", label: "Pano Force", kind: "item", stat: "Force" },
-  { key: "intelligence", label: "Pano Intelligence", kind: "item", stat: "Intelligence" },
-  { key: "chance", label: "Pano Chance", kind: "item", stat: "Chance" },
-  { key: "agilite", label: "Pano Agilité", kind: "item", stat: "Agilité" },
-  { key: "dopou", label: "DoPou", kind: "item", stat: "Dommages Poussée" },
-  { key: "docri", label: "DoCri", kind: "item", stat: "Dommages Critiques" },
-  { key: "multi", label: "Pano Multi", kind: "computed" },
+  { key: "pa", label: "Bonus pano PA" },
+  { key: "pm", label: "Bonus pano PM" },
+  { key: "force", label: "Force" },
+  { key: "intelligence", label: "Intel" },
+  { key: "chance", label: "Chance" },
+  { key: "agilite", label: "Agi" },
+  { key: "multi", label: "Multi" },
+  { key: "crit", label: "Crit" },
+  { key: "dopou", label: "DoPou" },
+  { key: "soin", label: "Soin" },
+  { key: "tank", label: "Tank" },
+  { key: "recri", label: "RéCri" },
+  { key: "repou", label: "RéPou" },
+  { key: "retpm", label: "Ret PM" },
+  { key: "retpa", label: "Ret PA" },
+  { key: "tacle", label: "Tacle" },
+  { key: "invocation", label: "Invocation" },
 ];
 
 // Which equipment slots a panoplie must contain at least one piece of (dofus/familier
@@ -415,6 +423,8 @@ let ITEMS = [];
 let ITEMS_BY_SLOT = new Map();
 let ITEMS_BY_ID = new Map();
 let SETS_BY_ID = new Map();
+/** setId -> types of the panoplie, data/types-panoplies.json (written by hand, no sync touches it) */
+let SET_TYPES = new Map();
 let SET_FLAGS = new Map();
 /** setId -> highest item level in that set */
 let SET_MAX_LEVEL = new Map();
@@ -474,7 +484,7 @@ let BREEDS = [];
 async function main() {
   // items/sets are rewritten by every Jondo sync (Synchroniser-Jondo.cmd): "no-cache" makes the browser
   // revalidate them (cheap 304 when unchanged) instead of showing a stale copy for up to 10 min after a publish.
-  const [items, sets, breeds, drops, petLevels, gameIcons] = await Promise.all([
+  const [items, sets, breeds, drops, petLevels, gameIcons, setTypes] = await Promise.all([
     fetch("data/items.json", { cache: "no-cache" }).then(r => r.json()),
     fetch("data/sets.json", { cache: "no-cache" }).then(r => r.json()),
     fetch("data/spells.json", { cache: "no-cache" }).then(r => r.json()),
@@ -484,8 +494,11 @@ async function main() {
     fetch("data/familiers.json", { cache: "no-cache" }).then(r => r.json()).catch(() => null),
     // the game's own icon of each effect; without it the lines keep the icon of the statistic they name
     fetch("data/icones.json", { cache: "no-cache" }).then(r => r.json()).catch(() => null),
+    // how each panoplie is played (filters of the panoplie search)
+    fetch("data/types-panoplies.json", { cache: "no-cache" }).then(r => r.json()).catch(() => null),
   ]);
   BREEDS = breeds;
+  if (setTypes) SET_TYPES = new Map(setTypes.map(s => [s.id, s.types]));
   if (drops) DROPS = drops;
   if (petLevels) PET_LEVELS = petLevels;
   if (gameIcons) GAME_ICONS = gameIcons.effets;
@@ -4159,64 +4172,17 @@ function closeSetPreview() {
 
 // ---------- Sets browser ----------
 
-// "Pano Multi": a set where at least one SINGLE item (not the set's stats pooled
-// together) matches one of three "generalist" patterns - a pure-Puissance item (no
-// characteristic at all), an item granting all 4 characteristics, or an item granting
-// all 4 elemental damages. Checked per-item, unlike the other flags below (which are a
-// union across the whole set) because the point is "does one piece do this by itself".
-function itemMatchesMultiPattern(item) {
-  const labels = new Set((item.effects || []).map(eff => stripSign(eff.label)));
-  const hasAnyCharacteristic = labels.has("Force") || labels.has("Chance") || labels.has("Intelligence") || labels.has("Agilité");
-  if (labels.has("Puissance") && !hasAnyCharacteristic) return true;
-  if (labels.has("Force") && labels.has("Chance") && labels.has("Intelligence") && labels.has("Agilité")) return true;
-  if (labels.has("Dommages Terre") && labels.has("Dommages Eau") && labels.has("Dommages Feu") && labels.has("Dommages Air")) return true;
-  return false;
-}
-
-// Sets manually flagged as "Pano Multi" despite not matching any automatic criteria below -
-// a human judgment call, not a data bug. Keyed by set id.
-const MANUAL_MULTI_SET_IDS = new Set([
-]);
-
-const ELEMENTAL_DAMAGE_LABELS = ["Dommages Terre", "Dommages Eau", "Dommages Feu", "Dommages Air"];
-
 function computeSetFlags(set) {
-  // Only a genuine bonus counts towards "has this stat" - a malus line (operator "-", e.g.
-  // "-100 Intelligence" on an otherwise offensive panoplie) must not make the set match a
-  // "Pano Intelligence"/"Bonus pano PA" filter just because the label matches.
-  const bonusLabels = new Set();
-  for (const tier of set.bonuses || []) for (const eff of tier) if (eff.operator !== "-") bonusLabels.add(stripSign(eff.label));
+  const flags = {};
+  for (const type of SET_TYPES.get(set.id) || []) flags[type] = true;
 
-  const itemLabels = new Set();
-  let multi = MANUAL_MULTI_SET_IDS.has(set.id);
-  for (const itemId of set.itemIds) {
-    const item = ITEMS_BY_ID.get(itemId);
-    if (!item) continue;
-    for (const eff of item.effects || []) if (eff.operator !== "-") itemLabels.add(stripSign(eff.label));
-    if (itemMatchesMultiPattern(item)) multi = true;
-  }
-  // Pooled across the whole set (unlike itemMatchesMultiPattern, which checks a single item):
-  // all 4 elemental damages present somewhere in the set, even if spread one-per-item (e.g.
-  // Panoplie de Boréale - each piece grants a different single element, but all 4 show up
-  // once the set is fully equipped).
-  if (ELEMENTAL_DAMAGE_LABELS.every(label => itemLabels.has(label))) multi = true;
-
-  const force = itemLabels.has("Force");
-  const intelligence = itemLabels.has("Intelligence");
-  const chance = itemLabels.has("Chance");
-  const agilite = itemLabels.has("Agilité");
-
-  return {
-    pa: bonusLabels.has("PA"),
-    pm: bonusLabels.has("PM"),
-    force,
-    intelligence,
-    chance,
-    agilite,
-    dopou: itemLabels.has("Dommages Poussée"),
-    docri: itemLabels.has("Dommages Critiques"),
-    multi,
-  };
+  // Only a genuine bonus counts: a malus line (operator "-", e.g. "-1 PM") must not make the set match.
+  const gives = (effects, stat) => (effects || []).some(eff => eff.operator !== "-" && stripSign(eff.label) === stat);
+  const bonuses = (set.bonuses || []).flat();
+  flags.pa = gives(bonuses, "PA");
+  flags.pm = gives(bonuses, "PM");
+  flags.invocation = gives(bonuses, "Invocations") || set.itemIds.some(id => gives((ITEMS_BY_ID.get(id) || {}).effects, "Invocations"));
+  return flags;
 }
 
 function computeSetMaxLevel(set) {
