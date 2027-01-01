@@ -131,6 +131,7 @@ Textes : `data\wiki.json`, partie `pages` (`drop`, `familiers`, `montures`), éc
   (`petLevel`) ; un ancien build compte 100. Les bonus de chaque niveau sont dans `data\familiers.json`, calculés par le serveur compilé :
   `Nos ajouts\outils\niveaux-familiers` (à relancer quand un familier, un montilier ou une monture change dans `items.json`, ou quand
   `Nos ajouts\donnees\familiers.json` change ; il s'arrête en erreur si le niveau 100 n'est pas celui d'`items.json`).
+- Bonus des montures (2027-01-01) : réglés dans `Nos ajouts\donnees\montures.json` ; après un changement, `Appliquer-Montures.ps1`, la synchro, puis `niveaux-familiers`.
 - Statistiques permanentes (2026-12-31) : cliquer sur une des six cases « 100 » ouvre le menu 10, 20, 40, 60, 80, 100 ; le choix vaut pour
   les six caractéristiques (`permanentStat`, gardé dans les builds et les liens, 100 par défaut). Paliers : `PERMANENT_STAT_STEPS` dans
   `app.js`, à garder comme `Nos ajouts\donnees\stats-permanentes.json`.
